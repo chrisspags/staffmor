@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" class="ma-host-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="__MINI_APP_ACCENT__">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="__MINI_APP_TITLE__">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>__MINI_APP_TITLE__</title>
+  <link rel="manifest" href="/api/mini-app/__MINI_APP_TOKEN__/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="/api/mini-app/__MINI_APP_TOKEN__/icon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/mini-app.css?v=__STAFFMOR_BUILD__">
+</head>
+<body class="ma-host-body">
+  <main id="ma-gate" class="ma-gate" hidden>
+    <section class="ma-gate-card" aria-labelledby="ma-gate-title">
+      <div id="ma-gate-icon" class="ma-gate-icon" aria-hidden="true"></div>
+      <h1 id="ma-gate-title" class="ma-gate-title">__MINI_APP_TITLE__</h1>
+      <p id="ma-gate-sub" class="ma-gate-sub"></p>
+      <form id="ma-unlock-form" class="ma-unlock-form" novalidate>
+        <label class="ma-unlock-label" for="ma-passcode">Passcode</label>
+        <input id="ma-passcode" name="passcode" type="password" inputmode="numeric" autocomplete="one-time-code" class="ma-unlock-input" placeholder="Enter passcode" maxlength="16" required>
+        <p id="ma-unlock-error" class="ma-unlock-error" role="alert" hidden></p>
+        <button id="ma-unlock-btn" type="submit" class="ma-unlock-btn">Open app</button>
+      </form>
+    </section>
+  </main>
+
+  <div id="ma-stage" class="ma-stage" hidden>
+    <div id="ma-update-bar" class="ma-update-bar" role="status" aria-live="polite" hidden>
+      <span id="ma-update-text" class="ma-update-text"></span>
+      <button id="ma-update-reload" type="button" class="ma-update-btn">Reload</button>
+    </div>
+
+    <iframe
+      id="ma-frame"
+      class="ma-frame"
+      title="__MINI_APP_TITLE__"
+      sandbox="allow-scripts allow-forms allow-downloads allow-modals allow-popups allow-popups-to-escape-sandbox"
+      referrerpolicy="no-referrer"
+    ></iframe>
+
+    <button id="ma-fab" type="button" class="ma-fab" aria-haspopup="dialog" hidden>
+      <span class="ma-fab-dot" aria-hidden="true"></span>
+      <span id="ma-fab-label">Request change</span>
+    </button>
+  </div>
+
+  <dialog id="ma-sheet" class="ma-sheet" closedby="any" aria-labelledby="ma-sheet-title">
+    <div class="ma-sheet-inner">
+      <header class="ma-sheet-head">
+        <div>
+          <h1 id="ma-sheet-title" class="ma-sheet-title">__MINI_APP_TITLE__</h1>
+          <p id="ma-sheet-meta" class="ma-sheet-meta"></p>
+        </div>
+        <button id="ma-sheet-close" type="button" class="ma-sheet-close" aria-label="Close">✕</button>
+      </header>
+
+      <section id="ma-releases-section" class="ma-sheet-sec" hidden>
+        <h2 class="ma-sheet-label">What's new</h2>
+        <ul id="ma-releases-list" class="ma-rel-list"></ul>
+      </section>
+
+      <section id="ma-req-section" class="ma-sheet-sec" hidden>
+        <h2 id="ma-req-heading" class="ma-sheet-label">Send feedback</h2>
+        <p id="ma-req-help" class="ma-sheet-help">Send a bug report or tweak idea — updates arrive right here without losing your saved data.</p>
+        <form id="ma-req-form" class="ma-req-form">
+          <textarea id="ma-req-input" class="ma-req-input" rows="3" maxlength="600" placeholder="Example: Make the print text larger, or add a second category…" required></textarea>
+          <p id="ma-req-error" class="ma-unlock-error" role="alert" hidden></p>
+          <button id="ma-req-submit" type="submit" class="ma-unlock-btn">Send feedback</button>
+        </form>
+        <div id="ma-req-list-wrap" class="ma-req-list-wrap" hidden>
+          <h3 class="ma-sheet-sublabel">Recent feedback</h3>
+          <ul id="ma-req-list" class="ma-req-list"></ul>
+        </div>
+      </section>
+
+      <section id="ma-handoff-section" class="ma-sheet-sec" hidden>
+        <h2 class="ma-sheet-label">Own this app yourself</h2>
+        <p class="ma-sheet-help">Take full ownership with Staffmor + your own coding app (Claude Code, Codex, or Gemini), or keep a standalone offline HTML copy with your data baked in.</p>
+        <div class="ma-handoff-acts">
+          <a id="ma-handoff-takeover" class="ma-handoff-btn is-primary" href="#" hidden>Take over with Staffmor + your coding app</a>
+          <a id="ma-handoff-html" class="ma-handoff-btn is-primary" href="#" download>Download standalone HTML (with my data)</a>
+          <a id="ma-handoff-transfer" class="ma-handoff-btn" href="#" download>Download Staffmor transfer (.staffmor-app.json)</a>
+          <button id="ma-handoff-share" type="button" class="ma-handoff-btn">Share app link</button>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <div id="ma-error" class="ma-gate" hidden>
+    <section class="ma-gate-card" role="alert">
+      <h1 class="ma-gate-title">Could not load this app</h1>
+      <p id="ma-error-msg" class="ma-gate-sub"></p>
+      <button id="ma-retry-btn" type="button" class="ma-unlock-btn">Try again</button>
+    </section>
+  </div>
+
+  <div id="ma-toast" class="ma-toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  <script type="module" src="/mini-app.js?v=__STAFFMOR_BUILD__"></script>
+</body>
+</html>

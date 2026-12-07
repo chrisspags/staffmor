@@ -1,0 +1,16 @@
+.office-console-shell.has-global-navigation .rail .office-drawer-brand {display:none}
+@media(max-width:820px) {
+  .office-console-shell.has-global-navigation .rail .office-drawer-brand {
+    box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+    min-width:0;width:100%;min-height:44px;
+  }
+  .office-console-shell.has-global-navigation .rail .office-drawer-brand .brand.company-brand {
+    box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+    gap:8px;min-width:0;width:100%;max-width:100%;min-height:44px;margin:0;padding:0;
+  }
+  .office-console-shell.has-global-navigation .rail .office-drawer-brand .brand.company-brand .company-logo {
+    display:block;flex-shrink:1;max-width:100%;max-height:40px;width:auto;height:auto;
+    margin:0;padding:0;border:0;border-radius:0;object-fit:contain;object-position:center;
+    background:transparent;box-shadow:none;
+  }
+}

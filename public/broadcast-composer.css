@@ -1,0 +1,6 @@
+.office-console-shell .office-console-dock form.office-composer>.office-composer-context:has(.broadcast-composer-review){display:block;height:auto;max-height:min(250px,calc(var(--office-visible-height,100dvh)*.32));overflow:auto;white-space:normal;overscroll-behavior:contain}
+.broadcast-composer-review{width:100%;min-width:0}
+.office-composer-context .broadcast-composer-review :is(p,span){white-space:normal;overflow-wrap:anywhere}
+.broadcast-composer-review>[role=status]{padding:6px 0;font:400 14px/1.4 var(--sans,system-ui)}
+.broadcast-composer-review>button{min-height:44px;font:inherit;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:8px}
+.broadcast-composer-review>button:focus-visible{outline:2px solid var(--focus,var(--accent));outline-offset:2px}

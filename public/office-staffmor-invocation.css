@@ -1,0 +1,30 @@
+.office-staffmor-invoke {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:44px;
+  padding:6px 12px;
+  border:1px solid var(--line);
+  border-bottom:3px solid var(--accent);
+  border-radius:10px;
+  color:var(--ink);
+  background:var(--surface-2);
+  box-shadow:0 2px 0 var(--line);
+  font:600 .875rem/1.4 var(--sans);
+  cursor:pointer;
+  touch-action:manipulation;
+}
+@media (hover:hover){.office-staffmor-invoke:hover{background:var(--accent-soft)}}
+.office-staffmor-invoke:active {
+  transform:translateY(2px);
+  box-shadow:none;
+  border-bottom-width:1px;
+  padding-bottom:8px;
+}
+.office-staffmor-invoke:focus-visible {outline:2px solid var(--focus);outline-offset:3px}
+.office-staffmor-invoke-art {display:block;width:28px;height:28px;object-fit:contain;transform-origin:50% 65%;flex:none}
+@media(prefers-reduced-motion:reduce) {
+  .office-staffmor-invoke {transition:none}
+  .office-staffmor-invoke:active {transform:none;box-shadow:inset 0 2px 0 var(--line)}
+}

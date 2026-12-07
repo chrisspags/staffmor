@@ -1,0 +1,301 @@
+.office-console-shell.office-direct-chat{--dm-reading-width:840px}
+.office-direct-chat :is(.conversation,.remote-conversation){min-width:0}
+.office-direct-chat :is(.conversation-head,.remote-page-head){
+ box-sizing:border-box;max-width:var(--dm-reading-width);width:100%;margin:0 auto;
+ padding:12px 20px!important;min-height:0!important;max-height:none!important;
+ border:0!important;align-items:center;gap:12px;
+}
+.office-direct-chat .conversation-title{gap:12px;min-width:0;align-items:center}
+.office-direct-chat .conversation-title>div{min-width:0}
+.office-direct-chat .conversation-title h1{font:600 20px/1.3 var(--sans)!important;margin:0 0 3px!important;letter-spacing:-.015em}
+.office-direct-chat .conversation-title>.conversation-avatar{width:32px;height:32px;font-size:13px;flex:none}
+.office-direct-chat .conversation-title>.sub,.office-direct-chat .conversation-title .sub,.office-direct-chat .conversation-title .hint{font:400 12px/1.45 var(--sans);margin:2px 0;color:var(--muted)}
+.office-direct-chat .conversation-title .activity-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;line-height:1.4;margin:2px 0}
+.office-direct-chat .activity-observation{margin:0;padding:0;border:0;box-shadow:none}
+.office-direct-chat .activity-observation>summary{min-height:28px;font-size:12px;padding:0 4px}
+.office-direct-chat .participant-states{font-size:12px;line-height:1.45;margin:2px 0}
+.office-direct-chat .conversation-actions{align-self:center;flex:none;gap:10px!important}
+.office-direct-chat .conversation-actions :is(button,summary){min-width:44px;min-height:44px}
+.office-direct-chat .remote-conversation:not(.office-thread-panel)>.remote-page-head>.btn-row{align-self:center;flex:none;gap:10px!important}
+.office-direct-chat .remote-conversation:not(.office-thread-panel)>.remote-page-head>.btn-row :is(button,summary){min-width:44px;min-height:44px}
+.office-direct-chat .agent-conversations{box-sizing:border-box;width:min(100%,var(--dm-reading-width));margin:0 auto;border:0;border-block:1px solid var(--line);background:transparent}
+.office-direct-chat .agent-conversations>summary{padding:6px 20px;min-height:44px;font-size:12px;gap:8px}
+.office-direct-chat .agent-conversations-body{padding-inline:20px}
+.office-direct-chat :is(.conversation>.feed,.remote-conversation>.remote-feed){
+ box-sizing:border-box;width:100%;max-width:var(--dm-reading-width);margin:0 auto;
+ padding:20px!important;gap:24px!important;scrollbar-gutter:stable;
+}
+.office-direct-chat :is(.conversation,.remote-conversation) :is(.msg,.remote-message){
+ margin:0!important;padding:0!important;border:0!important;min-width:0;
+}
+.office-direct-chat :is(.conversation,.remote-conversation) .message-main{gap:5px}
+.office-direct-chat :is(.conversation,.remote-conversation) .message-avatar{width:28px;height:28px;border:0;border-radius:8px;font-size:12px;background:var(--surface-2)}
+.office-direct-chat :is(.conversation,.remote-conversation) .msg-head{justify-content:flex-start;font:500 13px/1.45 var(--sans);gap:8px;margin:0;padding:0}
+.office-direct-chat :is(.conversation,.remote-conversation) .msg-head .msg-reply{margin-left:0;min-height:32px;padding:4px 8px;font-size:12px;color:var(--muted)}
+.office-direct-chat :is(.conversation,.remote-conversation) .msg-head time{font-size:11px;color:var(--muted)}
+.office-direct-chat .conversation .speaker-agent .message-main>.body,
+.office-direct-chat .remote-conversation:not(.office-thread-panel) .remote-message:not(.speaker-you) .message-main>.body{
+ width:auto!important;max-width:100%;margin:0;padding:4px 0!important;
+ border:0!important;background:transparent!important;border-radius:0;
+ font:400 16px/1.65 var(--sans);overflow-wrap:anywhere;
+}
+.office-direct-chat :is(.conversation,.remote-conversation) .speaker-you>.message-main{max-width:min(64ch,85%);width:fit-content;justify-self:end;justify-items:end}
+.office-direct-chat :is(.conversation,.remote-conversation) .speaker-you .message-main>.body{margin:0;padding:11px 15px;border:1px solid var(--line);border-radius:16px;background:var(--surface-2);font:400 16px/1.55 var(--sans)}
+.office-direct-chat :is(.conversation,.remote-conversation) .speaker-you .msg-head{justify-content:flex-end}
+.office-direct-chat :is(.conversation,.remote-conversation) :is(.message-details,.office-message-details){margin:0;border:0!important;width:auto;max-width:100%;padding:0}
+.office-direct-chat :is(.conversation,.remote-conversation) :is(.message-details,.office-message-details)>summary{min-height:28px;padding:0 3px;font:400 12px/1.4 var(--sans);color:var(--muted)}
+.office-direct-chat :is(.conversation,.remote-conversation) :is(.message-details,.office-message-details)[open]{width:100%}
+.office-direct-chat .office-dm-receipt{font-size:11px;line-height:1.4;min-height:20px}
+.office-console-shell.office-direct-chat>.office-main>.office-console-dock{
+ box-sizing:border-box;width:100%;max-width:calc(var(--dm-reading-width) + 56px);
+ margin:0 auto;padding:10px 20px max(12px,env(safe-area-inset-bottom))!important;
+ grid-template-columns:minmax(0,1fr) 52px;gap:5px 10px;border:0;
+}
+.office-direct-chat .owner-console-heading{font:400 12px/1.4 var(--sans);margin:0;color:var(--muted)}
+.office-console-shell.office-direct-chat>.office-main>.office-console-dock>form.office-composer{
+ min-height:64px!important;padding:8px 12px!important;border-radius:16px!important;box-shadow:none!important;
+}
+.office-direct-chat .office-composer-input{font-size:16px!important;line-height:1.5!important}
+.office-direct-chat .office-console-dock .owner-dm-launcher{width:52px;min-width:52px;min-height:52px;height:auto;border-radius:13px;font-size:11px;gap:3px}
+.office-direct-chat .owner-dm-launcher img{width:23px;height:23px}
+@media(max-width:820px){
+ .office-direct-chat{--dm-reading-width:100%}
+ .office-direct-chat :is(.conversation-head,.remote-page-head){padding:10px 14px!important}
+ .office-direct-chat .conversation-title h1{font-size:18px!important}
+ .office-direct-chat .conversation-title{gap:9px;align-items:flex-start}
+ .office-direct-chat .conversation-actions,.office-direct-chat .remote-conversation:not(.office-thread-panel)>.remote-page-head>.btn-row{gap:10px!important}
+ .office-direct-chat .conversation-title .sub,.office-direct-chat .participant-states{font-size:11px}
+ .office-direct-chat :is(.conversation>.feed,.remote-conversation>.remote-feed){padding:14px!important;gap:20px!important;scrollbar-gutter:auto}
+ .office-direct-chat .agent-conversations>summary{padding-inline:14px}
+ .office-direct-chat :is(.conversation,.remote-conversation) .speaker-you>.message-main{max-width:88%}
+ .office-direct-chat :is(.conversation,.remote-conversation) .msg-head .msg-reply,.office-direct-chat :is(.conversation,.remote-conversation) :is(.message-details,.office-message-details)>summary{min-height:44px}
+ .office-console-shell.office-direct-chat>.office-main>.office-console-dock{padding-inline:12px!important;grid-template-columns:minmax(0,1fr) 48px;gap:4px 8px}
+ .office-direct-chat .office-console-dock .owner-dm-launcher{width:48px;min-width:48px;min-height:56px}
+}
+@media(pointer:coarse){.office-direct-chat .activity-observation>summary{min-height:44px}}
+@media(forced-colors:active){.office-direct-chat :is(.msg-reply,.message-details>summary,.office-message-details>summary):focus-visible{outline:2px solid Highlight}}
+
+.office-direct-chat :is(.conversation-head,.remote-conversation:not(.office-thread-panel)>.remote-page-head){display:flex!important;align-items:center;position:relative;gap:10px;border-bottom:1px solid var(--line)!important}
+.office-direct-chat :is(.conversation-head,.remote-conversation:not(.office-thread-panel)>.remote-page-head)>.conversation-title{display:flex;align-items:center;min-width:0;flex:1;gap:10px}
+.office-direct-chat :is(.conversation-head,.remote-conversation:not(.office-thread-panel)>.remote-page-head)>.conversation-title>div{display:flex;flex-direction:column;min-width:0;flex:1}
+.office-direct-chat :is(.conversation-head,.remote-conversation:not(.office-thread-panel)>.remote-page-head)>.conversation-title>:first-child{width:32px;height:32px;flex:none;object-fit:contain}
+.office-direct-chat :is(.conversation-head,.remote-conversation:not(.office-thread-panel)>.remote-page-head) h1{padding-left:0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.office-direct-chat .conversation-head>.conversation-actions,.office-direct-chat .remote-conversation:not(.office-thread-panel)>.remote-page-head>.btn-row{flex:none;align-items:center}
+.office-direct-chat .seat-scope-note{grid-area:3/1/4/-1;font-size:12px!important}
+.office-direct-chat .dm-profile-details{position:relative;flex:none;border:0;margin:0;padding:0}
+.office-direct-chat .dm-profile-details>summary{list-style:none;display:grid;place-items:center;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;padding:0;border:1px solid var(--line);font:400 15px/1 var(--sans);cursor:pointer;border-radius:8px;color:var(--ink)}
+.office-direct-chat .dm-profile-details>summary::-webkit-details-marker{display:none}
+@media (hover:hover){.office-direct-chat .dm-profile-details>summary:hover{background:var(--surface-2);color:var(--ink)}}
+.office-direct-chat .dm-profile-popover{position:absolute;z-index:40;right:0;top:calc(100% + 6px);box-sizing:border-box;width:min(340px,calc(100vw - 28px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));max-height:45dvh;overflow:auto;overscroll-behavior:contain;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);box-shadow:0 12px 32px #0002;font:400 14px/1.5 var(--sans);text-align:left}
+.office-direct-chat .dm-profile-popover p{margin:0 0 10px!important;font-size:14px!important;line-height:1.5!important}
+.office-direct-chat .dm-profile-popover p:last-child{margin-bottom:0!important}
+.office-direct-chat .dm-profile-popover .participant-states{display:grid;gap:6px}
+.office-direct-chat .dm-staffmor-entry{box-sizing:border-box;height:32px!important;min-height:32px!important;padding-block:0!important;display:inline-flex;align-items:center;font:600 13px/1.4 var(--sans);padding:8px 12px;border:1px solid var(--line);border-radius:10px;white-space:nowrap}
+.office-direct-chat .agent-conversations{border:0!important}
+.office-direct-chat .agent-conversations>summary{color:var(--muted);font-weight:500}
+.office-direct-chat .owner-console-heading{display:none}
+.office-direct-chat :is(.conversation,.remote-conversation) :is(.message-details,.office-message-details){box-shadow:none!important;border-radius:0!important}
+@media(max-width:820px){
+ .office-direct-chat :is(.conversation-head,.remote-conversation:not(.office-thread-panel)>.remote-page-head){column-gap:6px}
+ .office-direct-chat .dm-staffmor-entry{padding-inline:9px;font-size:12px}
+ .office-direct-chat .conversation-head .activity-line,.office-direct-chat .remote-conversation:not(.office-thread-panel)>.remote-page-head .conversation-title>div>.comm-activity{margin-left:0!important}
+ .office-direct-chat .activity-observation>summary{min-height:44px}
+}
+
+.office-direct-chat :is(.conversation-head,.remote-conversation:not(.office-thread-panel)>.remote-page-head){min-height:0!important;padding-block:8px!important;row-gap:0!important}
+.office-direct-chat .conversation-head .activity-line{align-items:center;gap:8px;flex-wrap:nowrap}
+.office-direct-chat .conversation-head .activity-line .activity-observation{flex:none}
+.office-direct-chat .conversation-head .activity-line .activity-observation>summary{min-height:24px;padding:0 4px}
+.office-direct-chat .conversation-head .activity-line .activity-observation>p{font-size:13px;line-height:1.5}
+.office-direct-chat .conversation-head .activity-line>.comm-activity{min-width:0;flex:1}
+.office-direct-chat .dm-profile-popover .agent-conversations{width:100%;margin-top:12px}
+.office-direct-chat .dm-profile-popover .agent-conversations>summary{padding:0;min-height:44px}
+.office-direct-chat .dm-profile-popover .agent-conversations-body{padding:0}
+.office-console-shell.owner-workspace-shell.office-direct-chat>.office-main>.office-console-dock{grid-template-rows:auto!important;border-top:0!important}
+.office-console-shell.owner-workspace-shell.office-direct-chat>.office-main>.office-console-dock>form.office-composer{grid-row:1!important}
+.office-console-shell.owner-workspace-shell.office-direct-chat>.office-main>.office-console-dock>.owner-dm-launcher{grid-row:1!important}
+.office-console-shell.owner-workspace-shell.office-direct-chat .office-console-dock>form.office-composer.office-reference-composer{padding:6px 8px!important}
+.office-direct-chat .catalog-composer-picker>summary{padding-block:0!important;min-height:36px!important}
+@media(max-height:520px){
+ .office-direct-chat :is(.conversation-head,.remote-conversation:not(.office-thread-panel)>.remote-page-head){padding-block:4px!important}
+ .office-direct-chat .conversation-head .activity-line,.office-direct-chat .remote-conversation:not(.office-thread-panel)>.remote-page-head .conversation-title>div>.comm-activity{font-size:11px!important}
+ .office-console-shell.office-direct-chat>.office-main>.office-console-dock{padding-block:4px!important}
+}
+
+.office-direct-chat :is(.conversation-head,.remote-conversation:not(.office-thread-panel)>.remote-page-head){overflow:visible!important}
+.office-direct-chat .dm-profile-popover{max-height:min(45dvh,calc(var(--office-visible-height,100dvh) - 270px))}
+.office-direct-chat :is(.conversation,.remote-conversation) .speaker-you:has(>.message-main){grid-template-columns:minmax(0,1fr)!important}
+.office-direct-chat :is(.conversation,.remote-conversation) .speaker-you>.message-avatar{display:none!important}
+.office-direct-chat .office-console-dock>form.office-reference-composer{position:relative}
+.office-direct-chat .office-reference-composer .office-composer-secondary>.office-direct-upload{
+ display:grid;place-items:center;box-sizing:border-box;width:44px;height:44px;min-width:44px;min-height:44px;
+ border:0;border-radius:50%;padding:0;margin:0;background:transparent;color:var(--ink);font:300 27px/1 var(--sans);
+}
+@media (hover:hover){.office-direct-chat .office-reference-composer .office-composer-secondary>.office-direct-upload:hover:not(:disabled){background:var(--surface-2)}}
+.office-direct-chat .office-reference-composer .office-composer-secondary>details{position:absolute;right:8px;top:2px}
+.office-direct-chat .office-reference-composer .office-composer-secondary>details>summary::after{content:'⋯';font:500 23px/1 var(--sans)}
+.office-direct-chat .office-reference-composer .office-composer-secondary>details[open]>.office-composer-menu{left:auto!important;right:0;top:auto;bottom:calc(100% + 8px);max-height:calc(var(--office-visible-height,100dvh) - 180px);overflow:auto}
+.office-direct-chat .catalog-composer-picker>summary{min-height:44px!important}
+
+.office-direct-chat :is(.conversation-head,.remote-conversation:not(.office-thread-panel)>.remote-page-head){position:relative!important}
+.office-direct-chat .dm-profile-details{position:static}
+.office-direct-chat .office-reference-composer :is(.office-composer-toolbar,.office-composer-secondary){position:static!important}
+.office-direct-chat .office-reference-composer .office-composer-secondary>details>summary{display:grid!important;place-items:center;box-sizing:border-box;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important}
+.office-direct-chat .office-reference-composer .office-composer-input{padding-right:56px!important}
+
+.office-console-shell.owner-workspace-shell.office-direct-chat :is(.conversation>.feed,.remote-conversation>.remote-feed){gap:16px!important}
+.office-console-shell.owner-workspace-shell.office-direct-chat :is(.conversation,.remote-conversation) .message-main{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:0 8px!important;align-content:start!important}
+.office-console-shell.owner-workspace-shell.office-direct-chat :is(.conversation,.remote-conversation) .msg-head{grid-row:1;grid-column:1;margin:0!important;padding:0!important;gap:8px!important}
+.office-console-shell.owner-workspace-shell.office-direct-chat :is(.conversation,.remote-conversation) .message-main>.body{grid-row:2;grid-column:1/-1;margin:0!important}
+.office-console-shell.owner-workspace-shell.office-direct-chat :is(.conversation,.remote-conversation) .message-main>:is(.office-dm-receipt,.office-message-status){grid-row:3;grid-column:1/-1;font-size:11px!important;line-height:1.4!important;margin:4px 0 0!important;min-height:0!important}
+.office-console-shell.owner-workspace-shell.office-direct-chat :is(.conversation,.remote-conversation) .message-main>:is(.message-details,.office-message-details){grid-row:1;grid-column:2;justify-self:end;align-self:start;margin:0!important}
+.office-console-shell.owner-workspace-shell.office-direct-chat :is(.conversation,.remote-conversation) .message-main>:is(.message-details,.office-message-details)[open]{grid-row:4;grid-column:1/-1;width:100%;margin-top:8px!important}
+.office-console-shell.owner-workspace-shell.office-direct-chat :is(.conversation,.remote-conversation) .speaker-you>.message-main{justify-items:end}
+.office-console-shell.owner-workspace-shell.office-direct-chat :is(.conversation,.remote-conversation) .speaker-you .message-main>.body{padding:10px 14px!important}
+.office-direct-chat .agent-timeline{border:0!important;border-radius:0;background:transparent!important;margin:8px 0 0!important;padding:0!important}
+.office-direct-chat .agent-timeline>summary{font:500 13px/1.4 var(--sans);color:var(--muted);min-height:44px;display:flex;align-items:center;padding:0!important}
+.office-direct-chat .office-composer-context{display:block!important;min-width:0;max-width:100%;white-space:normal;overflow:visible!important}
+.office-direct-chat .office-composer-context :is(.notice,[role=alert],.send-error){box-sizing:border-box;max-width:100%;min-width:0;white-space:normal!important;overflow-wrap:anywhere;font-size:13px!important;line-height:1.45!important}
+.office-direct-chat .office-composer-context .with-pose{display:grid!important;grid-template-columns:32px minmax(0,1fr);align-items:center;gap:8px;padding:8px!important}
+.office-direct-chat .office-composer-context .with-pose .staffmor-reaction-portrait{width:32px!important;height:40px!important;min-width:0;max-width:32px}
+.office-direct-chat .office-composer-context .with-pose .staffmor-reaction-portrait img{width:32px!important;height:40px!important;object-fit:contain}
+@media(max-width:820px){.office-console-shell.owner-workspace-shell.office-direct-chat :is(.conversation>.feed,.remote-conversation>.remote-feed){gap:14px!important}}
+
+.office-direct-chat .agent-timeline>summary::before{content:'›';font-size:20px;line-height:1;margin-right:8px}
+.office-direct-chat .agent-timeline[open]>summary::before{content:'⌄'}
+
+.office-console-shell.owner-workspace-shell.office-direct-chat .office-console-dock form.office-reference-composer .office-composer-secondary>details>summary::after{content:'⋯'!important;font:500 23px/1 var(--sans)!important}
+.office-console-shell.owner-workspace-shell.office-direct-chat form.office-reference-composer>.office-composer-context:has(.notice.error){height:auto!important;max-height:none!important;overflow:visible!important;white-space:normal!important}
+.office-direct-chat form.office-reference-composer .notice.error{display:grid!important;grid-template-columns:32px minmax(0,1fr);align-items:center;gap:8px;padding:8px!important;min-width:0;max-width:100%;box-sizing:border-box}
+.office-direct-chat form.office-reference-composer .notice.error :is(span,p){white-space:normal!important;overflow-wrap:anywhere!important;min-width:0;line-height:1.45}
+.office-direct-chat form.office-reference-composer .notice.error>.pose{width:32px!important;height:40px!important;object-fit:contain}
+
+.office-console-shell.owner-workspace-shell.office-direct-chat .office-console-dock form.office-reference-composer .office-composer-secondary>details[open]>.office-composer-menu{left:auto!important;right:0!important;top:auto!important;bottom:calc(100% + 8px)!important;width:min(320px,calc(100vw - 40px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));max-width:calc(100vw - 40px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))!important;box-sizing:border-box;max-height:calc(var(--office-visible-height,100dvh) - 160px)!important;overflow:auto!important}
+
+.office-console-shell.owner-workspace-shell.office-direct-chat .office-console-dock form.office-reference-composer .office-composer-secondary>details[open]>.office-composer-menu{width:min(320px,calc(100vw - 96px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)))!important;max-width:min(320px,calc(100vw - 96px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)))!important;max-height:min(400px,calc(var(--office-visible-height,100dvh) - 270px))!important}
+.office-direct-chat .office-composer-menu button{min-height:44px}
+
+.office-direct-chat .office-reference-composer .office-composer-secondary{display:contents!important}
+.office-direct-chat .office-reference-composer .office-composer-secondary>.office-direct-upload{grid-column:1;grid-row:3;align-self:center}
+.office-direct-chat .office-reference-composer .office-composer-secondary>details{position:relative!important;right:auto!important;top:auto!important;grid-column:3;grid-row:2;align-self:center;justify-self:end}
+
+@media(max-height:520px){
+ .office-console-shell.owner-workspace-shell.office-direct-chat :is(.conversation>.feed,.remote-conversation>.remote-feed){padding-block:4px 0!important;gap:8px!important}
+ .office-direct-chat :is(.conversation>.feed,.remote-conversation>.remote-feed)>.agent-timeline{margin:0!important;margin-top:-8px!important}
+}
+
+.office-console-shell.owner-workspace-shell :is(.conversation,.remote-conversation) .message-main>.message-actions{grid-column:1/-1;grid-row:auto;display:flex;align-items:flex-start;justify-content:flex-start;gap:8px;margin-top:4px;min-width:0;width:100%}
+.office-console-shell.owner-workspace-shell :is(.conversation,.remote-conversation) .message-actions>.msg-reply{flex:none;min-width:44px;min-height:44px;padding:8px;font:500 12px/1.4 var(--sans);color:var(--muted);margin:0;border:0;background:transparent;border-radius:6px}
+.office-console-shell.owner-workspace-shell :is(.conversation,.remote-conversation) .message-actions>:is(.message-details,.office-message-details){flex:1;min-width:0;margin:0!important;align-self:stretch;width:auto!important}
+.office-console-shell.owner-workspace-shell :is(.conversation,.remote-conversation) .message-actions>:is(.message-details,.office-message-details)>summary{display:flex;align-items:center;min-width:44px;min-height:44px;padding:8px!important;font:500 12px/1.4 var(--sans);width:fit-content}
+.office-console-shell.owner-workspace-shell :is(.conversation,.remote-conversation) .message-actions .message-detail-body,.office-console-shell.owner-workspace-shell :is(.conversation,.remote-conversation) .message-actions .office-message-detail-body{margin-top:4px;padding:12px;border-left:2px solid var(--line);font-size:13px;line-height:1.5}
+.office-console-shell.owner-workspace-shell .message-actions :is(button,summary):focus-visible{outline:2px solid var(--focus,var(--accent));outline-offset:2px}
+.office-direct-chat .conversation-title [hidden],.office-direct-chat .activity-line[hidden],.comm-activity[hidden]{display:none!important}
+.office-console-shell.owner-workspace-shell .staffmor-feedback-dismiss{min-width:44px;min-height:44px;align-self:start}
+
+.office-console-shell.owner-workspace-shell.office-direct-chat :is(.conversation,.remote-conversation) .message-main{display:flex!important;flex-direction:column;align-items:stretch;gap:0!important}
+.office-console-shell.owner-workspace-shell.office-direct-chat :is(.conversation,.remote-conversation) .speaker-you .message-main>.body{align-self:flex-end}
+.office-console-shell.owner-workspace-shell.office-direct-chat :is(.conversation,.remote-conversation) .speaker-you .msg-head{align-self:flex-end}
+
+.home-conversation-notice{display:inline-flex;align-items:center;gap:8px;min-width:0}.home-conversation-notice button{min-width:44px;min-height:44px}
+
+.owner-workspace-shell.has-thread .owner-page-content{display:flex;flex-direction:column;overflow:hidden;padding:12px 24px;min-height:0}
+.owner-workspace-shell.has-thread .office-reading-pane{grid-template-columns:minmax(0,1fr)!important}
+.owner-workspace-shell.has-thread .owner-page-content>.thread-panel{grid-column:auto;grid-row:auto;border:0;flex:1;width:100%;max-width:960px;margin:0 auto;background:transparent}
+.owner-workspace-shell.has-thread .office-thread-layout,.owner-workspace-shell.has-thread .office-thread-layout.thread-wide{grid-template-columns:minmax(0,1fr)!important;width:100%;max-width:960px;margin:0 auto;min-height:0;height:100%}
+.owner-workspace-shell.has-thread .office-thread-layout>.office-parent{display:none!important}
+.owner-workspace-shell.has-thread .office-thread-panel{border:0;padding:0;display:flex;flex-direction:column;min-height:0}
+.owner-workspace-shell.has-thread .thread-head,.owner-workspace-shell.has-thread .office-thread-panel>.remote-page-head{border:0;padding:0 0 6px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;min-height:44px}
+.owner-workspace-shell.has-thread .thread-head h2,.owner-workspace-shell.has-thread .office-thread-panel>.remote-page-head h2{font:500 14px/1.4 var(--sans);color:var(--muted);margin:0}
+.owner-workspace-shell.has-thread .thread-head button{min-width:44px;min-height:44px;font-size:24px}
+.owner-workspace-shell.has-thread .thread-feed,.owner-workspace-shell.has-thread .office-thread-panel>.remote-feed{padding:12px 0;flex:1;min-height:0;overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain}
+.owner-workspace-shell.has-thread .thread-feed .msg,.owner-workspace-shell.has-thread .office-thread-panel .remote-message{max-width:100%;width:100%;margin:0 0 16px}
+.owner-workspace-shell.has-thread .thread-write,.owner-workspace-shell.has-thread .office-thread-panel>button{align-self:flex-start;min-height:44px;border:0;font-size:13px;padding:8px 12px;flex:none}
+.owner-chat-context{border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--accent) 4%,var(--surface));padding:14px 18px;margin:0 0 8px;flex:none;min-width:0;max-height:45%;overflow:auto}
+.owner-topic-eyebrow{font:600 11px/1.4 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.owner-topic-heading h3{font:500 clamp(20px,2vw,24px)/1.25 var(--serif);letter-spacing:-.01em;margin:5px 0 4px;max-width:48ch;overflow-wrap:anywhere}
+.owner-topic-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font:400 13px/1.45 var(--sans);color:var(--muted)}
+.owner-topic-details>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--accent);gap:8px}
+.owner-topic-details>summary:before{content:'›';font-size:20px}.owner-topic-details[open]>summary:before{transform:rotate(90deg)}
+.owner-topic-record{padding:12px 0;max-width:64ch;color:var(--ink)}.owner-topic-record h4{font:600 15px/1.45 var(--sans);margin:0 0 8px}.owner-topic-record p{font-size:14px;line-height:1.55;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.owner-topic-record a{display:inline-flex;min-height:44px;align-items:center}
+.owner-topic-actions{display:flex;gap:8px;flex-wrap:wrap}.owner-topic-actions button{font-size:12px;min-height:44px;padding:4px 10px;color:var(--muted)}
+.owner-topic-details>summary:focus-visible,.owner-topic-actions button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:600px){.owner-workspace-shell.has-thread .owner-page-content{padding:8px 16px}.owner-chat-context{padding:10px 12px}.owner-topic-heading h3{font-size:20px}.owner-topic-meta{gap:4px 12px}.owner-topic-record{max-width:100%}}
+
+.owner-workspace-shell.has-thread.thread-compact .office-reading-pane>.office-reading-body{display:block}
+.owner-topic-heading h3{max-width:none}
+
+.owner-workspace-shell.has-thread .office-thread-panel>.remote-page-head{flex-wrap:nowrap;min-height:44px}
+.owner-workspace-shell.has-thread .office-thread-panel>.remote-page-head>div:first-child{flex:1;min-width:0}
+.owner-workspace-shell.has-thread .office-thread-panel>.remote-page-head>.btn-row{flex:none;flex-wrap:nowrap;gap:4px}
+.owner-workspace-shell.has-thread .office-thread-panel>.remote-page-head button{min-width:44px;min-height:44px}
+.owner-workspace-shell.has-thread .office-thread-panel>.remote-page-head>.btn-row>button:last-child{font-size:24px;padding:4px 12px}
+@media(max-width:600px){.owner-topic-heading h3{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}}
+@media(max-height:600px){.owner-chat-context{max-height:45%;padding:6px 10px;margin-bottom:4px}.owner-topic-eyebrow{display:none}.owner-topic-heading h3{font-size:16px;line-height:1.3;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0;max-width:100%}.owner-topic-meta{font-size:11px;flex-wrap:nowrap;gap:8px}.owner-topic-meta>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.owner-topic-details>summary{min-height:44px;white-space:nowrap}.owner-topic-record h4{white-space:normal}.owner-workspace-shell.has-thread .thread-write,.owner-workspace-shell.has-thread .office-thread-panel>button{display:none}}
+
+.owner-workspace-shell.has-thread .office-thread-panel>.remote-page-head>.btn-row{width:auto!important}
+.owner-workspace-shell.has-thread .office-thread-panel>.remote-page-head>.btn-row>.btn{flex:none!important}
+.owner-workspace-shell.has-thread .thread-head h2,.owner-workspace-shell.has-thread .office-thread-panel>.remote-page-head h2{width:fit-content;max-width:100%}
+
+@media(max-height:600px){
+ .owner-workspace-shell.has-thread .thread-head,.owner-workspace-shell.has-thread .office-thread-panel>.remote-page-head{position:relative;height:0;min-height:0;padding:0;overflow:visible}
+ .owner-workspace-shell.has-thread .thread-head>h2,.owner-workspace-shell.has-thread .thread-head>.staffmor-guide-opener,.owner-workspace-shell.has-thread .office-thread-panel>.remote-page-head>div:first-child{display:none}
+ .owner-workspace-shell.has-thread .thread-head>button:not([aria-label^='Close thread']){display:none}
+ .owner-workspace-shell.has-thread .thread-head>button[aria-label^='Close thread'],.owner-workspace-shell.has-thread .office-thread-panel>.remote-page-head>.btn-row{position:absolute;right:0;top:0;z-index:2}
+ .owner-workspace-shell.has-thread .office-thread-panel>.remote-page-head>.btn-row>button:first-child{display:none}
+ .owner-chat-context .owner-topic-heading{padding-right:44px}
+}
+
+.owner-workspace-shell.has-thread .thread-head [aria-label='Chat with Staffmor']{font:500 13px/1.4 var(--sans)}
+.owner-workspace-shell.has-thread .thread-head [aria-label='Chat with Staffmor'] img{width:20px;height:20px}
+@media(max-height:600px){.owner-workspace-shell.has-thread .office-thread-panel>.remote-page-head>.btn-row>:first-child{display:none!important}}
+
+.office-direct-chat .seat-profile{display:grid;gap:12px;margin:0 0 4px}
+.office-direct-chat .dm-profile-popover:has(.seat-profile){max-height:min(80dvh,calc(var(--office-visible-height,100dvh) - 150px))}
+.office-direct-chat .seat-profile-row{display:grid;gap:4px;min-width:0}
+.office-direct-chat .seat-profile-row>:is(label,.seat-profile-label){font:600 12px/1.3 var(--sans);color:var(--muted);letter-spacing:.01em}
+.office-direct-chat .seat-profile :is(.seat-profile-input,.seat-profile-select){box-sizing:border-box;width:100%;min-width:0;min-height:44px;margin:0;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:400 15px/1.35 var(--sans)}
+.office-direct-chat .seat-profile .seat-profile-select{padding-right:32px}
+@media (hover:hover){.office-direct-chat .seat-profile :is(.seat-profile-input,.seat-profile-select):hover:not(:disabled,:focus){border-color:var(--muted)}}
+.office-direct-chat .seat-profile :is(.seat-profile-input,.seat-profile-select):focus{border-color:var(--focus,var(--accent));box-shadow:0 0 0 1px var(--focus,var(--accent))}
+.office-direct-chat .seat-profile :is(.seat-profile-input,.seat-profile-select):focus-visible{outline:2px solid var(--focus,var(--accent));outline-offset:2px}
+.office-direct-chat .seat-profile :is(.seat-profile-input,.seat-profile-select):disabled{opacity:.6}
+.office-direct-chat .seat-profile :is(.seat-profile-input,.seat-profile-select)[aria-busy="true"]{opacity:.7;cursor:progress}
+.office-direct-chat .dm-profile-popover .seat-profile p{margin:0!important}
+.office-direct-chat .dm-profile-popover .seat-profile .seat-profile-note{font-size:12px!important;line-height:1.45!important;color:var(--muted)}
+.office-direct-chat .dm-profile-popover .seat-profile .seat-profile-fixed{font-size:14px!important;color:var(--ink);min-height:24px}
+.office-direct-chat .seat-profile .seat-profile-used[data-used="yes"]{color:var(--ink);font-weight:600}
+.office-direct-chat .dm-profile-popover .seat-profile .seat-profile-error{font-size:13px!important;color:var(--bad-ink,var(--ink))}
+.office-direct-chat .seat-profile .seat-profile-retry{min-height:44px;margin-left:4px}
+.office-direct-chat .dm-profile-popover .seat-profile .seat-profile-last:empty{display:none}
+@media(forced-colors:active){.office-direct-chat .seat-profile :is(.seat-profile-input,.seat-profile-select):focus-visible{outline:2px solid Highlight}}
+
+.office-direct-chat .conversation-title h1{font-size:18px!important;line-height:1.1!important;margin:0 0 2px!important}
+.dm-current-work{display:flex;align-items:center;gap:6px;min-width:0;margin:0!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 13px/1.4 var(--sans);color:var(--muted)}
+.dm-current-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dm-current-work.is-working::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brass,var(--warn,#d8b25a));flex:none}
+.office-direct-chat :is(.conversation-actions,.remote-page-head>.btn-row)>:is(.workspace-top-action,.feed-latest){box-sizing:border-box;width:32px!important;min-width:32px!important;height:32px!important;min-height:32px!important;padding:0!important;border:1px solid var(--line)!important;border-radius:8px!important;font:400 15px/1 var(--sans)!important}
+.office-direct-chat .ap-panel{min-width:0;max-width:840px;width:100%;margin-inline:auto;padding:12px 20px;background:transparent;box-sizing:border-box}
+.office-direct-chat .ap-panel .ap-label:not(#_){margin:0 0 4px;padding:0;font:700 12px/1.3 var(--sans);color:var(--muted)}
+.office-direct-chat .ap-part+.ap-part{margin-top:12px}
+.office-direct-chat .ap-panel .ap-lines:not(#_){list-style:none;margin:0;padding:0}
+.office-direct-chat .ap-panel .ap-lines>li{margin:0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
+.office-direct-chat .ap-panel .ap-line:not(#_){display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:34px!important;margin:0;padding:4px 0!important;border:0;border-radius:0;background:transparent;color:var(--ink);text-align:left}
+.office-direct-chat .ap-panel .ap-line-title:not(#_){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 15px/1.3 var(--sans)}
+.office-direct-chat .ap-panel .ap-line-meta:not(#_){display:flex;gap:6px;align-items:center;white-space:nowrap;font:400 13px/1.3 var(--sans);color:var(--muted)}
+.office-direct-chat .ap-line-meta.is-working::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.office-direct-chat .ap-rest>summary{display:flex;align-items:center;list-style:none;min-height:34px;padding:6px 0;font:400 14px/1.4 var(--sans);color:var(--muted);cursor:pointer}
+.office-direct-chat .ap-rest>summary::-webkit-details-marker{display:none}
+.office-direct-chat .ap-rest>summary::marker{content:""}
+.office-direct-chat .ap-rest>summary::before{content:none!important}
+.office-direct-chat .ap-fold-hide{display:none}
+.office-direct-chat .ap-rest[open] .ap-fold-show{display:none}
+.office-direct-chat .ap-rest[open] .ap-fold-hide{display:inline}
+.office-direct-chat :is(.ap-fold-show,.ap-fold-hide){margin-left:4px;color:var(--accent);font-weight:600}
+.dm-staffmor-inside{display:none}
+@media(max-width:600px){
+ .office-direct-chat :is(.conversation-actions,.remote-page-head>.btn-row)>.dm-staffmor-entry{display:none!important}
+ .office-direct-chat .dm-profile-popover .dm-staffmor-inside{display:inline-flex}
+ .office-direct-chat .ap-panel{padding-inline:14px}
+ .office-direct-chat .ap-fold-counts{display:none}
+}

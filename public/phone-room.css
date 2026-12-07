@@ -1,0 +1,321 @@
+@import url('./native-feel.css');
+@media (max-width:639px) and (min-height:561px){
+  .conversation.of .of-head:not(#_):not(#__){min-height:44px;padding-top:0;padding-bottom:0}
+  .conversation.of .of-head>h1:not(#_):not(#__){font-size:22px}
+  .conversation.of .of-head>.of-hash:not(#_):not(#__){width:24px;height:24px}
+  .conversation.of>.of-headwrap>.of-note:not(#_):not(#__){min-height:0;padding-top:0;padding-bottom:4px}
+  .conversation.of>.of-headwrap>.of-note:not(#_):not(#__)>span{padding-block:4px;font-size:14px;line-height:1.3}
+  .conversation.of[data-of-feed="chat"]>.of-headwrap>.of-note:not(.of-agent-chat):not(:has(>span,>.of-subtabs)):not(#_):not(#__){display:none}
+  .conversation.of>.of-headwrap>.of-agent-chat:not(#_):not(#__){flex-wrap:nowrap;min-height:44px;padding-block:0}
+  .conversation.of>.of-headwrap>.of-agent-chat>.of-agent-chat-count:not(#_):not(#__){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  .office-main:not(#_):not(#__) .office-console-dock .office-composer-address:not(:has(select,button,input)),
+  .office-main:not(#_):not(#__) .office-console-dock .of-hint{display:none!important}
+  html:not(.office-typing) .office-main:not(#_):not(#__):not(#___) form.office-composer{grid-template-columns:auto minmax(0,1fr) auto auto!important;grid-template-rows:auto minmax(48px,auto) auto!important;grid-template-areas:"reply reply reply reply" "skills input more send" "status status status status"!important;column-gap:2px!important}
+  html:not(.office-typing) .office-main:not(#_):not(#__):not(#___) form.office-composer::before{grid-area:2/1/3/-1!important}
+  html:not(.office-typing) .office-main:not(#_):not(#__):not(#___) form.office-composer :is(.skills-discovery-entry,.office-composer-secondary,.office-composer-actions){align-self:center;margin-block:2px!important}
+  html:not(.office-typing) .office-main:not(#_):not(#__):not(#___) form.office-composer .skills-discovery-entry{margin-left:4px!important}
+  html:not(.office-typing) .office-main:not(#_):not(#__):not(#___) form.office-composer>label.field{padding:0 4px!important}
+  html:not(.office-typing) .office-main:not(#_):not(#__):not(#___) form.office-composer .office-composer-send-task:disabled{display:none!important}
+}
+
+@media (min-height:561px){
+  html:not([data-office-compact]):not(.office-typing.office-short) .conversation.of>.of-headwrap>.of-tabs:not(#_):not(#__),
+  html:not([data-office-compact]):not(.office-typing.office-short) .conversation.is-direct>.of-tabs:not(#_):not(#__),
+  html:not([data-office-compact]):not(.office-typing.office-short) .owner-detail .of-tabs:not(#_):not(#__){
+    position:fixed;z-index:30;order:0;left:calc(var(--mb-l,0px) + 14px);right:calc(var(--mb-r,0px) + 14px);bottom:calc(8px + env(safe-area-inset-bottom,0px));
+    width:auto;max-width:460px;margin-inline:auto;display:grid;height:58px;padding:0 6px;border:0;border-radius:29px;
+    background:color-mix(in srgb,var(--of-paper) 86%,transparent);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);
+    box-shadow:inset 0 0 0 1px var(--of-hair),0 12px 32px color-mix(in srgb,#000 28%,transparent)}
+  .conversation.of>.of-headwrap>.of-tabs:not(#_):not(#__)::after,
+  .conversation.is-direct>.of-tabs:not(#_):not(#__)::after,
+  .owner-detail .of-tabs:not(#_):not(#__)::after{display:none}
+  .conversation.of .of-tabs>.of-tab:not(#_):not(#__),
+  .conversation.is-direct .of-tabs>.of-tab:not(#_):not(#__),
+  .owner-detail .of-tabs>.of-tab:not(#_):not(#__){position:relative;flex-direction:column;gap:4px;min-height:58px;padding:0;font:700 11px/1 var(--of-sans);letter-spacing:.01em;color:var(--of-muted)}
+  .conversation.of .of-tabs>.of-tab[aria-pressed="true"]:not(#_):not(#__),
+  .conversation.is-direct .of-tabs>.of-tab[aria-pressed="true"]:not(#_):not(#__),
+  .owner-detail .of-tabs>.of-tab[aria-pressed="true"]:not(#_):not(#__){color:var(--of-ink)}
+  .conversation.of .of-tabs>.of-tab:not(#_):not(#__)::before,
+  .conversation.is-direct .of-tabs>.of-tab:not(#_):not(#__)::before,
+  .owner-detail .of-tabs>.of-tab:not(#_):not(#__)::before{content:"";flex:none;width:24px;height:24px;background:currentColor;-webkit-mask:var(--mb-ico) center/24px 24px no-repeat;mask:var(--mb-ico) center/24px 24px no-repeat}
+  .conversation.of .of-tabs>.of-tab[aria-pressed="true"]:not(#_):not(#__)::before,
+  .conversation.is-direct .of-tabs>.of-tab[aria-pressed="true"]:not(#_):not(#__)::before,
+  .owner-detail .of-tabs>.of-tab[aria-pressed="true"]:not(#_):not(#__)::before{background:var(--of-accent)}
+  #room-filter-foryou{--mb-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 13h5l1.5 2.5h5L16 13h5'/%3E%3Cpath d='M5.6 5h12.8L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z'/%3E%3C/svg%3E")}
+  #room-filter-tasks{--mb-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6.5l1.8 1.8L8.6 5'/%3E%3Cpath d='M3.5 15.5l1.8 1.8L8.6 14'/%3E%3Cpath d='M12 7h8.5M12 16h8.5'/%3E%3C/svg%3E")}
+  #room-filter-shipped{--mb-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 7.5L12 3l8.5 4.5v9L12 21l-8.5-4.5z'/%3E%3Cpath d='M3.5 7.5L12 12l8.5-4.5M12 12v9'/%3E%3C/svg%3E")}
+  #room-filter-all,#room-filter-chat{--mb-ico:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20.5 11.5a8 8 0 0 1-11.9 7L3.5 20l1.6-4.6a8 8 0 1 1 15.4-3.9z'/%3E%3C/svg%3E")}
+  .conversation.of .of-tabs>.of-tab>.of-count:not(#_):not(#__),
+  .conversation.is-direct .of-tabs>.of-tab>.of-count:not(#_):not(#__),
+  .owner-detail .of-tabs>.of-tab>.of-count:not(#_):not(#__){position:absolute;top:5px;left:calc(50% + 6px);min-width:17px;height:17px;margin:0;padding:0 4px;font-size:11px}
+  .conversation.of .of-tabs>.of-tab>.of-dot:not(#_):not(#__),
+  .conversation.is-direct .of-tabs>.of-tab>.of-dot:not(#_):not(#__),
+  .owner-detail .of-tabs>.of-tab>.of-dot:not(#_):not(#__){position:absolute;top:8px;left:calc(50% + 9px);margin:0}
+  @media (hover:hover){.conversation.of .of-tabs>.of-tab:not([aria-pressed="true"]):hover:not(#_):not(#__),
+  .conversation.is-direct .of-tabs>.of-tab:not([aria-pressed="true"]):hover:not(#_):not(#__),
+  .owner-detail .of-tabs>.of-tab:not([aria-pressed="true"]):hover:not(#_):not(#__){color:var(--of-ink)}}
+  html:not([data-office-compact]):not(.office-typing.office-short) .office-main:has(.conversation.of .of-tabs):not(#_):not(#__):not(#___) .office-console-dock,
+  html:not([data-office-compact]):not(.office-typing.office-short) .office-main:has(.conversation.is-direct .of-tabs):not(#_):not(#__):not(#___) .office-console-dock,
+  html:not([data-office-compact]):not(.office-typing.office-short) .office-main:has(.owner-detail .of-tabs):not(#_):not(#__):not(#___) .office-console-dock{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))!important}
+  html:not([data-office-compact]):not(.office-typing.office-short) .of[data-of-feed] .of-jump>button:not(#_):not(#__){bottom:12px}
+}
+@media (max-width:639px) and (min-height:561px){
+  html:not([data-office-compact]):not(.office-typing.office-short) .office-main:has(.conversation.of .of-tabs):not(#_):not(#__):not(#___) .office-console-dock,
+  html:not([data-office-compact]):not(.office-typing.office-short) .office-main:has(.conversation.is-direct .of-tabs):not(#_):not(#__):not(#___) .office-console-dock,
+  html:not([data-office-compact]):not(.office-typing.office-short) .office-main:has(.owner-detail .of-tabs):not(#_):not(#__):not(#___) .office-console-dock{padding-top:6px!important;padding-left:14px!important;padding-right:14px!important}
+  html:not([data-office-compact]):not(.office-typing.office-short) .conversation.of>.of-headwrap>.of-tabs:not(#_):not(#__),
+  html:not([data-office-compact]):not(.office-typing.office-short) .conversation.is-direct>.of-tabs:not(#_):not(#__),
+  html:not([data-office-compact]):not(.office-typing.office-short) .owner-detail .of-tabs:not(#_):not(#__){max-width:none}
+}
+@media (min-width:1120px) and (min-height:561px){
+  .office-main:has(.conversation.of.has-rail) .conversation.of>.of-headwrap>.of-tabs:not(#_){--mb-l:24px;--mb-r:328px}
+  .office-main:has(.conversation.is-direct.has-team-rail) .conversation.is-direct>.of-tabs:not(#_){--mb-l:24px;--mb-r:304px}
+}
+@media (min-width:640px) and (max-width:1119px) and (min-height:560px) and (min-aspect-ratio:3/5) and (max-aspect-ratio:8/5),
+  (horizontal-viewport-segments:2) and (max-width:1119px){
+  .office-main:has(.conversation.has-team-rail>.of-rail) .conversation.of>.of-headwrap>.of-tabs:not(#_),
+  .office-main:has(.conversation.has-team-rail>.of-rail) .conversation.is-direct>.of-tabs:not(#_){--mb-l:var(--fl-start);--mb-r:var(--fl-end,0px)}
+}
+.office-console-shell.office-direct-chat :is(.conversation,.remote-conversation) .message-actions>:is(.message-details,.office-message-details){flex:0 0 auto!important}
+.office-console-shell.office-direct-chat :is(.conversation,.remote-conversation) .speaker-you>.message-main{align-items:flex-end!important}
+.office-console-shell.office-direct-chat :is(.conversation,.remote-conversation) .speaker-you :is(.dm-elsewhere,.reply-ref){align-self:flex-end;text-align:right}
+.office-console-shell.office-direct-chat :is(.conversation,.remote-conversation) .speaker-you .message-actions{justify-content:flex-end!important;width:auto!important}
+
+@media (max-width:639px),(max-width:820px) and (max-height:559px){
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____){--dm-edge:16px;-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____)>main.main{box-sizing:border-box}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-reading-pane{padding:0!important;gap:0!important;box-shadow:none!important;overflow:hidden!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .owner-page-content:has(>.conversation.is-direct){display:flex!important;flex-direction:column!important;flex:1 1 auto!important;min-height:0!important;padding:0!important;overflow:hidden!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;height:100%!important;min-height:0!important;overflow:hidden!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .owner-topbar{height:56px!important;min-height:56px!important;padding:0 var(--dm-edge)!important;border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .owner-topbar .owner-lockup .office-loading-brand{font-weight:600}
+
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.conversation-head{min-height:56px!important;padding:6px var(--dm-edge)!important;column-gap:10px!important;align-items:center!important;border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent)!important;background:var(--design-paper,var(--surface))!important}
+  html[data-office-compact] .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.conversation-head{min-height:52px!important;padding:4px var(--dm-edge)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.conversation-head>.of-dm-back{position:static!important;inset:auto!important;transform:none!important;flex:0 0 44px!important;display:grid!important;place-items:center!important;box-sizing:border-box!important;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border:1px solid color-mix(in srgb,var(--line) 85%,transparent)!important;border-radius:12px!important;background:color-mix(in srgb,var(--surface-2) 45%,var(--surface))!important;color:var(--ink)!important;font:500 24px/1 var(--sans)!important;text-decoration:none!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.conversation-head>.of-dm-back>span{transform:translate(-.5px,-1px)}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.conversation-head>.conversation-title{display:flex!important;align-items:center!important;gap:10px!important;flex:1 1 auto!important;min-width:0!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.conversation-head>.conversation-title>:is(.conversation-avatar,img){width:36px!important;height:36px!important;min-width:36px!important;border-radius:12px!important;box-sizing:border-box!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.conversation-head>.conversation-title>.conversation-avatar{display:grid!important;place-items:center!important;background:var(--accent-soft)!important;color:var(--ink)!important;border:1px solid color-mix(in srgb,var(--accent) 28%,var(--line))!important;font:700 14px/1 var(--sans)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.conversation-head>.conversation-title>div{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:2px!important;min-width:0!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.conversation-head h1{margin:0!important;padding:0!important;font:700 18px/1.18 var(--sans)!important;letter-spacing:-.015em!important;color:var(--ink)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.conversation-head .dm-current-work{margin:0!important;gap:6px!important;font:500 13px/1.25 var(--sans)!important;color:var(--muted)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.conversation-head .dm-current-work.is-working{font-weight:600!important;color:color-mix(in srgb,var(--ink) 84%,var(--muted))!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.conversation-head .dm-current-work.is-working::before{width:7px!important;height:7px!important;background:var(--accent)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.conversation-head>.conversation-actions{display:flex!important;align-items:center!important;gap:0!important;margin-left:auto!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.conversation-head .conversation-actions>:is(.workspace-top-action,.feed-latest):not([hidden]){display:grid!important;place-items:center!important;box-sizing:border-box!important;width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;margin:0!important;padding:0!important;border:1px solid color-mix(in srgb,var(--line) 85%,transparent)!important;border-radius:12px!important;background:color-mix(in srgb,var(--surface-2) 45%,var(--surface))!important;color:var(--ink)!important;font:600 16px/1 var(--sans)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .dm-profile-popover{left:var(--dm-edge)!important;right:auto!important;width:min(344px,calc(100vw - 32px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)))!important;border-radius:16px!important;box-shadow:0 12px 32px color-mix(in srgb,var(--ink) 22%,transparent)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .activity-observation>summary{display:inline-flex!important;align-items:center!important;min-height:44px!important;min-width:44px!important;padding:0 6px!important}
+
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.feed{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;min-height:0!important;padding:12px var(--dm-edge) 16px!important;gap:14px!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct:has(.feed-latest:not([hidden]))>.feed:not(.is-under){-webkit-mask-image:linear-gradient(to bottom,var(--ink) 0,var(--ink) calc(100% - 20px),transparent 100%)!important;mask-image:linear-gradient(to bottom,var(--ink) 0,var(--ink) calc(100% - 20px),transparent 100%)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct:has(.feed-latest:not([hidden]))>.feed.is-under{-webkit-mask-image:linear-gradient(to bottom,transparent 0,var(--ink) 24px,var(--ink) calc(100% - 20px),transparent 100%)!important;mask-image:linear-gradient(to bottom,transparent 0,var(--ink) 24px,var(--ink) calc(100% - 20px),transparent 100%)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.feed>.ap-panel{margin:-12px calc(-1 * var(--dm-edge)) 2px!important;width:calc(100% + 2 * var(--dm-edge))!important;max-width:none!important;padding:10px var(--dm-edge) 8px!important;border-bottom:1px solid color-mix(in srgb,var(--line) 65%,transparent)!important;background:color-mix(in srgb,var(--surface-2) 38%,var(--surface))!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .ap-panel .ap-part{margin:0!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .ap-panel .ap-part+.ap-part{margin-top:8px!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .ap-panel .ap-label{margin:0 0 2px!important;font:700 11px/1.25 var(--sans)!important;letter-spacing:.08em!important;text-transform:uppercase!important;color:var(--muted)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .ap-panel .ap-lines>li:last-child{border-bottom:0!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .ap-panel .ap-line{width:100%!important;min-height:44px!important;margin:0!important;padding:6px 0!important;gap:12px!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .ap-panel .ap-line-title{font:600 15px/1.3 var(--sans)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .ap-panel .ap-line-meta{font:600 13px/1.3 var(--sans)!important;font-variant-numeric:tabular-nums}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .ap-panel .ap-rest>summary{min-height:44px!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct :is(.ap-none,.comm-dm-empty){margin:auto!important;max-width:28ch!important;padding:24px 8px!important;font:500 15.5px/1.5 var(--sans)!important;color:var(--muted)!important;text-align:center!important;overflow-wrap:anywhere!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .ap-older{display:flex!important;justify-content:center!important;margin:0!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .ap-older>button{min-height:44px!important;min-width:44px!important;padding:0 18px!important;border-radius:22px!important;background:color-mix(in srgb,var(--surface-2) 60%,var(--surface))!important;border:1px solid color-mix(in srgb,var(--line) 82%,transparent)!important;color:var(--ink)!important;font:600 13px/1 var(--sans)!important}
+
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg.speaker-agent{display:grid!important;grid-template-columns:32px minmax(0,1fr)!important;column-gap:8px!important;row-gap:4px!important;align-items:start!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg.speaker-agent>.message-main{display:contents!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg.speaker-agent>.message-main>*{grid-column:2!important;grid-row:auto!important;order:0!important;min-width:0}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg.speaker-agent>.message-main>.msg-head{grid-column:1/-1!important;padding-left:42px!important;order:-4!important;margin:0 0 1px!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg.speaker-agent>.message-main>:is(.reply-ref,.about-ref){grid-column:1/-1!important;padding-left:42px!important;order:-3!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg.speaker-agent>.message-main>.dm-elsewhere{grid-column:2!important;padding-left:0!important;order:-3!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg.speaker-agent>.message-avatar{grid-column:1!important;grid-row:auto!important;order:0!important;align-self:start!important;width:32px!important;height:32px!important;min-width:32px!important;margin:0!important;border-radius:10px!important;display:grid!important;place-items:center!important;background:var(--surface-2)!important;color:var(--ink)!important;border:1px solid color-mix(in srgb,var(--line) 80%,transparent)!important;font:700 12.5px/1 var(--sans)!important;box-sizing:border-box!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg.speaker-agent>.message-avatar.is-staffmor{background:transparent!important;border:0!important;object-fit:contain}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg.speaker-agent>.message-main>p.body{width:fit-content!important;max-width:100%!important;justify-self:start!important;margin:0!important;padding:10px 14px!important;border-radius:16px!important;background:var(--surface-2)!important;border:1px solid color-mix(in srgb,var(--line) 82%,transparent)!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--ink) 5%,transparent)!important;color:var(--ink)!important;font:450 16px/1.48 var(--sans)!important;overflow-wrap:anywhere!important;box-sizing:border-box!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg.speaker-agent>.message-main>.th-turn{width:100%!important;margin:0!important;padding:10px 14px!important;border-radius:16px!important;background:color-mix(in srgb,var(--surface-2) 40%,var(--surface))!important;border:1px solid color-mix(in srgb,var(--line) 76%,transparent)!important;box-sizing:border-box!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg.speaker-agent>.message-main>.th-turn>.th-body{padding:0!important;gap:6px!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg.speaker-agent>.message-main>.th-turn .th-said{font:450 15.5px/1.45 var(--sans)!important;color:color-mix(in srgb,var(--ink) 88%,var(--muted))!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct:not([data-show-thoughts="false"]) .msg.speaker-agent>.message-main>:is(.th-turn:has(+p.body),p.body:has(+.th-turn)){width:100%!important;border-radius:16px 16px 0 0!important;border-bottom:1px solid color-mix(in srgb,var(--line) 58%,transparent)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct:not([data-show-thoughts="false"]) .msg.speaker-agent>.message-main>:is(.th-turn+p.body,p.body+.th-turn){width:100%!important;margin-top:-4px!important;border-radius:0 0 16px 16px!important;border-top:0!important;box-shadow:none!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .th-steps>summary{min-height:36px!important;min-width:44px!important;margin:0 0 6px 0!important;padding:4px 10px!important;font:600 13.5px/1.2 var(--sans)!important}
+
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg.speaker-you{display:flex!important;flex-direction:column!important;align-items:flex-end!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg.speaker-you>.message-main{display:flex!important;flex-direction:column!important;align-items:flex-end!important;max-width:86%!important;width:fit-content!important;gap:4px!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg.speaker-you .msg-head{justify-content:flex-end!important;gap:6px!important;margin:0 0 1px!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg.speaker-you .message-main>p.body{margin:0!important;padding:10px 14px!important;border-radius:16px!important;background:color-mix(in srgb,var(--accent) 15%,var(--surface-2))!important;border:1px solid color-mix(in srgb,var(--accent) 34%,var(--line))!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--surface) 55%,transparent)!important;color:var(--ink)!important;font:450 16px/1.48 var(--sans)!important;overflow-wrap:anywhere!important;box-sizing:border-box!important}
+  :root[data-theme="dark"] .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg.speaker-you .message-main>p.body{background:color-mix(in srgb,var(--accent) 22%,color-mix(in srgb,var(--surface-2) 72%,var(--surface)))!important;border-color:color-mix(in srgb,var(--accent) 44%,var(--line))!important;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--accent) 22%,transparent)!important}
+
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg-head .who{font:600 14px/1.3 var(--sans)!important;color:var(--ink)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg-head time{font:500 12px/1.3 var(--sans)!important;color:var(--muted)!important;font-variant-numeric:tabular-nums!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .body a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere;word-break:break-word}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .dm-elsewhere{margin:0 0 2px!important;font:500 12.5px/1.35 var(--sans)!important;color:var(--muted)!important;overflow-wrap:anywhere!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .dm-elsewhere>a{display:inline-flex!important;align-items:center!important;min-height:30px!important;margin:0!important;padding:2px 0!important;color:var(--muted)!important;text-decoration:underline!important;text-decoration-color:color-mix(in srgb,var(--line) 90%,transparent)!important;text-underline-offset:3px!important;overflow-wrap:anywhere!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .message-actions{display:flex!important;align-items:center!important;gap:2px!important;margin:0!important;width:auto!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg.speaker-agent .message-actions{justify-self:start!important;margin-left:-8px!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .msg.speaker-you .message-actions{margin-right:0!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .message-actions>:is(.msg-reply,.message-details>summary,.office-message-details>summary),
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .message-actions>:is(.message-details,.office-message-details)>summary{display:inline-flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;min-width:44px!important;min-height:44px!important;margin:-8px 0!important;padding:0 8px!important;font:600 12.5px/1 var(--sans)!important;color:var(--muted)!important;border-radius:8px!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .message-main>:is(.office-dm-receipt,.office-message-status){display:inline-flex!important;align-items:center!important;justify-content:flex-end!important;gap:6px!important;margin:2px 0 0!important;font:600 12.5px/1.35 var(--sans)!important;color:var(--muted)!important;font-variant-numeric:tabular-nums}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .message-main>.office-dm-receipt::before{content:"";width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--muted) 72%,var(--ink));flex:none}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .message-main>.office-dm-receipt:is([data-state="sent"],[data-state="pending"],[title*=": started "])::before,
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct:has(.office-dm-reply-progress) .msg.speaker-you:last-of-type .message-main>.office-dm-receipt::before{background:var(--accent)}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .message-main>.office-dm-receipt:is([data-state="uncertain"],[data-state="declined"],[data-state="refused"])::before{background:var(--bad-ink,var(--accent))}
+
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .of-shots{margin:2px 0!important;gap:8px!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .of-shots>.of-shot{min-width:44px!important;min-height:44px!important;width:88px!important;height:88px!important;border-radius:12px!important;border:1px solid color-mix(in srgb,var(--ink) 16%,var(--line))!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .of-shots>.of-shot:only-child{width:min(220px,100%)!important;height:auto!important;aspect-ratio:16/10}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .ds-turn:not(:has(>.ds-user-row)){margin:0 0 2px 40px!important;font:450 15.5px/1.48 var(--sans)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .ds-turn:has(>.ds-user-row){margin:0!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .ds-work{padding:10px 14px!important;border-left:0!important;border-radius:16px!important;background:color-mix(in srgb,var(--surface-2) 40%,var(--surface))!important;border:1px solid color-mix(in srgb,var(--line) 76%,transparent)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .ds-turn .dw-steps{margin:0 0 6px!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .ds-turn .dw-steps>summary{min-height:44px!important;min-width:44px!important;margin:-8px 0 -8px -8px!important;padding:0 10px 0 8px!important;font:600 13.5px/1.2 var(--sans)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .dw-md .dw-code{margin:8px 0 2px!important;padding:0!important;border-radius:10px!important;background:var(--surface)!important;border:1px solid color-mix(in srgb,var(--line) 85%,transparent)!important;font-size:13px!important;line-height:1.45!important;overflow:hidden!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .dw-md .dw-code>code{display:block!important;margin:0 12px!important;padding:10px 0!important;overflow-x:auto!important}
+
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .office-dm-reply-progress{display:grid!important;grid-template-columns:32px minmax(0,1fr)!important;column-gap:8px!important;align-items:start!important;margin:0!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .office-dm-reply-progress>.message-avatar{width:32px!important;height:32px!important;min-width:32px!important;margin:0!important;border-radius:10px!important;display:grid!important;place-items:center!important;background:var(--surface-2)!important;color:var(--ink)!important;border:1px solid color-mix(in srgb,var(--line) 80%,transparent)!important;font:700 12.5px/1 var(--sans)!important;box-sizing:border-box!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .office-dm-reply-progress>.th-col{display:grid!important;width:fit-content!important;max-width:100%!important;min-width:0!important;padding:0 12px!important;border-radius:12px!important;background:color-mix(in srgb,var(--surface-2) 65%,var(--surface))!important;border:1px solid color-mix(in srgb,var(--line) 78%,transparent)!important;box-sizing:border-box!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .office-dm-reply-progress>.th-col:has(.th-body){width:100%!important;padding:10px 14px 4px!important;border-radius:16px!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .office-dm-reply-progress .th-now{min-height:30px!important;gap:8px!important;font:500 13.5px/1.25 var(--sans)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .office-dm-reply-progress .th-since{font-weight:600!important;font-variant-numeric:tabular-nums!important;color:var(--ink)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .office-dm-reply-progress .office-dm-dots{min-height:32px!important;border-radius:12px!important;padding:0 12px!important;box-sizing:border-box!important}
+
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock{display:flex!important;padding:8px var(--dm-edge) calc(72px + env(safe-area-inset-bottom,0px))!important;background:var(--design-paper,var(--surface))!important;border-top:1px solid color-mix(in srgb,var(--line) 65%,transparent)!important;gap:8px!important}
+  html:is([data-office-compact],.office-typing.office-short) .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock{padding:6px var(--dm-edge) max(8px,env(safe-area-inset-bottom,0px))!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock .office-composer-address:not(:has(select,button,input)),
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock .of-hint,
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock .office-composer-send-task:disabled{display:none!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto auto!important;grid-template-rows:auto minmax(52px,auto) auto!important;grid-template-areas:"reply reply reply reply" "skills input more send" "status status status status"!important;align-items:end!important;column-gap:2px!important;row-gap:0!important;min-height:52px!important;height:auto!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer::before{grid-area:skills-start/1/send-end/-1!important;min-height:52px!important;border-radius:26px!important;background:var(--surface-2)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 85%,transparent)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer:focus-within::before{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 68%,var(--line))!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer:has(>.office-composer-context>:not([hidden],.visually-hidden,#mention-suggest)){grid-template-rows:auto minmax(38px,auto) 52px auto!important;grid-template-areas:"reply reply reply reply" "input input input input" "skills . more send" "status status status status"!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer:has(>.office-composer-context>:not([hidden],.visually-hidden,#mention-suggest))::before{grid-area:reply-start/1/send-end/-1!important;border-radius:26px!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer>.office-composer-context:has(>:not([hidden],.visually-hidden,#mention-suggest)){position:relative;z-index:1;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;max-height:136px!important;overflow-y:auto!important;overflow-x:hidden!important;padding:6px 6px 0!important;border-bottom:0!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer .office-dm-preview:not(:has(>.hint)){position:relative!important;display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px!important;align-items:center!important;gap:10px!important;flex:none!important;width:100%!important;max-width:100%!important;margin:0!important;padding:5px 5px 5px 6px!important;border-radius:20px!important;background:var(--surface)!important;border:1px solid color-mix(in srgb,var(--line) 80%,transparent)!important;box-sizing:border-box!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer .office-dm-preview:not(:has(>.hint))>img{width:44px!important;height:44px!important;border-radius:14px!important;object-fit:cover!important;border:1px solid color-mix(in srgb,var(--line) 65%,transparent)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer .office-dm-preview:not(:has(>.hint))>figcaption{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font:600 13.5px/1.3 var(--sans)!important;color:var(--ink)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer .office-dm-preview>.office-dm-remove{position:static!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer .office-dm-preview>.office-dm-remove>span{width:28px!important;height:28px!important;border-radius:50%!important;background:var(--surface-2)!important;border:1px solid color-mix(in srgb,var(--line) 90%,transparent)!important;color:var(--ink)!important;font:600 18px/1 var(--sans)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer>label.field{align-self:stretch!important;padding:0 4px!important;margin:0!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer textarea.office-composer-input{box-sizing:border-box!important;height:var(--office-input-height,22px);min-height:0!important;max-height:none;margin:15px 0!important;padding:0 4px!important;font:450 16px/22px var(--sans)!important;color:var(--ink)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer:has(>.office-composer-context>:not([hidden],.visually-hidden))>label.field{padding:8px 12px 2px!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer:has(>.office-composer-context>:not([hidden],.visually-hidden)) textarea.office-composer-input{margin:0!important;padding:0!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer :is(.skills-discovery-entry,.office-composer-secondary,.office-composer-actions){align-self:end!important;margin-block:4px!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer :is(.skills-discovery-entry,.office-composer-send,.office-direct-upload,details.office-composer-more>summary)::after{content:none!important;display:none!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer .skills-discovery-entry{height:44px!important;min-height:44px!important;margin-left:4px!important;margin-right:0!important;padding:0 14px 0 12px!important;border-radius:22px!important;background:color-mix(in srgb,var(--brass,var(--accent)) 14%,var(--surface))!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--brass,var(--accent)) 36%,var(--line))!important;font:600 13.5px/1 var(--sans)!important;white-space:nowrap!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer .skills-discovery-entry::before{width:8px!important;height:8px!important;background:var(--brass,var(--accent))!important;flex:none}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer .office-composer-secondary{display:flex!important;align-items:center!important;gap:0!important;margin-inline:0!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer .office-composer-secondary :is(.office-direct-upload,details.office-composer-more,details.office-composer-more>summary){width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;border-radius:22px!important;color:var(--muted)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer .office-composer-actions{margin-right:4px!important;margin-left:0!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer .office-composer-send-task:not(:disabled){height:44px!important;min-height:44px!important;border-radius:22px!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer .office-composer-send{width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important;border-radius:22px!important;background:var(--accent)!important;color:var(--on-accent,var(--accent-ink))!important;box-shadow:none!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock>form.office-composer .office-composer-send:disabled{background:color-mix(in srgb,var(--ink) 8%,var(--surface))!important;color:var(--muted)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--line) 75%,transparent)!important;opacity:1!important}
+}
+@media (max-width:639px) and (min-height:561px){
+  html:not([data-office-compact]):not(.office-typing.office-short) .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.of-tabs{left:calc(16px + env(safe-area-inset-left,0px))!important;right:calc(16px + env(safe-area-inset-right,0px))!important;height:56px!important;border-radius:28px!important;background:color-mix(in srgb,var(--of-paper) 90%,var(--of-soft))!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--of-rule) 65%,transparent),0 10px 28px color-mix(in srgb,var(--of-ink) 16%,transparent)!important}
+  html:not([data-office-compact]):not(.office-typing.office-short) .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.of-tabs>.of-tab{min-height:56px!important}
+}
+@media (max-width:820px) and (max-height:559px){
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.conversation-head{min-height:52px!important;padding:4px var(--dm-edge)!important}
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .office-console-dock{padding:6px var(--dm-edge) max(8px,env(safe-area-inset-bottom,0px))!important}
+}
+
+@media (max-width:859px),(horizontal-viewport-segments:2) and (max-width:1119px){
+  .office-console-shell>.office-main:has(>#usage-bottom-bar:not([hidden])):not(#_):not(#__):not(#___):not(#____):not(#_____)>.office-console-dock{
+    padding-top:8px!important;
+    padding-bottom:0!important;
+  }
+  html:is([data-office-compact],.office-typing.office-short) .office-console-shell>.office-main:has(>#usage-bottom-bar:not([hidden])):not(#_):not(#__):not(#___):not(#____):not(#_____)>.office-console-dock{
+    padding-top:6px!important;
+    padding-bottom:0!important;
+  }
+  .office-console-shell>.office-main:has(>#usage-bottom-bar:not([hidden]))>.office-reading-pane{
+    padding-bottom:12px;
+  }
+}
+@media (max-width:639px){
+  .office-console-shell>.office-main:has(>#usage-bottom-bar:not([hidden])):not(#_):not(#__):not(#___):not(#____):not(#_____)>.office-console-dock{
+    padding-left:14px!important;
+    padding-right:14px!important;
+  }
+  .office-console-shell>.office-main:not(#_)>#usage-bottom-bar{
+    width:calc(100% - 28px);
+    max-width:none;
+    margin-left:14px;
+    margin-right:14px;
+  }
+}
+@media (min-width:640px) and (max-width:859px){
+  .office-console-shell>.office-main:has(>#usage-bottom-bar:not([hidden])):not(#_):not(#__):not(#___):not(#____):not(#_____)>.office-console-dock{
+    padding-left:16px!important;
+    padding-right:16px!important;
+  }
+  .office-console-shell>.office-main:not(#_)>#usage-bottom-bar{
+    width:min(460px,calc(100% - 32px));
+  }
+}
+@media (min-width:640px) and (max-width:1119px) and (min-height:560px) and (min-aspect-ratio:3/5) and (max-aspect-ratio:8/5),
+  (horizontal-viewport-segments:2) and (max-width:1119px){
+  .office-console-shell>.office-main:has(.conversation.has-team-rail>.of-rail):not(#_)>#usage-bottom-bar{
+    width:min(460px,calc(100% - 32px));
+  }
+}
+
+.office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____):not(#_____) .conversation.is-direct[data-show-thoughts="false"] :is(article.dm-life.is-thought,.th-turn,.th-said,.ds-work){
+  display:none!important;
+}
+.office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____):not(#_____) .conversation.is-direct[data-show-office="false"] :is(article.dm-life.is-post,article.dm-life.is-incoming,article.dm-life.is-approve,.msg:has(.dm-elsewhere)){
+  display:none!important;
+}
+.office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____):not(#_____) .conversation.is-direct[data-show-steps="false"] :is(article.dm-life.is-step,details.th-steps,.dw-steps,.th-step,.office-dm-reply-progress.th-live,.office-dm-reply-progress.ds-live,.th-turn:not(:has(.th-said))){
+  display:none!important;
+}
+
+.office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.conversation-head .dm-current-work{
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  max-width:100%!important;
+}
+@media (max-width:639px){
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.conversation-head{
+    padding-inline:8px!important;
+    column-gap:4px!important;
+  }
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.conversation-head>.conversation-title{
+    gap:6px!important;
+  }
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____):not(#_____) .conversation.is-direct>.conversation-head>.conversation-title>.conversation-title-stack{
+    flex:0 1 auto!important;
+    min-width:0!important;
+    overflow:hidden!important;
+  }
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.conversation-head>.conversation-title>:is(.conversation-avatar,img){
+    width:32px!important;
+    height:32px!important;
+    min-width:32px!important;
+    border-radius:10px!important;
+  }
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct>.conversation-head h1{
+    font-size:16.5px!important;
+    white-space:nowrap!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+  }
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .dm-profile-details{
+    margin-left:-2px!important;
+    margin-right:-2px!important;
+  }
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .dm-filter-group{
+    margin-left:-2px!important;
+    margin-right:-6px!important;
+  }
+}
+@media (max-width:479px){
+  .office-console-shell.office-direct-chat:not(#_):not(#__):not(#___):not(#____) .conversation.is-direct .dm-filter-tile{
+    width:34px!important;
+    height:34px!important;
+    border-radius:9px!important;
+  }
+}

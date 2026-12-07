@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" class="ph-pwa-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#12372D">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D2821">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Home</title>
+  <link rel="manifest" href="/household-manifest.webmanifest">
+  <link rel="icon" href="/icons/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/personal-hub.css">
+</head>
+<body class="ph-pwa-body">
+  <div id="household-root" data-household-app="1"></div>
+  <dialog id="ph-add-dialog" class="ph-dialog-sheet" closedby="any" aria-labelledby="ph-sheet-title"></dialog>
+  <div id="ph-toast-live" class="ph-toast-host" role="status" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="/household.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "staffmor",
+  "version": "0.1.0",
+  "description": "Staffmor: build a Claude + ChatGPT AI organization in a local folder, with a shared team workspace.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "bin": {
+    "staffmor-mcp": "./mcp-server.mjs"
+  },
+  "engines": {
+    "node": ">=24.19"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "setup": "node setup.mjs",
+    "usage": "node scripts/weekly-usage.mjs",
+    "test": "node --test --test-timeout=60000 test/*.test.mjs",
+    "scan": "python3 scripts/prepublish-scan.py ."
+  },
+  "files": [
+    "setup.mjs",
+    "server.mjs",
+    "start.sh",
+    "src/",
+    "public/",
+    "README.md",
+    "SETUP.md",
+    "tools/"
+  ],
+  "private": false
+}

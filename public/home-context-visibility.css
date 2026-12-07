@@ -1,0 +1,6 @@
+@media (min-width:1281px) {
+  .shell.office-console-shell:has(>.staffmor-context):not(.context-minimized)
+    >.office-main>.office-reading-pane:has(>.home-dashboard) {
+    padding-right:calc(var(--office-page-inset,24px) + 300px);
+  }
+}

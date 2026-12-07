@@ -1,0 +1,22 @@
+export const SETUP_JOURNEY = Object.freeze({
+  format: 'staffmor.setup-journey', version: 6,
+  capability: 'visible-home-setup-v2',
+  stages: ['Access', 'Office', 'Connection', 'First task'],
+  localRoute: orgId => '#/org/' + encodeURIComponent(orgId) + '/setup',
+  publicRoute: '/start/',
+  labels: { continue: 'Continue setup', active: 'Active', connect: 'Connect Codex', manual: 'Use my coding app manually' },
+  instructions: 'Open Home → Continue setup. Confirm Active, optionally Add to Dock, then review the AI app, office-folder and network consent. An active license is not a connected AI app. Continue the original request; do not replace it with an example or send it twice. If using a coding app manually, open the existing office’s folder in that app and say “Check Staffmor for work.” Verify pickup and an actual reply before saying the team is connected. Name only controls present in the current interface. For an existing-office update, keep its office and request IDs, verify the signed release, and keep the original download attempt alive through browser approval. Approval is detected by the installer; do not require a second “approved” chat message. After a successful update, reopen the original office automatically and verify its visible version and original work. Do not leave an approved update stopped by --no-start. If interrupted, resume the recorded attempt, never request another download or create another office without first checking its receipt. Office access and new devices use checkout email plus a one-use sign-in link and explicit confirmation. Never ask the user to enter or copy a pairing code.'
+    + ' Apply shared product guidance to every seat: send actionable findings and genuine owner decisions to the owner Action/Answer Inbox by default, preserving the original task and agent through the answer and resumed result; never require each agent to add this to personal memory.'
+    + ' At each new task or emerging need, assess the actual required capabilities, choose relevant profiles and skills, load their verified selected and shared instructions, and check real readiness before execution. Reassess when scope changes. Tell the customer concisely who is actually assigned and why; preserve the original seat and task, and reuse an appropriate existing actor instead of starting an agent for every catalog match. Profile availability, instruction loading, provider connection and execution are distinct facts.'
+    + ' Before any user-facing design, first search Staffmor’s installed profile catalog and resolve the exact reviewed App Designer profile and its embedded instructions/required skills without requiring the customer to name it. Do not mistake absence from standalone plugin/skill catalogs for absence from Staffmor. Load only the selected profile and verified shared instructions; catalog visibility is not activation. Use its process across inputs, forms, results, maps, empty/loading/error states, mobile, desktop and marketing assets; implement coherently and perform actual visual review before calling the work finished. If that exact profile or its required skill is missing, held for review or unsupported, report the specific catalog/provisioning hold and continue only independent nonvisual work. Never silently substitute a different skill or claim use without reading it. This package supports signed approved-profile delivery and an intact bundled offline fallback; actual hosted, installed and worker-readiness receipts remain distinct. Use only exact approved, provisioned sources and verified index/guide bytes with an intact bundled offline fallback. Do not claim App Designer or Motion Director is available unless the actual installed catalog contains its exact reviewed, provisioned profile, and do not substitute held UI/UX profiles. Customer installation must first verify the real package/path and permitted distribution; this guide itself does not install or license the skill.',
+});
+export function setupStage({ activation, onboarding, established = false }) {
+  if (!activation?.working) return 'office';
+  if (onboarding?.verified === true) return 'result';
+  if (onboarding?.connected === true) return 'first-task';
+  if (!onboarding && established) return 'existing';
+  return 'connection';
+}
+export function originalGoal(draft) {
+  return draft?.format === 'staffmor.setup-answers' && draft.version === 1 && typeof draft.note === 'string' ? draft.note : '';
+}

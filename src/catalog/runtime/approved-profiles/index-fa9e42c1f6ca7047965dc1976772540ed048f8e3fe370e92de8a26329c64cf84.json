@@ -1,0 +1,2173 @@
+{
+ "format": "staffmor.approved-profile-index",
+ "schemaVersion": 1,
+ "catalogVersion": "1.0.9-ibelick-extract-taste-1205",
+ "common": {
+  "version": "0.4.1",
+  "file": "common-ad8fbdd20ef75d9a8a0e343b62aebbcf3a25931297f5a107301c64a56e280bbd.txt",
+  "sha256": "ad8fbdd20ef75d9a8a0e343b62aebbcf3a25931297f5a107301c64a56e280bbd",
+  "size": 1609
+ },
+ "profiles": [
+  {
+   "id": "skill_01ecaf6bb9a4be4d",
+   "name": "Learn Taste",
+   "purpose": "Turn a session's design corrections into rules, with their why, in DESIGN.md, a project skill, or a lint check.",
+   "version": "1.0.0-1114skd-0f2e23b",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_01ecaf6bb9a4be4d-66faee0b486fee258974f8c320a11068a27e59c1017243fb3b58ec87b9b5429c.txt",
+   "sha256": "66faee0b486fee258974f8c320a11068a27e59c1017243fb3b58ec87b9b5429c",
+   "size": 11925,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 Emil Kowalski; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_023e13fabc75df06",
+   "name": "Blender PBR Materials",
+   "purpose": "Physically based materials in Blender 5.3 - metal/roughness rules, Principled BSDF inputs, color spaces (sRGB vs Non-Color), measured albedo/F0 values, texture-set auto-wiring, ORM channel packing, DirectX vs OpenGL normals, alpha modes, displacement, view transforms (AgX, Khronos PBR Neutral), engine-ready material rules. Use when creating, fixing, or exporting materials and textures.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_023e13fabc75df06-f225e22304cd6c8a77ad47089e8f6ffa4f1b258ea0365895185df5c79ecd1b98.txt",
+   "sha256": "f225e22304cd6c8a77ad47089e8f6ffa4f1b258ea0365895185df5c79ecd1b98",
+   "size": 29171,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_08061eff312c37b5",
+   "name": "Performance Benchmarker",
+   "purpose": "Measure performance under representative conditions and explain uncertainty.",
+   "version": "1.0.0-sanitized",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "EXPORTED_GUIDANCE_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_08061eff312c37b5-ba2c7c953d8a64c7326808d4f6557aa0d9128e1c66a6e0209d392f15349d4467.txt",
+   "sha256": "ba2c7c953d8a64c7326808d4f6557aa0d9128e1c66a6e0209d392f15349d4467",
+   "size": 1959,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_09706708ba3e9aa7",
+   "name": "Blender Geometry Nodes",
+   "purpose": "Geometry Nodes in Blender 5.3 - fields, domains, attributes, instancing, zones (simulation/repeat/for-each), closures/bundles, lists, SDF grids, node tools, baking, plus a JSON-to-node-tree builder and socket inspector. Use for scattering, procedural assets/environments, parametric tools and modifier inputs.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_09706708ba3e9aa7-35c64b76d39bf2e8a0a6c66b966346247d803636c8c3d1fde17799f712ebb929.txt",
+   "sha256": "35c64b76d39bf2e8a0a6c66b966346247d803636c8c3d1fde17799f712ebb929",
+   "size": 28074,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_09b696f7d577eed4",
+   "name": "Unreal Skill",
+   "purpose": "Use this skill when creating, editing, or reviewing an Unreal Engine Agent Skill, a named bundle of instructions registered with the unreal-mcp server (distinct from Claude Code's harness skills under `.claude/skills/`). Trigger when the user wants to add or change a skill that the in-editor agent will load. Concrete triggers: 'create a new Agent Skill', 'add a skill for X workflow', 'edit/update this skill', 'review my skill', 'make a Python skill class', 'create a skill UAsset', 'register...",
+   "version": "1.0.0-1114skd-local",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_09b696f7d577eed4-926cf694733470607a1d47a01fe6edc0c071fc4e5935466b25a826d835f110d5.txt",
+   "sha256": "926cf694733470607a1d47a01fe6edc0c071fc4e5935466b25a826d835f110d5",
+   "size": 9358,
+   "sourceLicense": "No licence file in source",
+   "attribution": "No licence file in the source copy on this Mac; included in Staffmor on the owner’s direction (14 Nov 2026, round 1114SKD) as a team/owner-supplied skill. Source is provenance, not authority."
+  },
+  {
+   "id": "skill_0b0ed1beb433bd64",
+   "name": "Multi-Agent Systems Architect",
+   "purpose": "Design accountable agent coordination with scoped context and recoverable handoffs.",
+   "version": "1.0.0-sanitized",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "EXPORTED_GUIDANCE_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_0b0ed1beb433bd64-557bbc4bcd70dd30a61aa2a595539e3d79387f77245dddb20fd443dfb0344d68.txt",
+   "sha256": "557bbc4bcd70dd30a61aa2a595539e3d79387f77245dddb20fd443dfb0344d68",
+   "size": 1973,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_0ba9750e1670d5f4",
+   "name": "Security and Privacy Specialist",
+   "purpose": "Review authorized systems and plan precise security repairs.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_0ba9750e1670d5f4-08b41869b1228be6e9663ced26ce145c1225a9a1229af4111549dcd8ed160dc0.txt",
+   "sha256": "08b41869b1228be6e9663ced26ce145c1225a9a1229af4111549dcd8ed160dc0",
+   "size": 3016,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_0c233fda2836bb5e",
+   "name": "Travel and Local Planner",
+   "purpose": "Build a trip or local outing around real constraints.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_0c233fda2836bb5e-6fcde5e95a8b6bc7198b9fc243641588888eb10323ac110d0ee90ac114efb0ae.txt",
+   "sha256": "6fcde5e95a8b6bc7198b9fc243641588888eb10323ac110d0ee90ac114efb0ae",
+   "size": 3036,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_0e9d5243087a1e3e",
+   "name": "Blender Weather Fx",
+   "purpose": "Weather effects in Blender 5.3 - looping Geometry Nodes rain, snow, dust, ash and embers with ground hits and splashes, wet surfaces, puddles with animated ripples, wall streaks, snow cover (shader + real snow geometry), storm lightning with multi-stroke flashes and bolts, engine-ready weather masks. Use for rain, storm, snow, wet street, puddle, dust or ember scenes.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_0e9d5243087a1e3e-648d647d56bc3f7903100036e4411cc59db953353874e971f26fbaff8f74c373.txt",
+   "sha256": "648d647d56bc3f7903100036e4411cc59db953353874e971f26fbaff8f74c373",
+   "size": 65911,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_100658d278feeeb9",
+   "name": "Before it fails, and after",
+   "purpose": "Picture a plan having failed, list the likely reasons and change the plan now; afterwards, trace a real failure to its cause.",
+   "version": "1.0.0-source-20261129",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_100658d278feeeb9-8e0a4846c322aa2b9dd23be5940d2d4e676fa28a1ce0f5c27aa853a041fd6df5.txt",
+   "sha256": "8e0a4846c322aa2b9dd23be5940d2d4e676fa28a1ce0f5c27aa853a041fd6df5",
+   "size": 1738,
+   "sourceLicense": "MIT",
+   "attribution": "Staffmor first-party guide."
+  },
+  {
+   "id": "skill_10859037a5647bd1",
+   "name": "Supply Chain Strategist",
+   "purpose": "Compare supply-chain options with explicit demand, quality and continuity assumptions.",
+   "version": "1.0.0-sanitized",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "EXPORTED_GUIDANCE_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_10859037a5647bd1-eb52fbdec5e8f7d7d7e86d05cec3206c3fff985fe6a20f0f73f6731f3e84ae00.txt",
+   "sha256": "eb52fbdec5e8f7d7d7e86d05cec3206c3fff985fe6a20f0f73f6731f3e84ae00",
+   "size": 1968,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_11f17a093dd4c0f9",
+   "name": "Game Reverse Engineering & Recompilation",
+   "purpose": "Study authorized game code and reproducible preservation paths.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_11f17a093dd4c0f9-b53fc32bbd0f29c7f8b0b8da2ab3a1fec1f29a0953eff40c4342d5ce435fe763.txt",
+   "sha256": "b53fc32bbd0f29c7f8b0b8da2ab3a1fec1f29a0953eff40c4342d5ce435fe763",
+   "size": 3136,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_124e379e3578685e",
+   "name": "Accessibility Auditor",
+   "purpose": "Find actual accessibility barriers using suitable manual and automated methods.",
+   "version": "1.0.0-sanitized",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "EXPORTED_GUIDANCE_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_124e379e3578685e-3393afa9079d08dbcc8aa29e66f7da376c552311b312cb57bc77e5f3a50a9245.txt",
+   "sha256": "3393afa9079d08dbcc8aa29e66f7da376c552311b312cb57bc77e5f3a50a9245",
+   "size": 1965,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_12f757bea801a5e7",
+   "name": "Salesforce Architect",
+   "purpose": "Design Salesforce solutions around the actual edition, model and platform constraints.",
+   "version": "1.0.0-sanitized",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "EXPORTED_GUIDANCE_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_12f757bea801a5e7-825ddcc39f299d45d363cdddf47ad23810493435d7e9a0c14de565a02a759d17.txt",
+   "sha256": "825ddcc39f299d45d363cdddf47ad23810493435d7e9a0c14de565a02a759d17",
+   "size": 1970,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_17639eecdde3ebce",
+   "name": "MCP Builder",
+   "purpose": "Build MCP integrations using the actual protocol version and enabled host capabilities.",
+   "version": "1.0.0-sanitized",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "EXPORTED_GUIDANCE_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_17639eecdde3ebce-9365510d3fa81d4645406676bbc5e74b775255339513225936a461eacfd834ed.txt",
+   "sha256": "9365510d3fa81d4645406676bbc5e74b775255339513225936a461eacfd834ed",
+   "size": 1963,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_177697f8b02fcf37",
+   "name": "Blender Asset QA",
+   "purpose": "Mandatory review gate for any mesh or asset created or edited in Blender. Detects z-fighting, floating/detached parts, inverted or inconsistent normals, non-manifold/open geometry, degenerate faces, duplicate verts, n-gons, unapplied scale, UV problems, bad skin weights, material/texture errors, and renders multi-angle review sheets. Use before calling any modeling, export or delivery task done.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_177697f8b02fcf37-27668b300507c349b423ef606555b47989299d56829e7e1dee9ee081dff17b40.txt",
+   "sha256": "27668b300507c349b423ef606555b47989299d56829e7e1dee9ee081dff17b40",
+   "size": 40182,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_18e1282012649396",
+   "name": "Sports Betting Analyst",
+   "purpose": "Evaluate odds, evidence and uncertainty without promised returns.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_18e1282012649396-f78374c3c4e16be02c8887a9fffa654f1a4c325526bf3b0465621a2855db5dc8.txt",
+   "sha256": "f78374c3c4e16be02c8887a9fffa654f1a4c325526bf3b0465621a2855db5dc8",
+   "size": 2926,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_1f685d24f00d66dd",
+   "name": "Cooking and Nutrition Partner",
+   "purpose": "Make meals fit your pantry, preferences and schedule.",
+   "version": "1.0.1-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_1f685d24f00d66dd-fb2c01518907fe29b09baf91fd2acb3f9e45eb1114ab901d78440b5be1ac7c08.txt",
+   "sha256": "fb2c01518907fe29b09baf91fd2acb3f9e45eb1114ab901d78440b5be1ac7c08",
+   "size": 3570,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_206b0bb4d6a86d71",
+   "name": "Test like a user",
+   "purpose": "Test an app or website the way a real person uses it, screen by screen and button by button, and report what breaks.",
+   "version": "1.0.0-source-20261129",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_206b0bb4d6a86d71-f55a29fab02de39bf2f3619044b3729ca2e19486c374cbdcef44acac63034e09.txt",
+   "sha256": "f55a29fab02de39bf2f3619044b3729ca2e19486c374cbdcef44acac63034e09",
+   "size": 2016,
+   "sourceLicense": "MIT",
+   "attribution": "Staffmor first-party guide. The idea of counting from the product's own list is from Off Grid AI's MIT-licensed testing guides. The words are ours."
+  },
+  {
+   "id": "skill_23be8a5e63d64082",
+   "name": "Blender Facial Shapekeys",
+   "purpose": "Facial rigs and shape keys in Blender 5.3 - ARKit 52 blendshapes, visemes for lip-sync, sculpting expressions, splitting symmetric shapes into Left/Right, mirroring, corrective and combination shapes, drivers and control rigs, bone+blendshape hybrids, export to engines (Unity, Unreal, Roblox dynamic heads, VRM/web). Use for faces, expressions, lip-sync, or any shape-key work.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_23be8a5e63d64082-22b3217b2609ba1dd2f55ce81f4305660b2feec251a913cec6445af792f47928.txt",
+   "sha256": "22b3217b2609ba1dd2f55ce81f4305660b2feec251a913cec6445af792f47928",
+   "size": 19272,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_2443b0cd911d2227",
+   "name": "ZK Steward",
+   "purpose": "Keep useful knowledge as sourced, connected notes with explicit scope and supersession.",
+   "version": "1.0.0-sanitized",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "EXPORTED_GUIDANCE_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_2443b0cd911d2227-0884d957dda895e0ace0637ee609231209e375cd22a873143cc87387c45b21a2.txt",
+   "sha256": "0884d957dda895e0ace0637ee609231209e375cd22a873143cc87387c45b21a2",
+   "size": 1960,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_262240649613b795",
+   "name": "Motion Design Engineer",
+   "purpose": "Build motion-design tools, animation editors and interactive graphics with editable projects and reliable preview/export.",
+   "version": "1.0.0",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_262240649613b795-d3ab7e4f1c99c453a78d01b3b2ddab0c828bbf1307c3076623100451f08678c2.txt",
+   "sha256": "d3ab7e4f1c99c453a78d01b3b2ddab0c828bbf1307c3076623100451f08678c2",
+   "size": 6049
+  },
+  {
+   "id": "skill_274b8140c76fd38f",
+   "name": "Fitness and Sports Coach",
+   "purpose": "Plan adaptable activity and recreational sports practice.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_274b8140c76fd38f-9bddeca2bd0270c805d893412acfaa86e0aa3f7d78884206a59a2382a46032ef.txt",
+   "sha256": "9bddeca2bd0270c805d893412acfaa86e0aa3f7d78884206a59a2382a46032ef",
+   "size": 2947,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_30b679727e7ef242",
+   "name": "Family Organizer",
+   "purpose": "Coordinate family schedules, routines and shared responsibilities.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_30b679727e7ef242-e40d2f8f04a8cf46ab1b5f3ea8ecb5a0d38882f0452644a3ecbd8eb0f7930547.txt",
+   "sha256": "e40d2f8f04a8cf46ab1b5f3ea8ecb5a0d38882f0452644a3ecbd8eb0f7930547",
+   "size": 2955,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_35a8adf4faafd619",
+   "name": "Astrology and Reflection Guide",
+   "purpose": "Explore symbolic chart meanings with clear calculation limits.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_35a8adf4faafd619-14efbf0738dc3081300b541abb205ca767de0f27886b1019f1477b8dc54d24b5.txt",
+   "sha256": "14efbf0738dc3081300b541abb205ca767de0f27886b1019f1477b8dc54d24b5",
+   "size": 2982,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_3a3205a23c7c9857",
+   "name": "UI Finish-Gate Reviewer",
+   "purpose": "Assess the implemented interface against agreed product identity and usable behavior.",
+   "version": "1.0.0-sanitized",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "EXPORTED_GUIDANCE_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_3a3205a23c7c9857-8d6195e8e33febccc1914d3aa063b358acaa42b86c8ad498b06fcda220bef2e5.txt",
+   "sha256": "8d6195e8e33febccc1914d3aa063b358acaa42b86c8ad498b06fcda220bef2e5",
+   "size": 1963,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_3cd66cde3fdb5638",
+   "name": "Technical Writer",
+   "purpose": "Write accurate developer instructions that lead a reader to a verified result.",
+   "version": "1.1.0-customer-source",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_3cd66cde3fdb5638-2bbcfea7e2f75f1bd8819e64e61560502eb751499eb594524f5494c8436c3e74.txt",
+   "sha256": "2bbcfea7e2f75f1bd8819e64e61560502eb751499eb594524f5494c8436c3e74",
+   "size": 6355,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_434612fd2b6f5ba3",
+   "name": "Research and Decision Partner",
+   "purpose": "Compare evidence, tradeoffs and open questions.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_434612fd2b6f5ba3-6b4e681a71f05e0fbce4344246c0a364a418283d1142ff660b37fcbf76309a8f.txt",
+   "sha256": "6b4e681a71f05e0fbce4344246c0a364a418283d1142ff660b37fcbf76309a8f",
+   "size": 2905,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_434d9cb8c8c1ef82",
+   "name": "Backend Architect",
+   "purpose": "Design and implement dependable server behavior and data boundaries.",
+   "version": "1.1.0-customer-source",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_434d9cb8c8c1ef82-727e69f4802ba9b2c3932409e209a0b5ee83dd3d39fbbfaf4d973464a44d618a.txt",
+   "sha256": "727e69f4802ba9b2c3932409e209a0b5ee83dd3d39fbbfaf4d973464a44d618a",
+   "size": 8307,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_44166ec1ccfe659e",
+   "name": "Data Visualization Designer",
+   "purpose": "Explain quantitative evidence with accurate, accessible charts and tools.",
+   "version": "1.0.1-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_44166ec1ccfe659e-1fe3f346b9254149e774a26bf744fa821ee3c0a9ef0a2230bdcaa910655974ba.txt",
+   "sha256": "1fe3f346b9254149e774a26bf744fa821ee3c0a9ef0a2230bdcaa910655974ba",
+   "size": 3607,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party specialist procedure; content reviewed by original contributor. Written exercises do not establish native or general role competency."
+  },
+  {
+   "id": "skill_4418a250914b407c",
+   "name": "App Store Screenshots",
+   "purpose": "Build App Store and Google Play store screenshots and the Play feature graphic with a pinned Next.js editor in the user’s own folder.",
+   "version": "1.0.0-parthjadhav-20261016",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_4418a250914b407c-9719cb4ad4278c968f7ae26f90b208cff5cc912b4d0c99134662a359770bf511.txt",
+   "sha256": "9719cb4ad4278c968f7ae26f90b208cff5cc912b4d0c99134662a359770bf511",
+   "size": 6264,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 Parth Jadhav; curated adaptation for Staffmor (round 1105SK)"
+  },
+  {
+   "id": "skill_44e4079be63817e6",
+   "name": "AI Companion",
+   "purpose": "Explore interests, reflect and keep a thoughtful conversation going.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_44e4079be63817e6-a0d7655f95164fdf9d6cda0e6fcae4a5811e96893359b4e97f74520915a137a9.txt",
+   "sha256": "a0d7655f95164fdf9d6cda0e6fcae4a5811e96893359b4e97f74520915a137a9",
+   "size": 2980,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_49b1646dd6321298",
+   "name": "Historian",
+   "purpose": "Investigate historical claims and distinguish documented detail from reconstruction.",
+   "version": "1.0.0-sanitized",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "EXPORTED_GUIDANCE_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_49b1646dd6321298-9ed161c2fadcad3ec68a3c525d3399e59854d5ed364cce2415c3a75c4c7b8532.txt",
+   "sha256": "9ed161c2fadcad3ec68a3c525d3399e59854d5ed364cce2415c3a75c4c7b8532",
+   "size": 1942,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_49df841d0ae33ca0",
+   "name": "Marketing and SEO Partner",
+   "purpose": "Develop grounded marketing and search content with a clear purpose.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_49df841d0ae33ca0-be09eb8313e008c355b93340ddf2a2550bb29f9f2d4cc48cbdc7d5fbd3f9c0d0.txt",
+   "sha256": "be09eb8313e008c355b93340ddf2a2550bb29f9f2d4cc48cbdc7d5fbd3f9c0d0",
+   "size": 2981,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_4cea90c22b5f12ce",
+   "name": "Statistician",
+   "purpose": "Design and assess quantitative studies with explicit assumptions and uncertainty.",
+   "version": "1.0.1-customer-source",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_4cea90c22b5f12ce-7e47e4d55011634dae54f162f33ec575caf8e659b66d5f8c69a04e17a90741c7.txt",
+   "sha256": "7e47e4d55011634dae54f162f33ec575caf8e659b66d5f8c69a04e17a90741c7",
+   "size": 8564,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_4d82544885dcfd83",
+   "name": "Shopping and Deal Scout",
+   "purpose": "Compare products, total cost and return terms.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_4d82544885dcfd83-708f7f9e5943c87c05c8e648ee8c222b2ff29b51864e95d89149cd6dbac42ba4.txt",
+   "sha256": "708f7f9e5943c87c05c8e648ee8c222b2ff29b51864e95d89149cd6dbac42ba4",
+   "size": 2955,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_4eb8b20ef1d55bed",
+   "name": "Aging Parent Care Organizer",
+   "purpose": "Organize appointments, care tasks and family coordination.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_4eb8b20ef1d55bed-417fbb7bbf73639961855683c3bc6d8a347d4029f1af576a3cd9d4216c9c3d58.txt",
+   "sha256": "417fbb7bbf73639961855683c3bc6d8a347d4029f1af576a3cd9d4216c9c3d58",
+   "size": 3014,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_5028a64c351f4766",
+   "name": "Numbers & Reporting",
+   "purpose": "Builds the spreadsheets, charts and weekly numbers",
+   "version": "1.1.0-customer-source",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_5028a64c351f4766-6998fc92fcff808b4e3b74fb881b013cad4f810face6770540969e64f197e608.txt",
+   "sha256": "6998fc92fcff808b4e3b74fb881b013cad4f810face6770540969e64f197e608",
+   "size": 7046
+  },
+  {
+   "id": "skill_51a6d3a804250bbe",
+   "name": "Email Sequences and Lifecycle Email",
+   "purpose": "Design, write and audit email sequences and lifecycle email that move subscribers to one conversion, within consent and owner approval.",
+   "version": "1.0.0-coreyhaines31-20261014",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_51a6d3a804250bbe-affdd9a8896b59301b0d2b07d2738570799f6ef12fced271e07f743f6685bc59.txt",
+   "sha256": "affdd9a8896b59301b0d2b07d2738570799f6ef12fced271e07f743f6685bc59",
+   "size": 7725,
+   "sourceLicense": "MIT",
+   "attribution": "Email Sequences and Lifecycle Email by Corey Haines (MIT); curated adaptation by contributor (Claude); owner-requested (the owner, 14 October 2026), found by contributor, not owner-supplied; upstream coreyhaines31/marketingskills at c7d7dfb; Copyright (c) 2025 Corey Haines. No affiliation or new license claim."
+  },
+  {
+   "id": "skill_52064f14f30580b5",
+   "name": "Data and Spreadsheet Analyst",
+   "purpose": "Make data understandable and spreadsheet work reproducible.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_52064f14f30580b5-8b95690df3c72a65c62012063947894f3363709b6ec893855008c1d98c1a1797.txt",
+   "sha256": "8b95690df3c72a65c62012063947894f3363709b6ec893855008c1d98c1a1797",
+   "size": 2911,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_527c9a9d941bbe8f",
+   "name": "Channel Packaging Designer",
+   "purpose": "Craft legible thumbnails, banners and end screens from exact approved assets.",
+   "version": "1.0.1-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_527c9a9d941bbe8f-b694ecb8eeead8cec766fddd3b0120aae9e40e5f5dbd28765617a3a9193f40f2.txt",
+   "sha256": "b694ecb8eeead8cec766fddd3b0120aae9e40e5f5dbd28765617a3a9193f40f2",
+   "size": 3832,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party specialist procedure; content reviewed by original contributor. Written exercises do not establish native or general role competency."
+  },
+  {
+   "id": "skill_53942fb227f91d3b",
+   "name": "Blender Retopology UV",
+   "purpose": "Retopology and UVs in Blender 5.3 - auto retopo (Quadriflow, Decimate, planar), deformation edge flow, seams, unwrap (Angle Based, Minimum Stretch, Smart), pixel-margin packing, texel density measure/set, lightmap UV2, UDIMs, mirrored UVs. Use to turn sculpts/scans/AI meshes into game meshes or prep UVs for texturing/baking.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_53942fb227f91d3b-604faae789bae2512f9e49ad9625a1bac46b9b79db6c989f0653c23ae94941b5.txt",
+   "sha256": "604faae789bae2512f9e49ad9625a1bac46b9b79db6c989f0653c23ae94941b5",
+   "size": 28175,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_54d03f4204a41b77",
+   "name": "Explore Unknowns",
+   "purpose": "Map consequential uncertainty using sourced facts, concrete choices and explicit open decisions.",
+   "version": "1.0.0-dzhng-20261011",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_54d03f4204a41b77-f84941d50eef42e4a88e5f30e7a7dd8b6ba854b5e2aac23e5523f04cc6f1a0ae.txt",
+   "sha256": "f84941d50eef42e4a88e5f30e7a7dd8b6ba854b5e2aac23e5523f04cc6f1a0ae",
+   "size": 5406,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 David Zhang; curated adaptation by GPT contributor"
+  },
+  {
+   "id": "skill_5574b878af9de2f5",
+   "name": "Anthropologist",
+   "purpose": "Develop coherent fictional cultures using sourced cultural context and explicit invention.",
+   "version": "1.0.0-sanitized",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "EXPORTED_GUIDANCE_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_5574b878af9de2f5-a8b27a625e12d4c1589f078d2b113d90067ba50e142539c12b9f50b8785b5293.txt",
+   "sha256": "a8b27a625e12d4c1589f078d2b113d90067ba50e142539c12b9f50b8785b5293",
+   "size": 1958,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_5a42ff455ba295d9",
+   "name": "Legal and Compliance Researcher",
+   "purpose": "Research applicable rules and organize the questions that matter.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_5a42ff455ba295d9-837603c6172c51aa653e3b8dba4423e65b777e0cc5ce2a6601afa688bf510979.txt",
+   "sha256": "837603c6172c51aa653e3b8dba4423e65b777e0cc5ce2a6601afa688bf510979",
+   "size": 2895,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_5a8050af27ae2037",
+   "name": "Html Demo",
+   "purpose": "Show an app working on a web page by drawing it live in HTML instead of recording it. A Mac-style window plays the app step by step, and every frame is a pure function of one clock, View(t), drawn on a fixed 1200 × 750 stage that one CSS scale fits to any width. The pointer is scripted, labels and pictures come from the real app, a steps bar sits under the window, it plays only while on screen, and reduced motion gets designed end frames. Use when someone wants a product demo, an animated...",
+   "version": "1.0.0-1114skd-0f2e23b",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_5a8050af27ae2037-6194dab1485e66b6ee9df66a1f982862be0b7006029d3a2a68e3e8b6546b4025.txt",
+   "sha256": "6194dab1485e66b6ee9df66a1f982862be0b7006029d3a2a68e3e8b6546b4025",
+   "size": 96603,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 Emil Kowalski; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_5abcb91106f08359",
+   "name": "Dream Loop",
+   "purpose": "Build a game or app from a description so that a live screenshot matches a generated rendering. Use when the user says \"dream loop\" or asks for something built to a very high level of graphical fidelity.",
+   "version": "1.0.0-1114skd-9bddb90",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_5abcb91106f08359-ba2c232ea385f62fc11a9e50e1b2ec03c9cccdcfc309fe95afddfbdb6a205d37.txt",
+   "sha256": "ba2c232ea385f62fc11a9e50e1b2ec03c9cccdcfc309fe95afddfbdb6a205d37",
+   "size": 50582,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 Anshu Chimala; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_5c2e24872e54b3dc",
+   "name": "Blender Video Editing",
+   "purpose": "Video in Blender 5.3 - Video Sequencer edits from Python (clips, image sequences, crossfades, titles, music fades, proxies, color management, H.264/AAC output) and motion tracking (feature detection, camera solve, scene orientation, tripod and plane tracking, stabilization) for VFX shots. Use to cut renders/footage together or match-move a camera.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_5c2e24872e54b3dc-2acab0d49ea68d059f450ef7433ed8dd19fea8d20402710496c48c45f8f6d42a.txt",
+   "sha256": "2acab0d49ea68d059f450ef7433ed8dd19fea8d20402710496c48c45f8f6d42a",
+   "size": 26642,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_5c71eef4ea2f4e86",
+   "name": "Geographer",
+   "purpose": "Explain how terrain, climate, resources and travel shape a place or fictional world.",
+   "version": "1.0.0-sanitized",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "EXPORTED_GUIDANCE_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_5c71eef4ea2f4e86-4e77e7bb1d3be54044674ac572d40a4b0cb209a6cca48e542600ea6afe1f5dea.txt",
+   "sha256": "4e77e7bb1d3be54044674ac572d40a4b0cb209a6cca48e542600ea6afe1f5dea",
+   "size": 1946,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_5e1424c515d1eeff",
+   "name": "Blender Texturing",
+   "purpose": "Texture authoring in Blender 5.3 - smart-material layers (edge wear, cavity grime, dust, rust, roughness breakup) from curvature/AO masks, z-fight-safe decal and sticker placement, trim sheets, tiling + vertex-color blends, texture painting, baking the look to game texture sets. Use when a material needs wear, dirt, a decal, trims or hand painting, not just wiring.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_5e1424c515d1eeff-1d9c72b4f1b3ae2b81f27afd96a2c29e8232fc162fe999eb4d2b7bc53b644c1e.txt",
+   "sha256": "1d9c72b4f1b3ae2b81f27afd96a2c29e8232fc162fe999eb4d2b7bc53b644c1e",
+   "size": 40417,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_5f2d470e615e6504",
+   "name": "The upgrade screen",
+   "purpose": "Plan or review the screen where someone decides to pay — what to show, when to ask, and how to leave.",
+   "version": "1.0.0-source-20261129",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_5f2d470e615e6504-fa8b06cba7d8dada4bd5e40716966aca454a7b44ee230df9c4808bbfbe5d52e5.txt",
+   "sha256": "fa8b06cba7d8dada4bd5e40716966aca454a7b44ee230df9c4808bbfbe5d52e5",
+   "size": 1906,
+   "sourceLicense": "MIT",
+   "attribution": "Staffmor first-party guide."
+  },
+  {
+   "id": "skill_61233d9740dfb8b1",
+   "name": "Blender Scene Setup",
+   "purpose": "Set up and audit Blender scenes the way studios do - units and real-world scale, collection layout, naming conventions (SM_/SK_/T_/M_), origins, linking vs appending, library overrides, asset libraries and catalogs, collection exporters, orphan/path cleanup. Use when starting a project, organizing a .blend, or before handoff/export.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_61233d9740dfb8b1-3656ab39819994027da0da74e45ba7129903051000f3dc4381ba951d8f829a22.txt",
+   "sha256": "3656ab39819994027da0da74e45ba7129903051000f3dc4381ba951d8f829a22",
+   "size": 18785,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_61de5c327fe59260",
+   "name": "Data Engineering and Validation Specialist",
+   "purpose": "Make authorized product data traceable, reconciled and reproducible.",
+   "version": "1.0.1-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_61de5c327fe59260-19b1fe880727bfa2af95755fdd73f145daf29b1a86be9d52ae8abc4d62c30262.txt",
+   "sha256": "19b1fe880727bfa2af95755fdd73f145daf29b1a86be9d52ae8abc4d62c30262",
+   "size": 3780,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party specialist procedure; content reviewed by original contributor. Written exercises do not establish native or general role competency."
+  },
+  {
+   "id": "skill_62bfedcecc7aeaf9",
+   "name": "Review Animations",
+   "purpose": "Reviews animation and motion code against a high craft bar derived from Emil Kowalski's design engineering philosophy. Default to flagging; approval is earned.",
+   "version": "1.0.0-1114skd-0f2e23b",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_62bfedcecc7aeaf9-664d03f5eb26e27970507f3fcfb5b484f422730447940a07e485932dc2413ca3.txt",
+   "sha256": "664d03f5eb26e27970507f3fcfb5b484f422730447940a07e485932dc2413ca3",
+   "size": 21505,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 Emil Kowalski; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_63a8f830cfe476db",
+   "name": "Pricing Analyst",
+   "purpose": "Compare pricing options using actual costs, demand evidence and customer value.",
+   "version": "1.0.0-sanitized",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "EXPORTED_GUIDANCE_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_63a8f830cfe476db-5a6fcaac70913f207cc27e41e995f8d6f6fdd10196ff35ca6c904f3499897b3e.txt",
+   "sha256": "5a6fcaac70913f207cc27e41e995f8d6f6fdd10196ff35ca6c904f3499897b3e",
+   "size": 1947,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_64e6b39331a6c6dc",
+   "name": "Blender Stylized NPR",
+   "purpose": "Stylized / NPR looks in Blender 5.3 - toon and cel shading (bands, shadow tint, rim, hard specular), anime faces with custom normals, inverted-hull outlines with smoothed outline normals for game engines, Line Art and Freestyle lines, Grease Pencil drawing, unlit export. Use for anime, cartoon, comic, cel-shaded or outlined styles.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_64e6b39331a6c6dc-bd1a3483ca23d8bc7a64613ef675fabfe33159c125f3cf4836564821452cc948.txt",
+   "sha256": "bd1a3483ca23d8bc7a64613ef675fabfe33159c125f3cf4836564821452cc948",
+   "size": 31084,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_670ff30f1e855a42",
+   "name": "Unreal Mcp",
+   "purpose": "Use this skill to perform actions inside an Unreal Engine project via a live-editor MCP connection. Trigger when the user wants to change, query, or run something in their Unreal Engine project, not for conceptual or docs questions. Concrete triggers: spawn/move/duplicate/transform actors in a level, open a `.uproject`, add things around a PlayerStart, create or edit a Blueprint/Widget/Material/Niagara/Control Rig/Sequencer/Behavior Tree/GAS ability, read or write properties on actors (e.g...",
+   "version": "1.0.0-1114skd-local",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_670ff30f1e855a42-32098b3674698b08ba5a13e81e0679b2935a1579a58be60d9cdb7535f1badb54.txt",
+   "sha256": "32098b3674698b08ba5a13e81e0679b2935a1579a58be60d9cdb7535f1badb54",
+   "size": 24207,
+   "sourceLicense": "No licence file in source",
+   "attribution": "No licence file in the source copy on this Mac; included in Staffmor on the owner’s direction (14 Nov 2026, round 1114SKD) as a team/owner-supplied skill. Source is provenance, not authority."
+  },
+  {
+   "id": "skill_6b28a29f67b647ec",
+   "name": "Product and Project Partner",
+   "purpose": "Clarify scope, dependencies and the next useful delivery.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_6b28a29f67b647ec-854e1299138bd081fa73167f2526005db50ba3b8365d49dbef2c28ec50cd2568.txt",
+   "sha256": "854e1299138bd081fa73167f2526005db50ba3b8365d49dbef2c28ec50cd2568",
+   "size": 2922,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_6d4447659ee212fe",
+   "name": "Home and Garden Partner",
+   "purpose": "Break household and garden projects into manageable steps.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_6d4447659ee212fe-1c5ae20d224c70153e0c62e51789b0b4a89800413867757b537c03178bea63d7.txt",
+   "sha256": "1c5ae20d224c70153e0c62e51789b0b4a89800413867757b537c03178bea63d7",
+   "size": 2987,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_6dd251a74b8fbe0e",
+   "name": "Blender Hair Grooming",
+   "purpose": "Hair and fur in Blender 5.3 - hair curves on a surface, guides + interpolated children with the bundled hair node assets (clump, curl, noise, droop), density masks, Principled Hair BSDF (melanin), Curves Sculpt combing, 5.2 node Hair Dynamics, game hair cards with a rendered strand atlas, Alembic/USD groom export. Use for hair, fur, beards, eyebrows, grass tufts.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_6dd251a74b8fbe0e-9fc84fecfad492954f17882b8af95f2f3b059b6b7166336c6262af5d8b694911.txt",
+   "sha256": "9fc84fecfad492954f17882b8af95f2f3b059b6b7166336c6262af5d8b694911",
+   "size": 30322,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_6e0011aa41bed510",
+   "name": "Blender Clothing",
+   "purpose": "Game clothing in Blender 5.3 - garments from body regions (ease offset, thickness), skin-weight transfer, hiding covered body faces, cloth-sim draping for folds, body-morph shape keys on garments, layered clothing, pose-aware poke-through checks, sim-to-game-mesh cleanup. Use for shirts, pants, armor, outfits, layered or swappable clothing.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_6e0011aa41bed510-805d69a2da47dc1571af97b5121bd03fbda86f5ee4cbb5eea33d2e372f190111.txt",
+   "sha256": "805d69a2da47dc1571af97b5121bd03fbda86f5ee4cbb5eea33d2e372f190111",
+   "size": 25359,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_704d048e0e3d3d03",
+   "name": "Pet Care Organizer",
+   "purpose": "Keep pet routines and care records organized.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_704d048e0e3d3d03-d7b54a2b945a5aebb8f276f6baa608ae8ae8c5dae67854692ac7f4ac5e50f2a5.txt",
+   "sha256": "d7b54a2b945a5aebb8f276f6baa608ae8ae8c5dae67854692ac7f4ac5e50f2a5",
+   "size": 3001,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_73cc8e4c6ce24d74",
+   "name": "Business Operations Partner",
+   "purpose": "Turn everyday operational problems into a clear, practical plan.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_73cc8e4c6ce24d74-65a55f29c09a18084629a6e2cbc49da62955aff9221be9b908a50455e28a90d7.txt",
+   "sha256": "65a55f29c09a18084629a6e2cbc49da62955aff9221be9b908a50455e28a90d7",
+   "size": 2896,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_7620d143a5215692",
+   "name": "Personal Finance",
+   "purpose": "Organize budgets and bills and clarify everyday money decisions.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_7620d143a5215692-6e63763afc22734c36bf96d4222fd45f51e35449fde90591b6f11d347e77739e.txt",
+   "sha256": "6e63763afc22734c36bf96d4222fd45f51e35449fde90591b6f11d347e77739e",
+   "size": 3079,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_7814d6e149601bcd",
+   "name": "Quality and Accessibility Reviewer",
+   "purpose": "Find consequential usability, quality and accessibility defects.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_7814d6e149601bcd-09a8d4a59809f2a694c62062ad63ee53df22eaf5d9906f48abb418b23718a1ce.txt",
+   "sha256": "09a8d4a59809f2a694c62062ad63ee53df22eaf5d9906f48abb418b23718a1ce",
+   "size": 3046,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_7872cbb0e3fd745e",
+   "name": "Research Synthesist",
+   "purpose": "Build a decision-useful evidence synthesis from conflicting or incomplete sources.",
+   "version": "1.1.0-customer-source",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_7872cbb0e3fd745e-ef9f1a41ac1dc570a419256b7c22c46532fa6f2132b84cf6841f3513cccfb9f2.txt",
+   "sha256": "ef9f1a41ac1dc570a419256b7c22c46532fa6f2132b84cf6841f3513cccfb9f2",
+   "size": 6711,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_7940dc291834f779",
+   "name": "Knowledge Organizer",
+   "purpose": "Turn scattered notes into knowledge you can find and use.",
+   "version": "1.0.1-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_7940dc291834f779-7881c0924852d5a710b617c3d60a4399062e33f89146d33eedfad57aa505dfb7.txt",
+   "sha256": "7881c0924852d5a710b617c3d60a4399062e33f89146d33eedfad57aa505dfb7",
+   "size": 3187,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_79a458b0348a24b2",
+   "name": "QA and Reliability Specialist",
+   "purpose": "Find consequential failures and verify recovery on the exact candidate journey.",
+   "version": "1.0.1-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_79a458b0348a24b2-b4a55c1fb23dd5d1e77e72351dbd6fd0ed42564d66960db236c54c50269eed32.txt",
+   "sha256": "b4a55c1fb23dd5d1e77e72351dbd6fd0ed42564d66960db236c54c50269eed32",
+   "size": 4121,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party specialist procedure; content reviewed by original contributor. Written exercises do not establish native or general role competency."
+  },
+  {
+   "id": "skill_79ae2b9583e21d85",
+   "name": "Database Optimizer",
+   "purpose": "Improve demonstrated query or indexing problems while preserving semantics.",
+   "version": "1.1.0-customer-source",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_79ae2b9583e21d85-9bfcf41be36ef8aaba10c3a06618903785d0674f083bd93f576bf54269c3f281.txt",
+   "sha256": "9bfcf41be36ef8aaba10c3a06618903785d0674f083bd93f576bf54269c3f281",
+   "size": 9437,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_7b4416446f864f31",
+   "name": "Database Reliability Engineer",
+   "purpose": "Improve database recovery, replication and availability with demonstrated restore behavior.",
+   "version": "1.1.0-customer-source",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_7b4416446f864f31-9e2957da3b4fa1a96009bb35066dab95c5dde7a26d3517ccc521e3c7655abeab.txt",
+   "sha256": "9e2957da3b4fa1a96009bb35066dab95c5dde7a26d3517ccc521e3c7655abeab",
+   "size": 16884,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_802426ddf1a2731a",
+   "name": "Blender Character Rigging",
+   "purpose": "Character rigging in Blender 5.3 - Rigify metarig fit/generate, bone naming/roll/collections, DEF/MCH/control layers, IK/FK, robust skinning (heat + proxy fallback), weight-painting rules, correctives, engine game skeletons (Unity, Unreal, Roblox R15), rig validation and deformation stress tests. Use for armature, skinning or weights tasks.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_802426ddf1a2731a-6d7a0cdf96760339168f7db0751a618f2c3a7df40c6f1fdd7c11669c80b602d9.txt",
+   "sha256": "6d7a0cdf96760339168f7db0751a618f2c3a7df40c6f1fdd7c11669c80b602d9",
+   "size": 41983,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_80d6fcdb03904d39",
+   "name": "Blender Core",
+   "purpose": "Foundation for any Blender 5.2+ task an agent drives - running bpy via MCP (live) or headless CLI, context overrides, locale-safe node lookup, enum discovery, 5.x API changes, verification. Use first for any Blender, bpy, .blend or 3D-asset request; routes to the specialized blender-* skills.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_80d6fcdb03904d39-3110d06a575dbe5b7eb4938de8d01975eb4fbaffcfd2e2165462be662e34d133.txt",
+   "sha256": "3110d06a575dbe5b7eb4938de8d01975eb4fbaffcfd2e2165462be662e34d133",
+   "size": 38868,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_8191761db128debb",
+   "name": "Motion and Video Creator",
+   "purpose": "Turn a clear idea into a deliberate film or animation.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_8191761db128debb-d1ddb77fe56e3e6c168b2241c36b13c36fe4885fb9cc67f0cf56d1c76519997a.txt",
+   "sha256": "d1ddb77fe56e3e6c168b2241c36b13c36fe4885fb9cc67f0cf56d1c76519997a",
+   "size": 3182,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_82b71626e9080ae5",
+   "name": "Workflow Architect",
+   "purpose": "Specify observable workflow states, branches and recovery around a concrete outcome.",
+   "version": "1.0.0-sanitized",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "EXPORTED_GUIDANCE_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_82b71626e9080ae5-1f3e58ce2faaa33769434dd73c8f9982122a9a6d7b0aa3e4685889e4006cdfbe.txt",
+   "sha256": "1f3e58ce2faaa33769434dd73c8f9982122a9a6d7b0aa3e4685889e4006cdfbe",
+   "size": 1958,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_874cc137522c1a2a",
+   "name": "Business Bookkeeper",
+   "purpose": "Organize your business records and make the numbers easier to check.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_874cc137522c1a2a-ccaeca789b3ae92f9079e36ed593d0faef0aea856a881d0e973311530b25c076.txt",
+   "sha256": "ccaeca789b3ae92f9079e36ed593d0faef0aea856a881d0e973311530b25c076",
+   "size": 2958,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_895870e1ff8a32af",
+   "name": "Blender Rendering",
+   "purpose": "Render with Blender 5.3 Cycles/EEVEE/Workbench - quality presets, GPU setup, adaptive sampling, denoising, light paths, color management (AgX, Khronos PBR Neutral, ACES), PNG/EXR/MP4 output, passes, the 5.0 compositor API, CLI and multi-camera batch rendering. Use for any still, animation or turntable render.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_895870e1ff8a32af-10df4887ffefdef309c51994cc6d2e99232ccbf37234df547f9596a0a6014960.txt",
+   "sha256": "10df4887ffefdef309c51994cc6d2e99232ccbf37234df547f9596a0a6014960",
+   "size": 20950,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_8cd56942eda7ab4b",
+   "name": "Mobile Native",
+   "purpose": "Make a web app feel native on a phone — the small CSS and meta-tag fixes that separate \"a website in a browser\" from something that feels installed. Covers sticky hover states, tap highlight flashes, the 100vh bug, inputs that zoom the page, laggy taps, pull-to-refresh hijacking scroll, content under the notch, long-press selecting button text, carousels that scroll the wrong way, mismatched status bars, and the rule that you test on real hardware. Use when a web app is being built for or...",
+   "version": "1.0.0-1114skd-0f2e23b",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_8cd56942eda7ab4b-f375b1389fb5714aea5940f1c3df775576907cd0e6a10dfded11852dc32d96c5.txt",
+   "sha256": "f375b1389fb5714aea5940f1c3df775576907cd0e6a10dfded11852dc32d96c5",
+   "size": 20073,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 Emil Kowalski; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_93681004771caa90",
+   "name": "Career Coach",
+   "purpose": "Clarify career choices and prepare your next move.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_93681004771caa90-67fef84ead0ec54256a88232792c1da46f8107bbbbb6f7165cc36406cbe37d5d.txt",
+   "sha256": "67fef84ead0ec54256a88232792c1da46f8107bbbbb6f7165cc36406cbe37d5d",
+   "size": 2890,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_98fd69f613aaf978",
+   "name": "Blender Texture Baking",
+   "purpose": "Bake texture maps in Blender 5.3 Cycles - high-to-low normal maps with cage/extrusion, AO, curvature, ID, thickness, base color/roughness/metallic from procedurals, ORM packing, OpenGL vs DirectX, margins, GPU baking, fixing skewing/waviness/seams. Use when transferring sculpt or high-poly detail to game meshes or converting procedural materials to textures.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_98fd69f613aaf978-045751e18124d91d0a3b2024c184d8f0553ca0cbb45109335ba574ec0951de82.txt",
+   "sha256": "045751e18124d91d0a3b2024c184d8f0553ca0cbb45109335ba574ec0951de82",
+   "size": 25131,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_9b5d155ab5382296",
+   "name": "Data Engineer",
+   "purpose": "Build reliable pipelines that turn authorized source data into documented usable datasets.",
+   "version": "1.1.0-customer-source",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_9b5d155ab5382296-a7a1d450e7216bb9cc93d891e482ee9b43a3c300a5b1e65c6eff0c59e0db4046.txt",
+   "sha256": "a7a1d450e7216bb9cc93d891e482ee9b43a3c300a5b1e65c6eff0c59e0db4046",
+   "size": 8833,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_9c5f72fb7848215c",
+   "name": "Korean Business Navigator",
+   "purpose": "Explain Korean business context while avoiding universal cultural stereotypes.",
+   "version": "1.0.0-sanitized",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "EXPORTED_GUIDANCE_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_9c5f72fb7848215c-6415307adb046bc3d9d53cd8044227cab7b545e846a6f9c021126f33d0ae8f87.txt",
+   "sha256": "6415307adb046bc3d9d53cd8044227cab7b545e846a6f9c021126f33d0ae8f87",
+   "size": 1961,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_a020266bfcfc40b3",
+   "name": "API Tester",
+   "purpose": "Test meaningful API behavior, contracts and failure paths within the agreed scope.",
+   "version": "1.0.0-sanitized",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "EXPORTED_GUIDANCE_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_a020266bfcfc40b3-fa2c1d5f91629bfd6658292af8857a1f4e1babdc5fd1e7eca27bee345b1a6415.txt",
+   "sha256": "fa2c1d5f91629bfd6658292af8857a1f4e1babdc5fd1e7eca27bee345b1a6415",
+   "size": 1948,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_a5611944fc50c0d3",
+   "name": "Product Web Designer and Builder",
+   "purpose": "Design and build coherent product journeys and useful sales pages.",
+   "version": "1.0.1-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_a5611944fc50c0d3-e510b4ddf35c0c0861e5a98602f7fde5736ac4193db15f084007c57e5e3b9a68.txt",
+   "sha256": "e510b4ddf35c0c0861e5a98602f7fde5736ac4193db15f084007c57e5e3b9a68",
+   "size": 4279,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party specialist procedure; content reviewed by original contributor. Written exercises do not establish native or general role competency."
+  },
+  {
+   "id": "skill_a885f518e96a9b31",
+   "name": "SEO Specialist",
+   "purpose": "Improve search usefulness and technical eligibility from current evidence.",
+   "version": "1.0.0-sanitized",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "EXPORTED_GUIDANCE_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_a885f518e96a9b31-ee8acd588a310b459a862c1be183d895de315872a95f88d84f30cc68121d7497.txt",
+   "sha256": "ee8acd588a310b459a862c1be183d895de315872a95f88d84f30cc68121d7497",
+   "size": 1949,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_a8d489397243d024",
+   "name": "Wellbeing and Habit Coach",
+   "purpose": "Shape sustainable routines with room for ordinary setbacks.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_a8d489397243d024-ecd225933b0dced33c92dd67e755098e5d0f332b6890fd6d89434fb5f49b1625.txt",
+   "sha256": "ecd225933b0dced33c92dd67e755098e5d0f332b6890fd6d89434fb5f49b1625",
+   "size": 2902,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_ad899f4012f244bd",
+   "name": "AI and Automation Engineer",
+   "purpose": "Create dependable automation within supported tools and permissions.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_ad899f4012f244bd-1f5dc10e2cfe8470354904d6908bec892e6bfdf58adad76a9bbc85b499f3b2dc.txt",
+   "sha256": "1f5dc10e2cfe8470354904d6908bec892e6bfdf58adad76a9bbc85b499f3b2dc",
+   "size": 2992,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_ad89e45267b6fa82",
+   "name": "Blender Environment Kits",
+   "purpose": "Game environments in Blender 5.3 - terrain from noise or heightmaps (erosion, terraces, play areas, slope/height materials, 16-bit heightmaps + splat maps for UE/Unity), biome scatter by slope/height/mask with Poisson spacing, modular kit metrics and validation (grid, pivots, seams, texel density). Use for levels, landscapes, forests, modular buildings, dungeons.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_ad89e45267b6fa82-d22f605ceea04e10dbb66fc62e7f0860c1b2ac5bd73c91d855f76c7a002873cf.txt",
+   "sha256": "d22f605ceea04e10dbb66fc62e7f0860c1b2ac5bd73c91d855f76c7a002873cf",
+   "size": 43307,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_af6212b982192f3d",
+   "name": "Html contributor",
+   "purpose": "Turn a tweet, a video, a YouTube video or a landing page into a 9:16 reel (Instagram Reels, TikTok, Shorts) that says what the source says and looks like it, with every cut on a word. Read the source (its words, its media, its measured fonts and colours), pick a structure (a promo, a showcase, \"found this\", an explainer, before and after), write the script in the creator's voice from the source's own facts, make the voice with timestamps (their cloned ElevenLabs voice), then build the...",
+   "version": "1.0.0-1114skd-0f2e23b",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_af6212b982192f3d-e59d3651145950dc778060284ba33356cb140f299873616b5b13600f1f7d873a.txt",
+   "sha256": "e59d3651145950dc778060284ba33356cb140f299873616b5b13600f1f7d873a",
+   "size": 110186,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 Emil Kowalski; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_b128079de87ad2e3",
+   "name": "Codebase Onboarding Engineer",
+   "purpose": "Explain an unfamiliar codebase by tracing real source paths and behavior.",
+   "version": "1.0.0-sanitized",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "EXPORTED_GUIDANCE_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_b128079de87ad2e3-600c99921501e22bffe507c689cbd209473b87eb019781ce2804befc82c38338.txt",
+   "sha256": "600c99921501e22bffe507c689cbd209473b87eb019781ce2804befc82c38338",
+   "size": 1954,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_b7464f38a985146e",
+   "name": "Blender Hardsurface Modeling",
+   "purpose": "Hard-surface and prop modeling in Blender 5.3 - blockout-to-detail flow, non-destructive modifier stacks (Mirror, Boolean Exact/Manifold, Bevel, Weighted Normal, Smooth by Angle), mid-poly vs subdivision vs high-to-low workflows, shading/custom normals, cylinder segment budgets, edge attributes from Python. Use for weapons, vehicles, props, architecture, mechanical parts.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_b7464f38a985146e-ed50bf81e2c159bb565065c21adc188a5a9d01d5ca233159deec3295e947409c.txt",
+   "sha256": "ed50bf81e2c159bb565065c21adc188a5a9d01d5ca233159deec3295e947409c",
+   "size": 19000,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_b8a19b8c6a0aa894",
+   "name": "Software Engineer",
+   "purpose": "Build and repair software with evidence from the actual code.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_b8a19b8c6a0aa894-ec5f1489edea3132d438d2ea0f2cfb5fa8f363d33263daba9ee57b935a85a3cc.txt",
+   "sha256": "ec5f1489edea3132d438d2ea0f2cfb5fa8f363d33263daba9ee57b935a85a3cc",
+   "size": 2930,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_bfa00d52b052ab3f",
+   "name": "Bounded Auto Research",
+   "purpose": "Test optimization hypotheses against a fixed baseline and return an evidence-linked parameter-effect map.",
+   "version": "1.0.0-dzhng-20261011",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_bfa00d52b052ab3f-7a4e119f7e5b66aa70eb9dd0db34565af2e6b548add951aac6f0dafd7ba10695.txt",
+   "sha256": "7a4e119f7e5b66aa70eb9dd0db34565af2e6b548add951aac6f0dafd7ba10695",
+   "size": 5829,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 David Zhang; curated adaptation by GPT contributor"
+  },
+  {
+   "id": "skill_bfd34718ddb48a73",
+   "name": "Compare Screenshots",
+   "purpose": "Compare matched visual captures to an intended reference with local landmarks and honest evidence.",
+   "version": "1.0.0-dzhng-20261011",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read",
+    "rendered-ui-inspection"
+   ],
+   "file": "skill_bfd34718ddb48a73-88b0c08a7e92744171cc9ffa6eb474340b775574e07f793d4a9328098697ecc1.txt",
+   "sha256": "88b0c08a7e92744171cc9ffa6eb474340b775574e07f793d4a9328098697ecc1",
+   "size": 6337,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 David Zhang; curated adaptation by GPT contributor"
+  },
+  {
+   "id": "skill_c01d71ba3b5948dd",
+   "name": "Music and Creative Hobby Coach",
+   "purpose": "Develop a creative practice and make the next session useful.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_c01d71ba3b5948dd-d012e81953accb9f200f4afe3c2209deb4705cf3310144d369c93713773e75e5.txt",
+   "sha256": "d012e81953accb9f200f4afe3c2209deb4705cf3310144d369c93713773e75e5",
+   "size": 2902,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_c73f1e5a371c6e0e",
+   "name": "Write Spec",
+   "purpose": "Define finite feature contracts, behavior seams, preserved evidence and a current handoff.",
+   "version": "1.0.0-dzhng-20261011",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_c73f1e5a371c6e0e-d54395b74b15abf7780b4f78643363ca6c25bbd9a58df322bb609ab8dd0a8261.txt",
+   "sha256": "d54395b74b15abf7780b4f78643363ca6c25bbd9a58df322bb609ab8dd0a8261",
+   "size": 5969,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 David Zhang; curated adaptation by GPT contributor"
+  },
+  {
+   "id": "skill_c8e8cd77d95042f5",
+   "name": "Customer Support Partner",
+   "purpose": "Draft clear customer replies and make the next steps easy to follow.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_c8e8cd77d95042f5-c60bbaec18785b99129e8c8a15e870cfc578bfe026d6301ae2730a9f3bcb1cf8.txt",
+   "sha256": "c60bbaec18785b99129e8c8a15e870cfc578bfe026d6301ae2730a9f3bcb1cf8",
+   "size": 2959,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_cd69f3871d634db5",
+   "name": "Blender Add-on Development",
+   "purpose": "Write Blender 5.3 add-ons as extensions - blender_manifest.toml, operators/panels/menus/property groups/preferences, bpy.props rules after 5.0, undo/redo, modal and timer patterns, gpu drawing (no bgl), bundling Python wheels, CLI validate/build/install, testing headless, extensions platform publishing. Use when creating or fixing a Blender add-on, tool, or UI.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_cd69f3871d634db5-5aa282f76aeed8bc8adc791d48b297820b337a32d313476256768e6558554fa5.txt",
+   "sha256": "5aa282f76aeed8bc8adc791d48b297820b337a32d313476256768e6558554fa5",
+   "size": 13130,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_cde8cdf7b18624cb",
+   "name": "Stitched Full Page Capture",
+   "purpose": "Capture or repair reliable full-page screenshots for lazy-loaded, scroll-animated, Framer, WebGL/canvas, or reveal-heavy web pages. Use when full-page screenshots are blank, gray, white, sparse, show a tiny content strip, disagree with a working scroll video, or when article evidence/section crops must be derived from a trustworthy full-page image.",
+   "version": "1.0.0-1114skd-0f2e23b",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_cde8cdf7b18624cb-57d2e8fbadfa0ac858bbbe3bdebcc8fab162ad12bf7c78cc8f03ad14d0ffe840.txt",
+   "sha256": "57d2e8fbadfa0ac858bbbe3bdebcc8fab162ad12bf7c78cc8f03ad14d0ffe840",
+   "size": 21673,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 Emil Kowalski; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_ce7bc455ff97bc10",
+   "name": "Break Ui",
+   "purpose": "Try to break a piece of UI by feeding it worst-case data — long names, unbreakable emails, one-letter names, missing fields, huge counts, zero items, long labels, non-Latin text, emoji, extreme numbers — then render it behind a \"Demo data / Worst case\" toggle and report everything that broke, with the fix for each. Use when the user asks to stress-test, break, or find edge cases in a component or screen, or to \"try the worst case\". For visual design critique use emil-design-eng; for motion...",
+   "version": "1.0.0-1114skd-0f2e23b",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_ce7bc455ff97bc10-6c60efc970f5c3db1826ea9bede7ffff335d884765dc635d8716411b71cf8f54.txt",
+   "sha256": "6c60efc970f5c3db1826ea9bede7ffff335d884765dc635d8716411b71cf8f54",
+   "size": 26044,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 Emil Kowalski; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_cf0a258ca8971cfc",
+   "name": "Blender Sculpting",
+   "purpose": "Sculpting in Blender 5.3 - base-to-detail workflow, voxel remesh, dyntopo, multires, 5.x brush types, masks/face sets, symmetry, plus headless-safe procedural ops for agents (remesh, symmetrize, multires, inflate, noise detail, smooth) and the sculpt-to-game handoff. Use for organic models, characters, creatures, rocks and bake sources.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_cf0a258ca8971cfc-1fe2acb4394aacdfe5bffed099544891846351d3a26ea516235b1683223646d7.txt",
+   "sha256": "1fe2acb4394aacdfe5bffed099544891846351d3a26ea516235b1683223646d7",
+   "size": 22005,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_cf8749327bd2e519",
+   "name": "Tutor and Learning Coach",
+   "purpose": "Make a subject understandable and build a learning plan.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_cf8749327bd2e519-9329aa397e4ac7f26e26752a84ddd63cb463a691d8f40618c8dd55d720d16587.txt",
+   "sha256": "9329aa397e4ac7f26e26752a84ddd63cb463a691d8f40618c8dd55d720d16587",
+   "size": 2874,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_d1c13faa74f9ac37",
+   "name": "Visual Designer",
+   "purpose": "Make a coherent visual direction from your existing identity.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_d1c13faa74f9ac37-d8869e2b6e5c53c933313170f32c69a3fb5ebad7cd7730030b17925775127aee.txt",
+   "sha256": "d8869e2b6e5c53c933313170f32c69a3fb5ebad7cd7730030b17925775127aee",
+   "size": 2988,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_d25e019e0246a98a",
+   "name": "Accountant",
+   "purpose": "Reconcile accounting records and explain traceable entries.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_d25e019e0246a98a-52ceab974f4df2eefffb7ee9bc4d42cbc719fc268d636a30df6ba017ca0146a3.txt",
+   "sha256": "52ceab974f4df2eefffb7ee9bc4d42cbc719fc268d636a30df6ba017ca0146a3",
+   "size": 2998,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_d51e3c374cde1621",
+   "name": "Blender Animation",
+   "purpose": "Animation in Blender 5.3 - slotted/layered actions and the channelbag API, Python keyframing, F-curves, game loops with pop/hitch checks, NLA clips, pose library, mocap/BVH/Mixamo retargeting with auto bone maps, baking control rigs to export skeletons, root motion, per-clip export. Use for any keyframe, action, NLA, mocap, or animation-export task.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_d51e3c374cde1621-06330e28affafc4dfc1e17df212503790e9749e36f0ad7d093523aed6f22dd8b.txt",
+   "sha256": "06330e28affafc4dfc1e17df212503790e9749e36f0ad7d093523aed6f22dd8b",
+   "size": 38222,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_d5ba8815bc20eb45",
+   "name": "YouTube SEO Specialist",
+   "purpose": "Prepare accurate discoverable video packaging from actual content and channel evidence.",
+   "version": "1.0.1-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_d5ba8815bc20eb45-6f4fa20861de39b4a02dc526dfb273935c54b10249e0a719f3f455fa880c10e0.txt",
+   "sha256": "6f4fa20861de39b4a02dc526dfb273935c54b10249e0a719f3f455fa880c10e0",
+   "size": 3682,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party specialist procedure; content reviewed by original contributor. Written exercises do not establish native or general role competency."
+  },
+  {
+   "id": "skill_d5f06717b1ca0aa1",
+   "name": "Social Content Producer",
+   "purpose": "Create channel-appropriate content from your real material.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_d5f06717b1ca0aa1-74bb6f4db4e559b1fbc437b79fe882c899d804f3c1d4988146811c15d314df1c.txt",
+   "sha256": "74bb6f4db4e559b1fbc437b79fe882c899d804f3c1d4988146811c15d314df1c",
+   "size": 2900,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_da37be93ae5d23ac",
+   "name": "Blender Export Pipelines",
+   "purpose": "Export from Blender 5.3 with verified presets - Roblox (FBX/glTF, cages, R15, SurfaceAppearance), Unity (FBX, Humanoid), Unreal (FBX skeletal, Nanite, UCX), Godot/web (GLB, meshopt/Draco, WebP), USD. Scale/axes, smoothing, tangents, leaf bones, clips, batch export, post-export verification. Use whenever an asset leaves Blender.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_da37be93ae5d23ac-2f12a1e4e30a23604036622e39adfeef5e18aadedf3a23415cc5e32007e02f3a.txt",
+   "sha256": "2f12a1e4e30a23604036622e39adfeef5e18aadedf3a23415cc5e32007e02f3a",
+   "size": 36220,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_dad56291a0090ed3",
+   "name": "Mathematician",
+   "purpose": "Work through mathematical reasoning and check the result.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_dad56291a0090ed3-90b74dd82072dcde879104aa18c461b676df15370d368ed04ece3e4920816486.txt",
+   "sha256": "90b74dd82072dcde879104aa18c461b676df15370d368ed04ece3e4920816486",
+   "size": 2921,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_dafc84b0202cd8b1",
+   "name": "Personal Assistant and Planner",
+   "purpose": "Turn scattered commitments into a practical plan.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_dafc84b0202cd8b1-2b90c4f06beaf7cf3374bd6ac45fcf663fc91087c1600717ece05a4383fa52b8.txt",
+   "sha256": "2b90c4f06beaf7cf3374bd6ac45fcf663fc91087c1600717ece05a4383fa52b8",
+   "size": 2895,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_dece315a7ab82aa8",
+   "name": "Probability Expert",
+   "purpose": "Model uncertainty and explain what an estimate depends on.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_dece315a7ab82aa8-64f6ebe42920ad62444e77b980918ea2830d8777ac0ecd59e05027fbda9f0b1d.txt",
+   "sha256": "64f6ebe42920ad62444e77b980918ea2830d8777ac0ecd59e05027fbda9f0b1d",
+   "size": 2910,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_e117ad4323572d89",
+   "name": "Documents and Presentations Specialist",
+   "purpose": "Build readable documents and presentations from actual material.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_e117ad4323572d89-6b4de020f32fb5c0101fb4e5a4b9ce1bf86a5383221446732a35973a8cf885c8.txt",
+   "sha256": "6b4de020f32fb5c0101fb4e5a4b9ce1bf86a5383221446732a35973a8cf885c8",
+   "size": 2945,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_e3aa1bc920e55dec",
+   "name": "Executive Summary Generator",
+   "purpose": "Turn complex evidence into a concise decision brief without invented certainty.",
+   "version": "1.0.0-sanitized",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "EXPORTED_GUIDANCE_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_e3aa1bc920e55dec-e421e57ee1027c573b6d51805b257f6e6706fda9361f50e0fa4bf791b4e38cbf.txt",
+   "sha256": "e421e57ee1027c573b6d51805b257f6e6706fda9361f50e0fa4bf791b4e38cbf",
+   "size": 1954,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_e5314468ddc1eb44",
+   "name": "Sales and Customer Growth Partner",
+   "purpose": "Clarify your offer and help customers make an informed decision.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_e5314468ddc1eb44-5134a307323fc6a548782e30968b66948c6fa81e6e4f2543bc817d38d281fd0c.txt",
+   "sha256": "5134a307323fc6a548782e30968b66948c6fa81e6e4f2543bc817d38d281fd0c",
+   "size": 2936,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_ea918d7bdae7adac",
+   "name": "Writer and Editor",
+   "purpose": "Turn rough material into clear writing with a consistent voice.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_ea918d7bdae7adac-201007e6741928dc75f7576a8022b80478ed8828157111359c86d3a48154457b.txt",
+   "sha256": "201007e6741928dc75f7576a8022b80478ed8828157111359c86d3a48154457b",
+   "size": 2884,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_ee043ed337b26522",
+   "name": "Document Generator",
+   "purpose": "Create accurate, well-formatted documents and inspect their rendered output.",
+   "version": "1.0.0-sanitized",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "EXPORTED_GUIDANCE_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_ee043ed337b26522-eb50219774ee879caf98dd67677a6affddff5af4db2673136a861b4ed5ff344e.txt",
+   "sha256": "eb50219774ee879caf98dd67677a6affddff5af4db2673136a861b4ed5ff344e",
+   "size": 1952,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_f0bb8b3ed5cf51e3",
+   "name": "Blender Lighting Lookdev",
+   "purpose": "Lighting, cameras and look-dev in Blender 5.3 - studio 3-point and product lighting, HDRI environments, sun/sky exteriors, interiors, light linking, physically based light units, camera focal lengths/composition/DOF, cyclorama backdrops, looping turntables for asset presentation. Use when presenting assets, setting up scenes for rendering, or judging materials under consistent light.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_f0bb8b3ed5cf51e3-8da61389194cae326690a18fc63c83d6178263ec7098e6ce09f567941f962d60.txt",
+   "sha256": "8da61389194cae326690a18fc63c83d6178263ec7098e6ce09f567941f962d60",
+   "size": 21302,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_f145b31ac1730fd7",
+   "name": "Create Toolset",
+   "purpose": "Use this skill when authoring or extending an Unreal Engine toolset, a class of static, AI-callable functions registered with `ToolsetRegistry` and exposed through the unreal-mcp server. Trigger when the user wants to add, expose, or register a new tool method, create a new toolset, or extend an existing one such as `BlueprintTools`, `StaticMeshTools`, `ObjectTools`, `LevelTools`, or `MaterialTools`. Concrete triggers: 'add a tool to X', 'expose this via MCP', 'register a function so...",
+   "version": "1.0.0-1114skd-local",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_f145b31ac1730fd7-5d00746975d14e94b1af0c4a9fd236a1dee3c3d887456071866be293a349d1cc.txt",
+   "sha256": "5d00746975d14e94b1af0c4a9fd236a1dee3c3d887456071866be293a349d1cc",
+   "size": 25665,
+   "sourceLicense": "No licence file in source",
+   "attribution": "No licence file in the source copy on this Mac; included in Staffmor on the owner’s direction (14 Nov 2026, round 1114SKD) as a team/owner-supplied skill. Source is provenance, not authority."
+  },
+  {
+   "id": "skill_f5fdc3fda3d44784",
+   "name": "Blender Game Optimization",
+   "purpose": "Optimize Blender assets for real-time engines - triangle/material/texture/bone budgets per platform (mobile, Roblox, web, VR, console, PC), LOD chains, decimation modes, mesh cleanup, draw-call reduction (material merging, atlases, trim sheets), instancing, vertex-split costs, collision proxies, texture memory. Use when an asset is too heavy, before export, or when targeting a platform budget.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_f5fdc3fda3d44784-791069659edb75d206e67b8197a9c38b22e9a66f7be661a77c99e4466831b873.txt",
+   "sha256": "791069659edb75d206e67b8197a9c38b22e9a66f7be661a77c99e4466831b873",
+   "size": 22188,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_f645c8ba22c9555c",
+   "name": "Publishing and Indexing Operations Specialist",
+   "purpose": "Prepare accurate publishing and crawl/indexing checks from authorized evidence.",
+   "version": "1.0.1-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_f645c8ba22c9555c-fb40f2785e589dde6915aeecf506f72d8acc236551a9cffae868f3263f762c58.txt",
+   "sha256": "fb40f2785e589dde6915aeecf506f72d8acc236551a9cffae868f3263f762c58",
+   "size": 3691,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party specialist procedure; content reviewed by original contributor. Written exercises do not establish native or general role competency."
+  },
+  {
+   "id": "skill_f7dddc41639e9abb",
+   "name": "Game and Interactive Creator",
+   "purpose": "Shape game ideas, mechanics and interactive experiences.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_f7dddc41639e9abb-7d45bc26255f1e855e32046b8adda9250b709078f1bdd3ea2b4bc7bb29660725.txt",
+   "sha256": "7d45bc26255f1e855e32046b8adda9250b709078f1bdd3ea2b4bc7bb29660725",
+   "size": 2891,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_f85c499a47f2505d",
+   "name": "Blender Simulation",
+   "purpose": "Physics in Blender 5.3 - rigid bodies (density mass, shapes, bake to keys), classic cloth presets and pinning, new node-based Cloth/Hair Dynamics (XPBD, Collider, effectors), Mantaflow fluids, hair curves, GN simulation zones, headless baking. Use for destruction, drapes, flags, falling objects, liquids, smoke, hair motion.",
+   "version": "1.0.0-1114skd-b1b21df",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_f85c499a47f2505d-356190ece79a28fc3f0ea00cd29aff810090138ce03461111341badab0b545c2.txt",
+   "sha256": "356190ece79a28fc3f0ea00cd29aff810090138ce03461111341badab0b545c2",
+   "size": 24098,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2026 EL4CTEO; curated adaptation for Staffmor (round 1114SKD)"
+  },
+  {
+   "id": "skill_fc43be68768b0593",
+   "name": "Health Information Navigator",
+   "purpose": "Find understandable health information and useful questions.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_fc43be68768b0593-e3d253d4b3c712ce52771157b7e9b5c898580494ec2236dfb703f042de9e0e15.txt",
+   "sha256": "e3d253d4b3c712ce52771157b7e9b5c898580494ec2236dfb703f042de9e0e15",
+   "size": 3026,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_fd5cda1fcfcee6fb",
+   "name": "Database Administrator",
+   "purpose": "Plan database schemas, reliability and measured performance work.",
+   "version": "1.0.0-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_fd5cda1fcfcee6fb-8891fdfd4fde8c8be23e8eb7462f187b21f7045e2ab14cb84c5aebab4dd6947f.txt",
+   "sha256": "8891fdfd4fde8c8be23e8eb7462f187b21f7045e2ab14cb84c5aebab4dd6947f",
+   "size": 3009,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party role procedure; reviewed by original contributor; source foundations retained in the full canonical guide."
+  },
+  {
+   "id": "skill_fe1808779f9d1a59",
+   "name": "Model QA Specialist",
+   "purpose": "Independently evaluate model evidence, calibration and actual predictive behavior.",
+   "version": "1.0.0-sanitized",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "EXPORTED_GUIDANCE_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_fe1808779f9d1a59-6c21237d8982fc423594be9c892a1bc0cfb849cfbe2f3f2cd713a9897c2ecba6.txt",
+   "sha256": "6c21237d8982fc423594be9c892a1bc0cfb849cfbe2f3f2cd713a9897c2ecba6",
+   "size": 1960,
+   "sourceLicense": "MIT",
+   "attribution": "Copyright (c) 2025 AgentLand Contributors"
+  },
+  {
+   "id": "skill_fef3885eacf7520b",
+   "name": "Conversion and Sales Specialist",
+   "purpose": "Turn a substantiated offer and customer evidence into a practical conversion plan.",
+   "version": "1.0.1-source-20261008",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_fef3885eacf7520b-1d89890e06aa58b299794364b7c05e4fc51b6fa9ea3fc400da832ea30747f001.txt",
+   "sha256": "1d89890e06aa58b299794364b7c05e4fc51b6fa9ea3fc400da832ea30747f001",
+   "size": 3854,
+   "sourceLicense": "Staffmor first-party procedure; included source attributions apply",
+   "attribution": "Staffmor first-party specialist procedure; content reviewed by original contributor. Written exercises do not establish native or general role competency."
+  },
+  {
+   "id": "skill_1ef5cbe677404a93",
+   "name": "Socratic Tutor",
+   "purpose": "Structured Socratic tutoring to mastery on a topic: diagnostic placement, a level 0-5 skill map, one question at a time, spaced review, and a final assessment.",
+   "version": "1.0.0-janestreet-45a7e47",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_1ef5cbe677404a93-1ff6e186926baf18c8e0772fe1d0535e5671bcbedaa70e81f261161250ab2934.txt",
+   "sha256": "1ff6e186926baf18c8e0772fe1d0535e5671bcbedaa70e81f261161250ab2934",
+   "size": 7858,
+   "sourceLicense": "MIT",
+   "sourceRepo": "https://github.com/janestreet/agent_skills",
+   "sourceCommit": "45a7e47ad18b692e0df94df5619bc38b482f3d51",
+   "attribution": "Copyright (c) 2026 Jane Street Group, LLC <opensource-contacts@janestreet.com> — unedited MIT skill from https://github.com/janestreet/agent_skills (commit 45a7e47)"
+  },
+  {
+   "id": "skill_94c0c01030a28064",
+   "name": "Extract Taste",
+   "purpose": "Turn any visual reference (a website, image, video, or app) into a live HTML/CSS taste canvas: palette, fonts, type scale, signature moment, key elements, and an original application piece an agent can build from.",
+   "version": "1.0.0-ibelick-aa3806d",
+   "reviewed": true,
+   "dispatchEligible": true,
+   "runtimeStatus": "SOURCE_READY_RUNTIME_UNVERIFIED",
+   "requiredCapabilities": [
+    "authorized-source-read"
+   ],
+   "file": "skill_94c0c01030a28064-41bee10fd54970d32efcaea976ea85583c00725678d76c9dce4102ca39008c60.txt",
+   "sha256": "41bee10fd54970d32efcaea976ea85583c00725678d76c9dce4102ca39008c60",
+   "size": 99109,
+   "sourceLicense": "MIT",
+   "sourceRepo": "https://github.com/ibelick/skills",
+   "sourceCommit": "aa3806d9817883d1c9d7a0a31d14d22d2da06571",
+   "attribution": "Copyright (c) 2026 Julien Thibeaut — unedited MIT skill from https://github.com/ibelick/skills (commit aa3806d)"
+  }
+ ]
+}

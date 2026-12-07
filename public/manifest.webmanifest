@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Staffmor",
+  "short_name": "Staffmor",
+  "description": "Your own AI team. Claude and ChatGPT, one office.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f5ee",
+  "theme_color": "#21352f",
+  "icons": [
+    { "src": "/icons/staffmor-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/staffmor-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/staffmor-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/staffmor-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

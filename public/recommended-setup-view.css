@@ -1,0 +1,51 @@
+.recommended-setup{width:100%;max-width:1080px;margin-inline:auto;padding:28px 32px;color:var(--ink);min-width:0}
+.recommended-setup :where(h1,h2,p){margin:0;overflow-wrap:anywhere}
+.recommended-setup .rs-heading{display:grid;gap:12px;margin-bottom:24px}
+.recommended-setup .rs-heading :is(h1,h2){font:500 clamp(30px,3.4vw,44px)/1.15 var(--serif);letter-spacing:-.02em;max-width:26ch}
+.recommended-setup .rs-heading p,.recommended-setup .rs-plain{font-size:16px;line-height:1.5;color:var(--muted)}
+.recommended-setup .rs-provider-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.recommended-setup .rs-provider{display:grid;align-content:start;gap:8px;min-width:0;padding:24px}
+.recommended-setup .rs-provider+.rs-provider{border-inline-start:1px solid var(--line)}
+.recommended-setup .rs-provider :is(h2,h3){font-size:16px;line-height:1.5;font-weight:600;color:var(--muted)}
+.recommended-setup .rs-model{font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.015em}
+.recommended-setup .rs-effort{font-size:18px;line-height:1.4}
+.recommended-setup :is(.rs-state,.rs-recommendation-note){font-size:14px;line-height:1.5;color:var(--muted)}
+.recommended-setup .rs-recommendation-note{margin-top:12px}
+.recommended-setup .rs-choices{display:flex;gap:12px;flex-wrap:wrap;margin-block:24px 12px}
+.recommended-setup .rs-choice{min-height:48px;padding:12px 18px;font:inherit;line-height:1.4;white-space:normal}
+.recommended-setup .rs-choice[aria-pressed=true]{background:var(--accent);color:var(--on-accent,var(--accent-ink));border-color:var(--accent)}
+.recommended-setup .rs-custom{margin-block:20px}
+.recommended-setup .rs-readback{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-block:20px;margin-top:24px;border-block:1px solid var(--line)}
+.recommended-setup .rs-readback>div{min-width:0;display:grid;gap:8px;align-content:start}
+.recommended-setup .rs-readback h2{font-size:14px;font-weight:600;line-height:1.5;color:var(--muted)}
+.recommended-setup .rs-readback p{font-size:16px;line-height:1.5}
+.recommended-setup :is(.rs-error,.rs-unsupported){margin-top:16px;font-size:16px;line-height:1.5}
+.recommended-setup .rs-error{font-weight:600}
+.recommended-setup .rs-override-note{margin-top:16px}
+.recommended-setup details{min-width:0}
+.recommended-setup summary{cursor:pointer;min-height:44px;align-content:center;color:var(--accent);font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.recommended-setup .rs-registry{margin-top:16px}
+.recommended-setup code{font-size:14px;white-space:normal;overflow-wrap:anywhere}
+.recommended-setup :is(button,summary,input,select):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:600px){.recommended-setup{padding:20px 16px}.recommended-setup .rs-provider-grid,.recommended-setup .rs-readback{grid-template-columns:minmax(0,1fr)}.recommended-setup .rs-provider{padding:20px}.recommended-setup .rs-provider+.rs-provider{border-inline-start:0;border-block-start:1px solid var(--line)}.recommended-setup .rs-choices{display:grid}.recommended-setup .rs-choice{width:100%}.recommended-setup .rs-model{font-size:22px}.recommended-setup .rs-readback{gap:24px}}
+@media(prefers-reduced-motion:reduce){.recommended-setup,.recommended-setup *{scroll-behavior:auto}}
+
+.recommended-setup .rs-office-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-block:24px}
+.recommended-setup .rs-choice-form{display:grid;gap:12px;min-width:0;padding:20px;border:1px solid var(--line);border-radius:10px}
+.recommended-setup .rs-choice-form h3{margin:0;font-size:18px;line-height:1.35;overflow-wrap:anywhere}
+.recommended-setup .rs-choice-form label{display:grid;gap:6px;font-size:14px;line-height:1.4}
+.recommended-setup .rs-choice-form :is(input,select){width:100%;min-width:0;min-height:48px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.recommended-setup .rs-custom-fields{display:grid;gap:12px}
+.recommended-setup .rs-choice-form button{min-height:48px;font:inherit;white-space:normal;line-height:1.4}
+.recommended-setup .rs-current-preference{font-size:14px;line-height:1.5;color:var(--muted)}
+.recommended-setup .rs-agent-choices{margin-top:24px}
+.recommended-setup .rs-agent-choices>summary{font-size:18px;font-weight:600}
+.recommended-setup .rs-agent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}
+.recommended-setup .rs-status-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.recommended-setup .rs-status-actions button{min-height:44px;white-space:normal}
+.recommended-setup .rs-readback ul{margin:0;padding-inline-start:20px;font-size:16px;line-height:1.5}
+@media(max-width:600px){.recommended-setup .rs-office-choices,.recommended-setup .rs-agent-grid{grid-template-columns:minmax(0,1fr)}.recommended-setup .rs-choice-form{padding:16px}.recommended-setup .rs-status-actions{display:grid}}
+
+.recommended-setup .rs-settings-footer{margin-top:24px;min-width:0}
+.recommended-setup .rs-save-notice{font-size:16px;line-height:1.5;overflow-wrap:anywhere}
+.recommended-setup .rs-status-actions button{padding:10px 14px}

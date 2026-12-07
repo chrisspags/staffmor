@@ -1,0 +1,8 @@
+:root{--field:#12372D;--ground:#FAF7F0;--ink:#12231D;--muted:#435750;--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Geist",system-ui,sans-serif;--serif:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Geist",system-ui,sans-serif;--mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:light;-webkit-font-smoothing:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-mode="light"]){--field:#0D2821;--ground:#0B0F0E;--ink:#F2F6F4;--muted:#9EB0A8;color-scheme:dark;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}}
+:root[data-theme="dark"],:root[data-mode="dark"]{--field:#0D2821;--ground:#0B0F0E;--ink:#F2F6F4;--muted:#9EB0A8;color-scheme:dark;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior:none;height:100dvh;overflow:hidden}
+body{margin:0;background:var(--ground);color:var(--ink);font:450 1rem/1.5 var(--sans)}
+#app{height:100%;overflow-y:auto;overscroll-behavior:none}
+.boot{padding:48px 24px;color:var(--muted);text-align:center;font-family:var(--serif);font-weight:700;font-size:1.15rem;letter-spacing:-.02em}

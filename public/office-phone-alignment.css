@@ -1,0 +1,5 @@
+@media(max-width:820px) {
+ .office-console-shell.has-global-navigation .rail :is(.rail-top,.remote-brand-row) {
+  grid-template-columns:44px minmax(0,1fr) 44px;
+ }
+}

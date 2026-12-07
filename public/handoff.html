@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="__MINI_APP_ACCENT__">
+  <meta name="staffmor-handoff-token" content="__HANDOFF_TOKEN__">
+  <title>Take over __MINI_APP_TITLE__ · Staffmor</title>
+  <link rel="icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/handoff.css?v=__STAFFMOR_BUILD__">
+</head>
+<body>
+  <main class="ho-shell" id="ho-shell">
+    <header class="ho-brand-bar">
+      <span class="ho-brand-mark" aria-hidden="true">S</span>
+      <span class="ho-brand-name">Staffmor</span>
+      <span class="ho-brand-sep" aria-hidden="true">·</span>
+      <span class="ho-brand-sub">App handoff</span>
+    </header>
+
+    <section class="ho-hero" aria-labelledby="ho-title">
+      <div class="ho-hero-top">
+        <div class="ho-icon" id="ho-icon" aria-hidden="true">✨</div>
+        <div class="ho-hero-ident">
+          <div class="ho-pills">
+            <span class="ho-pill is-ready" id="ho-status-pill">Ready to take over</span>
+            <span class="ho-pill is-data" id="ho-data-pill" hidden>Saved data included</span>
+          </div>
+          <h1 class="ho-title" id="ho-title">__MINI_APP_TITLE__</h1>
+          <p class="ho-summary" id="ho-summary">Handed off to you so you can own it, host it yourself, and customize it however you like.</p>
+        </div>
+      </div>
+      <div class="ho-hero-bar">
+        <p class="ho-trust-note" id="ho-trust-note">
+          Once you claim this app, it moves off the sender's Staffmor completely — their link turns off and you own your copy.
+        </p>
+        <button type="button" class="ho-btn-secondary" id="ho-preview-toggle" aria-expanded="false">
+          Try live preview
+        </button>
+      </div>
+      <div class="ho-preview-box" id="ho-preview-box" hidden>
+        <div class="ho-preview-head">
+          <span>Interactive sandbox preview (changes here are not saved until you claim)</span>
+          <button type="button" class="ho-text-btn" id="ho-preview-close">Hide preview</button>
+        </div>
+        <iframe
+          id="ho-preview-frame"
+          class="ho-preview-frame"
+          title="App preview"
+          sandbox="allow-scripts allow-forms allow-downloads allow-modals allow-popups allow-popups-to-escape-sandbox"
+          referrerpolicy="no-referrer"
+        ></iframe>
+      </div>
+    </section>
+
+    <section class="ho-claimed-banner" id="ho-claimed-banner" hidden aria-live="polite">
+      <h2>Taken over &amp; detached</h2>
+      <p id="ho-claimed-copy">This app is now off the sender's Staffmor. Open it in your own Staffmor or browser to keep using and customizing it.</p>
+    </section>
+
+    <div class="ho-paths" id="ho-paths">
+      <section class="ho-card is-primary" aria-labelledby="ho-staffmor-heading">
+        <div class="ho-card-head">
+          <span class="ho-badge-rec">Recommended</span>
+          <h2 id="ho-staffmor-heading">Take over with Staffmor + your coding app</h2>
+          <p class="ho-card-sub">
+            Host this app privately on your own computer and ask your AI coding app to tweak, expand, or rebuild any part of it whenever you want.
+          </p>
+        </div>
+
+        <div class="ho-tabs-wrap">
+          <p class="ho-label" id="ho-coding-app-label">1. Pick the coding app you use (or want to use)</p>
+          <div class="ho-tablist" role="tablist" focusgroup="tablist nomemory" aria-labelledby="ho-coding-app-label">
+            <button type="button" role="tab" class="ho-tab" id="tab-claude" aria-selected="true" focusgroupstart>Claude Code</button>
+            <button type="button" role="tab" class="ho-tab" id="tab-codex" aria-selected="false" tabindex="-1">Codex / ChatGPT</button>
+            <button type="button" role="tab" class="ho-tab" id="tab-gemini" aria-selected="false" tabindex="-1">Gemini / Antigravity</button>
+          </div>
+
+          <div class="ho-panels">
+            <div role="tabpanel" aria-labelledby="tab-claude" data-panel="claude">
+              <div class="ho-panel-body">
+                <p class="ho-panel-lead"><strong>Claude Code + Staffmor:</strong> Connect your Claude account during Staffmor's 1-minute setup, then tell your Claude agent what to customize in plain English.</p>
+                <ol class="ho-steps">
+                  <li>Install or open Staffmor below and pick <strong>Claude Code</strong> when it asks for your coding app.</li>
+                  <li>Tap <strong>Open &amp; Claim in my Staffmor</strong> — Staffmor imports the app + your saved data and detaches the sender automatically.</li>
+                  <li>Tap <strong>Start tweaking</strong> in Staffmor to open a chat with your Claude agent ready to edit it live.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-codex" data-panel="codex" hidden="until-found">
+              <div class="ho-panel-body">
+                <p class="ho-panel-lead"><strong>Codex / ChatGPT + Staffmor:</strong> Connect OpenAI Codex CLI in Staffmor's setup so your Codex agent maintains this app at your own private link.</p>
+                <ol class="ho-steps">
+                  <li>Install or open Staffmor below and select <strong>Codex (ChatGPT)</strong> during onboarding.</li>
+                  <li>Tap <strong>Open &amp; Claim in my Staffmor</strong> to pull the app + saved data cleanly onto your machine.</li>
+                  <li>Ask your Codex seat in Staffmor to inspect the app and change colors, fields, or workflows anytime.</li>
+                </ol>
+              </div>
+            </div>
+
+            <div role="tabpanel" aria-labelledby="tab-gemini" data-panel="gemini" hidden="until-found">
+              <div class="ho-panel-body">
+                <p class="ho-panel-lead"><strong>Gemini / Antigravity + Staffmor:</strong> Connect Gemini or Antigravity as your coding seat in Staffmor — it gets the built-in <code>mini_app</code> tool to edit and republish updates to the same Home Screen icon.</p>
+                <ol class="ho-steps">
+                  <li>Install or open Staffmor below and connect <strong>Gemini / Antigravity</strong> during setup.</li>
+                  <li>Tap <strong>Open &amp; Claim in my Staffmor</strong> (or paste the handoff link straight to your agent in chat).</li>
+                  <li>Tell your Gemini agent what you want tweaked — updates ship directly to your app link.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ho-install-block">
+          <p class="ho-label">2. Install Staffmor (if you don't have it yet)</p>
+          <div class="ho-install-row">
+            <a class="ho-btn-secondary" id="ho-mac-download" href="/download/" hidden>Download Staffmor for Mac</a>
+            <div class="ho-code-box">
+              <code id="ho-cli-cmd">npx staffmor</code>
+              <span class="ho-copy-wrap">
+                <button type="button" class="ho-copy-btn" command="--copy" commandfor="ho-cli-cmd" aria-label="Copy npx staffmor install command">
+                  Copy
+                </button>
+                <span class="ho-copy-tip" role="status"></span>
+              </span>
+            </div>
+          </div>
+          <p class="ho-hint">Run <code>npx staffmor</code> in Terminal on Mac/Linux/Windows (Node 22+), or open the Staffmor Mac app if already installed.</p>
+        </div>
+
+        <div class="ho-claim-block">
+          <p class="ho-label">3. Claim &amp; take ownership in your Staffmor</p>
+          <div class="ho-claim-acts">
+            <a class="ho-btn-primary" id="ho-open-local" href="http://127.0.0.1:4870/">
+              Open &amp; Claim in my Staffmor
+            </a>
+            <a class="ho-btn-secondary" id="ho-transfer-dl" href="#">
+              Download transfer file (.staffmor-app.json)
+            </a>
+          </div>
+          <p class="ho-hint">Already have Staffmor open on another port or device? Copy this one-time handoff link and paste it into <strong>Personal → Apps → Claim handoff</strong> (or send it to your coding agent):</p>
+          <div class="ho-code-box is-url">
+            <code id="ho-claim-url"></code>
+            <span class="ho-copy-wrap">
+              <button type="button" class="ho-copy-btn" command="--copy" commandfor="ho-claim-url" aria-label="Copy handoff claim link">
+                Copy link
+              </button>
+              <span class="ho-copy-tip" role="status"></span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section class="ho-card" aria-labelledby="ho-offline-heading">
+        <div class="ho-card-head">
+          <h2 id="ho-offline-heading">Or download a standalone offline copy</h2>
+          <p class="ho-card-sub">
+            No Staffmor needed. Downloads one self-contained HTML file that runs right in Safari or Chrome with your saved data baked in.
+          </p>
+        </div>
+        <label class="ho-check-row">
+          <input type="checkbox" id="ho-offline-detach" checked>
+          <span>Complete handoff &amp; turn off the sender's hosted link when I download</span>
+        </label>
+        <div class="ho-offline-acts">
+          <button type="button" class="ho-btn-secondary" id="ho-standalone-btn">
+            Download standalone .html
+          </button>
+        </div>
+        <p class="ho-hint" id="ho-offline-status" role="status"></p>
+      </section>
+    </div>
+  </main>
+  <script src="/handoff.js?v=__STAFFMOR_BUILD__" defer></script>
+</body>
+</html>

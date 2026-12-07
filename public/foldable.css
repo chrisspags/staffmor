@@ -1,0 +1,72 @@
+
+@media (max-width:639px),
+  (min-width:640px) and (max-width:1119px) and (min-height:560px) and (min-aspect-ratio:3/5) and (max-aspect-ratio:8/5),
+  (horizontal-viewport-segments:2) and (max-width:1119px){
+  .of .of-text:not(.is-quiet){font-size:17px;line-height:1.45;font-weight:450}
+  .of .of-bubble.is-ask>.of-text{font-size:15px}
+  .of .of-could-item b{font-size:17px}
+  .of .of-could-item span{font-size:17px}
+  .of .of-could-label{font-size:13px}
+  .of .of-by .of-name{font-size:17px}
+  .of .of-by .of-role{font-size:15px}
+  .of .of-by .of-time{font-size:14px}
+  .of .of-line>.of-who{font-size:15px}
+  .of .of-text.is-quiet{font-size:15px}
+  .of .of-line>.of-stamp,.of .of-line>.of-stamp time{font-size:13px}
+  .of .of-tab{font-size:16px}
+  .office-main:not(#_) .of-hint{font-size:13px!important}
+  .office-console-shell:not(#_):not(#__) .conversation.is-direct .message-main>p.body{font-size:17px!important;line-height:1.5!important;font-weight:450!important}
+  .conversation.is-direct .msg-head .who{font-size:16px}
+  .conversation.is-direct :is(.msg-head time,.office-dm-receipt){font-size:13px}
+  .seat-profile-note{font-size:14px}
+  .office-console-shell:not(#_):not(#__) .conversation.is-direct .message-main>:is(.office-dm-receipt,.office-message-status){font-size:13px!important}
+  .office-console-shell:not(#_):not(#__) .conversation.is-direct :is(.msg-head time,.message-details>summary,.office-message-details>summary){font-size:13px!important}
+  .office-main:not(#_):not(#__):not(#___) textarea.office-composer-input{margin:0!important;padding:max(0px,calc((48px - 1lh) / 2)) 4px!important}
+  .office-main:not(#_):not(#__):not(#___) textarea.office-composer-input{font-size:17px!important}
+  .of :is(.of-by .of-name,.of-who-link){display:inline-block;padding:13px 8px;margin:-13px -8px}
+  .owner-workspace .owner-topbar>nav>.owner-navigation>summary:not(#_):not(#__):not(#___){width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important}
+  .office-main:not(#_):not(#__):not(#___) :is(.skills-discovery-entry,.office-composer-send){min-height:44px!important;height:44px!important}
+  .office-main:not(#_):not(#__):not(#___) .office-composer-send{width:44px!important;min-width:44px!important}
+  .office-main:not(#_):not(#__):not(#___) .office-composer-secondary :is(.office-direct-upload,details.office-composer-more,details.office-composer-more>summary){width:44px!important;min-width:44px!important;height:44px!important;min-height:44px!important}
+  .office-main:not(#_):not(#__):not(#___) .office-composer-send-task{height:44px!important;min-height:44px!important}
+  .office-main:not(#_):not(#__):not(#___) .office-composer-secondary details.office-composer-more>summary::before{line-height:44px}
+  .office-direct-chat:not(#_):not(#__) .dm-profile-details>summary{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+  .office-direct-chat:not(#_):not(#__) .dm-staffmor-entry{height:44px!important;min-height:44px!important}
+  .of-rail .of-rail-title:not(#_):not(#__){flex-wrap:wrap;align-items:center}
+  .of-rail .of-rail-title:not(#_):not(#__)>span:not(.of-rail-usage){order:3;flex:1 0 100%;margin:4px 0 0;line-height:1.3}
+  .of-rail .of-rail-title:not(#_):not(#__)>.of-rail-usage{min-height:44px;line-height:44px}
+}
+
+@media (max-width:639px){
+  .of>.conversation-head.of-headwrap:not(#_):not(#__){display:contents!important}
+  .conversation.of>.of-headwrap>.of-tabs{order:9;border-bottom:0;border-top:1px solid var(--of-hair)}
+  .conversation.of>.of-headwrap>.of-tabs::after{bottom:auto;top:-1px;border-radius:0 0 3px 3px}
+  .conversation.of>.feed{order:5}
+  .of[data-of-feed="chat"] .of-jump>button:not(#_){bottom:62px}
+}
+@media (max-width:899px){
+  .office-main:not(#_):not(#__) form.office-composer{grid-template-rows:auto auto minmax(48px,auto) 46px auto auto!important;grid-template-areas:"reply reply reply reply" "to to to to" "input input input input" "skills . more send" "status status status status" "hint hint hint hint"!important}
+  .office-main:not(#_):not(#__) form.office-composer::before{grid-area:input-start/input-start/send-end/send-end}
+  .office-main:not(#_):not(#__) form.office-composer>label.field{padding:0 10px!important}
+  .office-main:not(#_):not(#__) form.office-composer :is(.skills-discovery-entry,.office-composer-secondary,.office-composer-actions){margin-bottom:2px!important}
+}
+@media (max-width:899px){
+  .office-direct-chat>.office-main:not(#_):not(#__) form.office-composer{grid-template-rows:auto auto minmax(44px,auto) auto auto!important;grid-template-areas:"reply reply reply reply" "to to to to" "skills input more send" "status status status status" "hint hint hint hint"!important}
+  .office-direct-chat>.office-main:not(#_):not(#__) form.office-composer::before{grid-area:skills-start/skills-start/send-end/send-end}
+  .office-direct-chat>.office-main:not(#_):not(#__) form.office-composer>label.field{padding:0 4px!important}
+}
+
+@media (min-width:640px) and (max-width:1119px) and (min-height:560px) and (min-aspect-ratio:3/5) and (max-aspect-ratio:8/5),
+  (horizontal-viewport-segments:2) and (max-width:1119px){
+  .office-main{--fl-list:clamp(240px,38vw,320px);--fl-start:var(--fl-list)}
+  .office-main:has(.conversation.has-team-rail>.of-rail):not(#_){padding-left:var(--fl-start)!important}
+  .conversation.has-team-rail:not(#_){position:static}
+  .conversation.has-team-rail>.of-rail:not(#_):not(#__){display:block;position:absolute;z-index:3;top:0;bottom:0;left:0;width:var(--fl-list);height:auto;margin:0;padding:max(18px,env(safe-area-inset-top,0px)) 18px 24px max(22px,env(safe-area-inset-left,0px));border-right:1px solid var(--of-hair);background:var(--of-paper);overflow:hidden auto;overscroll-behavior:contain}
+  .conversation.has-team-rail .of-team-entry{display:none}
+  .conversation.has-team-rail .of-dm-back{display:none}
+  :is(.conversation-head,.remote-page-head):has(>.of-dm-back):not(#_):not(#__):not(#___):not(#____){padding-left:0!important}
+  .office-main:has(.conversation.has-team-rail>.of-rail) .of[data-of-feed="chat"] .of-jump>button:not(#_){bottom:calc(var(--office-console-height,93px) + 36px + env(safe-area-inset-bottom,0px));left:calc(var(--fl-start) + (100% - var(--fl-start) - var(--fl-end,0px)) / 2)}
+}
+@media (horizontal-viewport-segments:2) and (max-width:1119px){
+  .office-main{--fl-list:env(viewport-segment-width 0 0,clamp(240px,38vw,320px));--fl-start:env(viewport-segment-left 1 0,var(--fl-list))}
+}

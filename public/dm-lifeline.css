@@ -1,0 +1,290 @@
+.conversation.is-direct>.feed>.dm-life{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  margin:0;
+  padding:8px 12px;
+  border:1px solid color-mix(in srgb,var(--line) 55%,transparent);
+  border-left:1px solid color-mix(in srgb,var(--line) 55%,transparent)!important;
+  border-radius:10px;
+  background:color-mix(in srgb,var(--surface-2) 60%,transparent);
+  min-width:0;
+  max-width:100%;
+}
+.conversation.is-direct>.feed>.dm-life.is-incoming{
+  border-color:color-mix(in srgb,var(--accent) 32%,var(--line));
+  border-left-color:color-mix(in srgb,var(--accent) 32%,var(--line))!important;
+  background:color-mix(in srgb,var(--accent) 6%,var(--surface-2));
+}
+.conversation.is-direct>.feed>.dm-life.is-approve{
+  border-color:color-mix(in srgb,var(--brass,var(--accent)) 38%,var(--line));
+  border-left-color:color-mix(in srgb,var(--brass,var(--accent)) 38%,var(--line))!important;
+}
+.dm-life-head{
+  display:flex;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:4px 8px;
+  min-width:0;
+  font:500 .8125rem/1.35 var(--sans);
+}
+.dm-life-who{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  color:var(--ink);
+  font-weight:600;
+}
+.dm-life.is-incoming .dm-life-who::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:var(--accent);
+  flex:none;
+}
+.dm-life-where{
+  display:inline-flex;
+  align-items:center;
+  color:var(--accent);
+  font:500 .8125rem/1.35 var(--sans);
+  text-decoration:none;
+  min-height:24px;
+}
+.dm-life-where:hover{
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+.dm-life-where:focus-visible{
+  outline:3px solid var(--focus,var(--accent));
+  outline-offset:2px;
+  border-radius:6px;
+}
+@media (pointer:coarse){
+  .dm-life-where{min-height:44px;}
+}
+.dm-life-time{
+  margin-left:auto;
+  color:var(--muted);
+  font-size:.75rem;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.dm-life-body{
+  margin:0;
+  color:var(--ink);
+  font:400 .9375rem/1.5 var(--sans);
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+}
+.dm-life-body code{
+  font:400 .85em/1.4 var(--mono,monospace);
+}
+.dm-life-more{
+  display:flex;
+  justify-content:center;
+  padding:4px 0;
+}
+
+.conversation.is-direct>.feed>.dm-life.is-step{
+  border-color:color-mix(in srgb,var(--line) 48%,transparent);
+  background:color-mix(in srgb,var(--surface-2) 42%,transparent);
+}
+.conversation.is-direct{
+  position:relative;
+}
+.conversation.is-direct>.conversation-head{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+}
+.conversation.is-direct>.conversation-head>.conversation-title{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  flex:1 1 auto;
+}
+.office-console-shell.office-direct-chat .conversation.is-direct>.conversation-head>.conversation-title>.conversation-title-stack,
+.conversation.is-direct .conversation-title-stack{
+  min-width:0;
+  flex:0 1 auto!important;
+  overflow:hidden;
+}
+.conversation.is-direct .conversation-title-stack h1{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.office-console-shell.office-direct-chat .conversation.is-direct .dm-profile-details,
+.conversation.is-direct .dm-profile-details{
+  position:static;
+  flex:0 0 auto;
+  margin-left:-6px;
+}
+.office-console-shell.office-direct-chat .conversation.is-direct .dm-profile-details>summary,
+.conversation.is-direct .dm-profile-details>summary{
+  position:relative;
+  width:44px!important;
+  height:44px!important;
+  min-width:44px!important;
+  min-height:44px!important;
+  padding:6px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border-radius:999px!important;
+  border:0!important;
+  background:transparent!important;
+  color:var(--design-muted,var(--muted));
+  font-size:16px;
+  cursor:pointer;
+  list-style:none;
+}
+.conversation.is-direct .dm-profile-details>summary::-webkit-details-marker{
+  display:none;
+}
+.conversation.is-direct .dm-profile-details[open]>summary,
+.conversation.is-direct .dm-profile-details>summary:hover{
+  color:var(--design-ink,var(--ink));
+}
+.conversation.is-direct .dm-profile-details>summary::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  width:28px;
+  height:28px;
+  border-radius:999px;
+  border:1px solid transparent;
+  pointer-events:none;
+  transition:background-color 140ms ease,border-color 140ms ease;
+}
+.conversation.is-direct .dm-profile-details>summary>span{
+  position:relative;
+  z-index:1;
+}
+.conversation.is-direct .dm-profile-details[open]>summary::before{
+  background:var(--design-soft,var(--surface-2));
+  border-color:var(--design-line,var(--line));
+}
+.office-console-shell.office-direct-chat .conversation.is-direct .dm-profile-popover,
+.conversation.is-direct .dm-profile-popover{
+  position:absolute;
+  top:calc(100% + 6px);
+  left:var(--of-edge,var(--dm-edge,16px))!important;
+  right:auto!important;
+  width:min(320px,calc(100% - 2 * var(--of-edge,var(--dm-edge,16px))));
+  z-index:40;
+}
+.conversation.is-direct>.conversation-head>.conversation-actions{
+  flex:0 0 auto;
+  margin-left:auto;
+  gap:0!important;
+}
+.dm-filter-group{
+  display:inline-flex;
+  align-items:center;
+  gap:0;
+  margin-right:-4px;
+}
+.dm-filter-btn{
+  appearance:none;
+  -webkit-appearance:none;
+  width:44px;
+  height:44px;
+  min-width:44px;
+  min-height:44px;
+  padding:4px;
+  margin:0;
+  border:0;
+  background:transparent;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  color:var(--design-muted,var(--muted));
+  -webkit-tap-highlight-color:transparent;
+}
+.dm-filter-tile{
+  position:relative;
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  background:transparent;
+  border:1px solid transparent;
+  transition:background-color 140ms ease,border-color 140ms ease,color 140ms ease,opacity 140ms ease;
+}
+.dm-filter-btn[aria-pressed="false"] .dm-filter-tile{
+  color:var(--design-muted,var(--muted));
+  border-color:color-mix(in srgb,var(--design-line,var(--line)) 55%,transparent);
+}
+.dm-filter-btn[aria-pressed="false"] .dm-filter-glyph{
+  opacity:.54;
+}
+.dm-filter-btn[aria-pressed="false"] .dm-filter-check{
+  opacity:0;
+  transform:scale(.65);
+  pointer-events:none;
+}
+.dm-filter-btn[aria-pressed="true"] .dm-filter-tile{
+  color:var(--design-ink,var(--ink));
+  background:var(--design-soft,var(--surface-2));
+  border-color:color-mix(in srgb,var(--ok-ink) 30%,var(--design-line,var(--line)));
+}
+.dm-filter-btn[aria-pressed="true"] .dm-filter-glyph{
+  opacity:1;
+}
+.dm-filter-check{
+  position:absolute;
+  right:-2px;
+  bottom:-2px;
+  width:14px;
+  height:14px;
+  border-radius:999px;
+  background:var(--ok-ink);
+  color:var(--design-paper,var(--surface));
+  box-shadow:0 0 0 2px var(--design-paper,var(--surface));
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:opacity 140ms ease,transform 140ms ease;
+}
+.dm-filter-btn:focus-visible .dm-filter-tile{
+  outline:2px solid var(--focus,var(--accent));
+  outline-offset:2px;
+}
+.conversation.is-direct>.dm-reading-jump:not([hidden]){
+  position:absolute;
+  right:var(--dm-edge,16px);
+  bottom:14px;
+  z-index:12;
+  min-width:44px;
+  min-height:44px;
+  border-radius:999px;
+  background:color-mix(in srgb,var(--surface-2) 88%,var(--surface));
+  border:1px solid var(--line);
+  box-shadow:0 8px 20px color-mix(in srgb,var(--ink) 18%,transparent);
+}
+@media (min-width:1120px){
+  .conversation.is-direct.has-team-rail>.dm-reading-jump:not([hidden]){
+    right:320px;
+  }
+}
+@media (max-height:520px){
+  .dm-filter-btn{height:44px}
+  .dm-filter-tile{width:34px;height:34px;border-radius:9px}
+}
+.conversation.is-direct[data-show-thoughts="false"] :is(article.dm-life.is-thought,.th-turn,.th-said,.ds-work){
+  display:none!important;
+}
+.conversation.is-direct[data-show-office="false"] :is(article.dm-life.is-post,article.dm-life.is-incoming,article.dm-life.is-approve,.msg:has(.dm-elsewhere)){
+  display:none!important;
+}
+.conversation.is-direct[data-show-steps="false"] :is(article.dm-life.is-step,details.th-steps,.dw-steps,.th-step,.office-dm-reply-progress.th-live,.office-dm-reply-progress.ds-live,.th-turn:not(:has(.th-said))){
+  display:none!important;
+}

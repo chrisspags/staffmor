@@ -1,0 +1,4 @@
+.office-console-shell .home-dashboard .home-dashboard-content>.daily-setup {
+  grid-column:1 / -1;
+  min-width:0;
+}

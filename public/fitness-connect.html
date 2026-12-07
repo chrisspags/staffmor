@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" class="ph-pwa-root fc-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#12372D">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0D2821">
+  <title>Connect iPhone Fitness · Staffmor</title>
+  <link rel="icon" href="/icons/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/tokens.css?v=__STAFFMOR_BUILD__">
+  <link rel="stylesheet" href="/personal-hub.css?v=__STAFFMOR_BUILD__">
+</head>
+<body class="ph-pwa-body fc-body">
+  <header class="ph-canopy fc-canopy">
+    <div class="fc-canopy-inner">
+      <span class="fc-eyebrow">
+        <span class="ph-live-dot is-field" aria-hidden="true"></span>
+        <span>Private write-only intake</span>
+      </span>
+      <h1 class="fc-title">Connect iPhone Fitness</h1>
+      <p class="fc-lead">Push Apple Health workouts and daily metrics directly into Staffmor Personal. No health data is ever shown on this page.</p>
+    </div>
+  </header>
+
+  <main class="fc-sheet">
+    <div class="fc-inner">
+      <section class="fc-card" aria-labelledby="fc-webhook-heading">
+        <div class="fc-card-head">
+          <h2 id="fc-webhook-heading" class="fc-card-title">1. Private Webhook URL</h2>
+        </div>
+        <p class="fc-card-note">Copy this address into Apple Shortcuts, Health Auto Export, or any fitness app that posts JSON, XML, CSV, or GPX.</p>
+        <code id="fc-webhook-url" class="fc-code-box">Loading webhook URL…</code>
+        <div class="fc-copy-wrap">
+          <div class="fc-actions">
+            <button
+              type="button"
+              id="fc-copy-url-btn"
+              class="ph-btn-primary fc-btn"
+              command="--copy"
+              commandfor="fc-webhook-url"
+              data-copy-target="fc-webhook-url"
+              data-copy-label="Webhook URL copied"
+            >Copy Webhook URL</button>
+            <button type="button" id="fc-ping-btn" class="ph-btn-quiet fc-btn">Test ping</button>
+          </div>
+          <span class="fc-copy-status" role="status" aria-live="polite" aria-atomic="true"></span>
+        </div>
+        <div id="fc-ping-status" class="fc-status-banner" role="status" aria-live="polite" aria-atomic="true"></div>
+      </section>
+
+      <section class="fc-card" aria-labelledby="fc-upload-heading">
+        <div class="fc-card-head">
+          <h2 id="fc-upload-heading" class="fc-card-title">2. Upload Export from iPhone</h2>
+        </div>
+        <p class="fc-card-note">Send an Apple Health <code>export.xml</code>, fitnessapp JSON, CSV, or GPX file straight from iPhone Files without setting up Shortcuts.</p>
+        <div class="fc-upload-row">
+          <label for="fc-source-select" class="fc-file-input">Source app</label>
+          <select id="fc-source-select" class="fc-select" aria-label="Fitness source app">
+            <option value="apple_health">Apple Health</option>
+            <option value="fitnessapp">fitnessapp</option>
+            <option value="strava">Strava</option>
+            <option value="garmin">Garmin</option>
+            <option value="other">Other app</option>
+          </select>
+          <input
+            id="fc-file-input"
+            class="fc-file-input"
+            type="file"
+            accept=".xml,.json,.csv,.gpx,.txt,application/json,text/xml,application/xml,text/csv,text/plain"
+          >
+          <button type="button" id="fc-upload-btn" class="ph-btn-quiet fc-btn">Choose &amp; upload file</button>
+        </div>
+        <div id="fc-upload-status" class="fc-status-banner" role="status" aria-live="polite" aria-atomic="true"></div>
+      </section>
+
+      <section class="fc-card" aria-labelledby="fc-shortcuts-heading">
+        <div class="fc-card-head">
+          <h2 id="fc-shortcuts-heading" class="fc-card-title">3. Apple Shortcuts Setup</h2>
+        </div>
+        <ol class="fc-steps">
+          <li>Open <b>Shortcuts</b> (or <b>Health Auto Export</b>) on iPhone and create a daily or post-workout automation.</li>
+          <li>Add <b>Get Contents of URL</b>, paste the Webhook URL above, set <b>Method</b> to <code>POST</code>, header <code>Content-Type: application/json</code>, and body to JSON.</li>
+          <li>Run once — synced workouts and recovery metrics appear privately in <b>Staffmor Personal → Fitness</b>.</li>
+        </ol>
+        <details class="fc-details">
+          <summary class="fc-summary">Shortcut JSON template</summary>
+          <div class="fc-details-body">
+            <pre class="fc-code-box fc-code-pre"><code id="fc-shortcut-json"></code></pre>
+            <div class="fc-copy-wrap">
+              <button
+                type="button"
+                id="fc-copy-json-btn"
+                class="ph-btn-quiet fc-btn"
+                command="--copy"
+                commandfor="fc-shortcut-json"
+                data-copy-target="fc-shortcut-json"
+                data-copy-label="Shortcut JSON copied"
+              >Copy Shortcut JSON</button>
+              <span class="fc-copy-status" role="status" aria-live="polite" aria-atomic="true"></span>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <p class="fc-foot">Write-only link · Rotate or turn off anytime in Staffmor Personal → Fitness.</p>
+    </div>
+  </main>
+
+  <script type="module" src="/fitness-connect.js?v=__STAFFMOR_BUILD__"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+.office-console-shell.office-crafted-console .office-console-dock>form.office-composer {
+ border-color:var(--office-contained-line,color-mix(in srgb,var(--ink) 22%,var(--surface)));
+ background:var(--surface);
+ box-shadow:0 2px 8px #00000008;
+}
+.office-console-shell.office-crafted-console .office-console-dock>form.office-composer:focus-within {
+ border-color:var(--focus,var(--accent));
+ box-shadow:inset 0 0 0 1px var(--focus,var(--accent)),0 2px 8px #00000008;
+}
+.office-console-shell.office-crafted-console .office-console-dock form.office-composer :is(.office-composer-send,.office-console-send) {
+ border-radius:50%;box-shadow:none;
+}
+@media(prefers-reduced-motion:reduce) {
+ .office-console-shell.office-crafted-console .office-console-dock>form.office-composer {transition:none}
+}

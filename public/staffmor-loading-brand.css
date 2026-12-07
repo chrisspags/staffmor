@@ -1,0 +1,13 @@
+.office-loading-content>.office-loading-brand {
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  flex:none;max-width:100%;margin:0 0 12px;padding:0;border:0;
+  color:var(--ink);font:500 1.9rem/1 var(--serif);letter-spacing:-.025em;
+}
+.office-loading-brand>.bow-mark {
+  display:block;flex:none;width:27px;height:23px;
+  color:var(--brass,#a5593c);
+}
+.office-loading-brand .brand-dot {color:var(--brass,#a5593c)}
+@media(max-height:540px) {
+  .office-loading-content>.office-loading-brand {font-size:1.75rem;margin-bottom:2px}
+}

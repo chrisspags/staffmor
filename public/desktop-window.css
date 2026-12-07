@@ -1,0 +1,105 @@
+.conversation-head { padding-top: 4px; padding-bottom: 4px; }
+.conversation .msg { padding-top: 5px; padding-bottom: 5px; }
+.conversation .feed { font-size: 13.5px; line-height: 1.45; }
+.rail.rail-collapsed .rail-inner { width: 52px; overflow: hidden; }
+.rail.rail-collapsed .rail-name, .rail.rail-collapsed .count, .rail.rail-collapsed .chat-grip { display: none; }
+.rail-collapse-toggle { font-size: 11px; padding: 2px 6px; margin-left: auto; }
+.dw-narration.dw-md { white-space: normal; margin: 6px 0 10px; min-width: 0; overflow-wrap: anywhere; }
+.dw-md > :first-child { margin-top: 0; }
+.dw-md > :last-child { margin-bottom: 0; }
+.dw-md p { margin: 0 0 8px; overflow-wrap: anywhere; }
+.dw-md .dw-list { margin: 0 0 8px; padding-left: 1.35em; }
+.dw-md .dw-list .dw-list { margin: 3px 0 0; }
+.dw-md li { margin: 3px 0; padding-left: 2px; }
+.dw-md ul.dw-list > li::marker { color: var(--muted); }
+.dw-md ol.dw-list > li::marker { color: var(--muted); font-variant-numeric: tabular-nums; }
+.dw-md .dw-h { font-weight: 700; margin: 12px 0 6px; line-height: 1.3; }
+.dw-md .dw-h1 { font-size: 1.25em; }
+.dw-md .dw-h2 { font-size: 1.12em; }
+.dw-md .dw-h3, .dw-md .dw-h4 { font-size: 1em; }
+.dw-md code { font-family: var(--mono, ui-monospace, Menlo, monospace); font-size: .88em; background: var(--surface-2); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+.dw-md .dw-code { margin: 0 0 8px; padding: 8px 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; overflow-x: auto; white-space: pre; }
+.dw-md .dw-code code { background: none; padding: 0; font-size: .86em; overflow-wrap: normal; }
+.dw-md .dw-quote { margin: 0 0 8px; padding: 2px 0 2px 10px; border-left: 3px solid var(--line); color: var(--muted); }
+.dw-md .dw-rule { border: 0; border-top: 1px solid var(--line); margin: 10px 0; }
+.dw-md .dw-table-wrap { overflow-x: auto; margin: 0 0 8px; }
+.dw-md .dw-table { border-collapse: collapse; font-size: .95em; }
+.dw-md .dw-table th, .dw-md .dw-table td { border: 1px solid var(--line); padding: 4px 8px; text-align: left; vertical-align: top; }
+.dw-md .dw-table th { background: var(--surface-2); font-weight: 600; }
+.dw-md .dw-table .is-right { text-align: right; font-variant-numeric: tabular-nums; }
+.dw-md .dw-table .is-center { text-align: center; }
+.dw-md a { color: var(--accent); overflow-wrap: anywhere; word-break: break-word; }
+
+:root { --dm-read: 820px; }
+@media (min-width:1120px) {
+  .conversation.is-direct.has-team-rail:not(#_):not(#__) { padding-right: 304px; }
+  .conversation.is-direct.has-team-rail > .of-rail:not(#_):not(#__) { left: auto; right: 0; width: 280px; }
+  .conversation.is-direct.has-team-rail > .conversation-head:not(#_):not(#__) { width: auto; max-width: none; margin-inline: 0; padding-inline: 24px; }
+  .conversation.is-direct.has-team-rail > .feed:not(.of-feed):not(#_):not(#__) { width: auto; max-width: none !important; align-self: stretch; margin-inline: 0 !important; padding-inline: max(24px, calc((100% - var(--dm-read)) / 2)) !important; }
+  .office-main:has(.conversation.is-direct.has-team-rail):not(#_) .office-console-dock:not(#__) { max-width: none; width: auto; margin-inline: 0 !important; padding-left: calc(52px + 24px) !important; padding-right: calc(52px + 304px + 24px) !important; }
+  .office-main:has(.conversation.is-direct.has-team-rail) .office-console-dock > form:not(#_):not(#__) { position: relative; left: 0; flex: 1 1 auto; width: 100%; max-width: var(--dm-read); margin-inline: auto; }
+}
+
+.ds-turn { margin: 2px 0 14px var(--ds-indent, 28px); font-size: 13.5px; line-height: 1.45; }  
+@media (max-width:639px),
+  (min-width:640px) and (max-width:1119px) and (min-height:560px) and (min-aspect-ratio:3/5) and (max-aspect-ratio:8/5),
+  (horizontal-viewport-segments:2) and (max-width:1119px){
+  .ds-turn { font-size: 17px; line-height: 1.45; }
+}
+.ds-work { padding: 2px 0 2px 16px; border-left: 2px solid color-mix(in srgb, var(--line) 40%, transparent); color: color-mix(in srgb, var(--ink) 86%, var(--muted)); }
+.ds-turn .dw-narration.dw-md { margin: 0 0 10px; }
+.ds-turn .dw-narration.dw-md:last-child { margin-bottom: 4px; }
+.ds-user-head { display: flex; justify-content: flex-end; align-items: baseline; gap: 8px; margin: 14px 0 6px; font-size: 16px; }
+.ds-user-head time { font-size: 12px; color: var(--muted); }
+.ds-user-row { display: flex; justify-content: flex-end; margin: 0 0 12px; }
+.ds-user { max-width: min(86%, 560px); padding: 10px 16px; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 16px; background: color-mix(in srgb, var(--accent) 9%, var(--surface)); color: var(--ink); }
+.ds-user > p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ds-turn .dw-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.ds-user > .dw-images:first-child { margin-top: 0; }
+.ds-turn .dw-image { display: block; border-radius: 10px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--line) 45%, transparent); background: var(--surface); }
+.ds-turn .dw-image img { display: block; max-width: 100%; width: auto; max-height: 240px; object-fit: contain; }
+.ds-turn .dw-steps { margin: 0 0 10px; font-size: 14px; color: var(--muted); }
+.ds-turn .dw-steps > summary { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 2px 10px 2px 8px; margin-left: -8px; border-radius: 8px; cursor: pointer; list-style: none; }
+.ds-turn .dw-steps > summary::-webkit-details-marker { display: none; }
+.ds-turn .dw-steps > summary::before { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform .15s ease; margin-right: 2px; }
+.ds-turn .dw-steps[open] > summary::before { transform: rotate(45deg); }
+.ds-turn .dw-steps > summary:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); }
+.ds-turn .dw-steps.has-failed > summary { color: var(--danger, #ff8f86); }
+.ds-turn .dw-step { margin: 2px 0 2px 18px; font-family: var(--mono, ui-monospace, Menlo, monospace); font-size: 12.5px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ds-turn .dw-step.is-failed { color: var(--danger, #ff8f86); }
+.ds-turn .dw-step b { font-weight: 600; }  
+.ds-turn .dw-step .th-target { color: var(--muted); }
+.ds-turn details.dw-step-more > summary { cursor: pointer; list-style: none; }
+.ds-turn details.dw-step-more > summary::-webkit-details-marker { display: none; }
+.ds-turn .dw-step-more .th-detail { margin: 4px 0 6px; padding: 6px 8px; border-radius: 6px; background: color-mix(in srgb, var(--ink) 5%, transparent); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; }
+.dm-path { font-family: var(--mono, ui-monospace, Menlo, monospace); font-size: .92em; overflow-wrap: anywhere; }
+.ds-turn .dw-tasks { margin: 4px 0 10px; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--ink) 4%, transparent); font-size: 15px; line-height: 1.45; min-width: 0; max-width: 100%; overflow: hidden; }
+.ds-turn .dw-task { position: relative; margin: 3px 0; padding-left: 22px; min-width: 0; overflow-wrap: anywhere; }
+.ds-turn .dw-task::before { content: ""; position: absolute; left: 2px; top: .38em; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--muted); }
+.ds-turn .dw-task.is-in_progress { font-weight: 600; }
+.ds-turn .dw-task.is-in_progress::before { border-color: var(--accent); background: radial-gradient(circle, var(--accent) 0 3px, transparent 3.5px); }
+.ds-turn .dw-task.is-completed,
+.ds-turn .dw-task.is-done { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); }
+.ds-turn .dw-task.is-completed::before,
+.ds-turn .dw-task.is-done::before { border-color: var(--accent); background: var(--accent); content: "✓"; color: var(--paper, #0b0e12); font-size: 9px; font-weight: 800; line-height: 11px; text-align: center; width: 12px; height: 12px; left: 1px; top: .32em; }
+.ds-turn .dw-task.is-failed { color: var(--danger, #ff8f86); }
+.ds-turn .dw-task.is-failed::before { border-color: var(--danger, #ff8f86); background: color-mix(in srgb, var(--danger, #ff8f86) 20%, transparent); }
+.ds-turn .dw-task.is-skipped { color: var(--muted); opacity: .75; }
+.ds-live-line { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+.ds-live-name { overflow: hidden; text-overflow: ellipsis; }
+.ds-timer { font-variant-numeric: tabular-nums; }
+.ds-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: ds-beat 1.6s ease-in-out infinite; }
+@keyframes ds-beat { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 0%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .ds-dot { animation: none; } }
+@media (max-width:700px) { .ds-turn { margin-left: var(--ds-indent-phone, 24px); } .ds-work { padding-left: 12px; } }
+.ds-turn + .ds-turn:not(:has(> .ds-user-row)) { margin-top: -14px; }  
+.ds-turn + .ds-turn:not(:has(> .ds-user-row)) > .ds-work { padding-top: 0; }
+@media (max-width: 600px) {
+  .office-console-shell.owner-workspace-shell.office-direct-chat :is(.conversation > .feed, .remote-conversation > .remote-feed) { padding-left: 0 !important; padding-right: 0 !important; }
+  .office-direct-chat .ds-turn { margin-left: 0; line-height: 1.4; }
+  .office-direct-chat .ds-work { padding-left: 10px; }
+  .office-direct-chat .ds-turn .dw-narration.dw-md { margin-bottom: 8px; }
+  .office-console-shell.owner-workspace-shell.office-direct-chat .conversation-head { flex-wrap: nowrap !important; padding-block: 4px !important; column-gap: 6px !important; }
+  .office-console-shell.owner-workspace-shell.office-direct-chat .conversation-head > .conversation-title { flex: 1 1 auto !important; min-width: 0 !important; width: auto !important; }
+  .office-console-shell.owner-workspace-shell.office-direct-chat .conversation-head > .conversation-actions { flex: 0 0 auto !important; width: auto !important; margin-left: auto !important; }
+}

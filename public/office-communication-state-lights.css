@@ -1,0 +1,25 @@
+.comm-activity::before {
+  content:"";
+  display:block;
+  flex:0 0 8px;
+  inline-size:8px;
+  block-size:8px;
+  box-sizing:border-box;
+  border:1.5px solid currentColor;
+  border-radius:50%;
+  background:transparent;
+}
+.comm-activity[data-state="working"]::before {
+  background:var(--wait-ink);
+  border-color:var(--wait-ink);
+}
+.comm-activity[data-state="ready"]::before {
+  background:var(--ok-ink);
+  border-color:var(--ok-ink);
+}
+.comm-activity[data-state="disconnected"]::before {
+  background:var(--bad-ink);
+  border-color:var(--bad-ink);
+}
+.comm-activity[data-state="unknown"]::before {border-style:dotted}
+.comm-activity>.comm-working-dots {display:none}

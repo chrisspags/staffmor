@@ -1,0 +1,26 @@
+.office-console-shell.has-thread .office-reading-pane {grid-template-columns:minmax(0,1fr) 340px}
+.has-thread .office-history-region>.office-history-recovery {grid-column:1;grid-row:1}
+.has-thread .office-history-region>.office-reading-body {grid-column:1;grid-row:2}
+.thread-panel {display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;grid-column:2;grid-row:1 / span 2;border-left:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.thread-head {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-bottom:1px solid var(--line);flex:none}
+.thread-head h2 {margin:0;font:600 1rem/1.4 var(--sans);overflow-wrap:anywhere}
+.thread-head p {margin:3px 0 0;color:var(--muted);font:400 .8125rem/1.4 var(--sans)}
+.thread-head .btn {min-height:44px;flex:none;padding:6px 9px}
+.thread-history-recovery {padding:8px 12px;border-bottom:1px solid var(--line);font:400 .8125rem/1.5 var(--sans);flex:none}
+.thread-history-recovery p {margin:0}
+.thread-feed {overflow:auto;overscroll-behavior:contain;min-height:0;flex:1;padding:10px 12px}
+.thread-feed .msg {margin:0 0 12px;min-width:0;overflow-wrap:anywhere}
+.thread-feed .msg-head {flex-wrap:wrap}
+.thread-feed .thread-original {border-bottom:1px solid var(--line);padding-bottom:12px}
+.thread-full-message summary {min-height:36px;cursor:pointer;color:var(--muted);font:500 .8125rem/1.5 var(--sans)}
+.thread-full-message .body {white-space:pre-wrap;overflow-wrap:anywhere}
+.thread-write {padding:8px 12px;border-top:1px solid var(--line);flex:none}
+.thread-write .btn {min-height:44px}
+.office-console-shell.has-thread.thread-compact .office-reading-pane {grid-template-columns:minmax(0,1fr)}
+.has-thread.thread-compact .office-reading-pane>.office-reading-body,.has-thread.thread-compact .office-reading-pane>.office-history-recovery {display:none}
+.has-thread.thread-compact .thread-panel {grid-column:1;grid-row:1 / span 2;border-left:0}
+.workspace-section-focus:focus-visible,.thread-head h2:focus-visible,.conversation-head h1:focus-visible {outline:2px solid var(--focus);outline-offset:-2px}
+.section-navigation-hint {font:400 .75rem/1.4 var(--sans);color:var(--muted);padding:3px 6px}
+
+.office-console-shell.has-thread .office-reading-pane>.staffmor-context.as-drawer {display:block;position:absolute;inset:0 0 0 auto;z-index:20;width:min(300px,100%);height:100%;box-shadow:-12px 0 32px #0002}
+@media(max-width:820px){.office-console-shell.has-thread .office-reading-pane>.staffmor-context.as-drawer {width:100%;border:0}}

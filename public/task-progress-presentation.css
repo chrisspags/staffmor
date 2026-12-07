@@ -1,0 +1,14 @@
+.task-progress-presentation{--task-progress-color:var(--bar,var(--accent));min-width:0;width:100%;margin:8px 0;color:var(--muted)}
+.task-progress-presentation[data-task-theme=claude]{--task-progress-color:var(--claude-ink,var(--bar,var(--accent)))}
+.task-progress-presentation[data-task-theme=chatgpt]{--task-progress-color:var(--chatgpt-ink,var(--bar,var(--accent)))}
+.tpp-meter{box-sizing:border-box;display:block;width:100%;height:10px;margin:0;border:0;border-radius:6px;overflow:hidden;appearance:none;background:color-mix(in srgb,var(--task-progress-color) 15%,var(--surface));accent-color:var(--task-progress-color)}
+.tpp-meter::-webkit-progress-bar{background:color-mix(in srgb,var(--task-progress-color) 15%,var(--surface));border-radius:6px}
+.tpp-meter::-webkit-progress-value{background:var(--task-progress-color);border-radius:6px}
+.tpp-meter::-moz-progress-bar{background:var(--task-progress-color);border-radius:6px}
+.tpp-indeterminate{border:1px solid color-mix(in srgb,var(--task-progress-color) 45%,var(--surface));background:repeating-linear-gradient(110deg,color-mix(in srgb,var(--task-progress-color) 16%,var(--surface)) 0 7px,color-mix(in srgb,var(--task-progress-color) 6%,var(--surface)) 7px 14px)}
+.tpp-milestone-marks{height:100%;display:flex;align-items:center;gap:5px;padding-inline:5px}.tpp-milestone-marks>span{display:block;flex:0 0 4px;height:4px;border-radius:50%;background:var(--task-progress-color)}
+.tpp-caption{display:block;margin-top:5px;font:400 11px/1.4 var(--sans);color:var(--muted)}
+.task-progress-presentation[data-progress-updated=true] .tpp-meter{animation:tpp-recorded-change 240ms ease-out 1}
+@keyframes tpp-recorded-change{from{outline:2px solid var(--task-progress-color);outline-offset:2px}to{outline:2px solid transparent;outline-offset:0}}
+@media(prefers-reduced-motion:reduce){.task-progress-presentation[data-progress-updated=true] .tpp-meter{animation:none}}
+@media(forced-colors:active){.tpp-meter,.tpp-indeterminate{border:1px solid CanvasText}.tpp-milestone-marks>span{background:CanvasText}}

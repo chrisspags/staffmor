@@ -1,0 +1,6 @@
+.office-console-shell.remote-shell .rail .nav a.rail-inbox>.rail-inbox-icon,
+.office-console-shell.remote-shell .rail .nav a.rail-inbox:is([aria-current="page"],:focus-visible)>.rail-inbox-icon{
+ color:inherit;background-color:currentColor;border-radius:0;
+}@media (hover:hover){.office-console-shell.remote-shell .rail .nav a.rail-inbox:is([aria-current="page"],:hover,:focus-visible)>.rail-inbox-icon{
+ color:inherit;background-color:currentColor;border-radius:0;
+}}

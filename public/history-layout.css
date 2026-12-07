@@ -1,0 +1,17 @@
+.has-staffmor-context .office-reading-pane>.office-reading-body {grid-column:1;grid-row:1;min-height:0}
+.has-staffmor-context .office-reading-pane>.staffmor-context {grid-column:2;grid-row:1}
+.has-staffmor-context .office-history-region {grid-template-rows:auto minmax(0,1fr)}
+.has-staffmor-context .office-history-region>.office-history-recovery {grid-column:1;grid-row:1}
+.has-staffmor-context .office-history-region>.office-reading-body {grid-column:1;grid-row:2}
+.has-staffmor-context .office-history-region>.staffmor-context {grid-column:2;grid-row:1 / span 2}
+.has-staffmor-context .office-reading-pane>.context-scrim {position:absolute;inset:0;z-index:19}
+@media(max-width:1100px){.has-staffmor-context .office-reading-pane>.staffmor-context {grid-column:1}}
+
+:root:not([data-company-appearance]) {
+ --rail-bg:#21352f;--rail-ink:#f8f5ee;--rail-muted:#bac8bc;--rail-line:#425949;
+ --rail-hover:#344c3d;--rail-selected:#f8f5ee;--rail-selected-ink:#21352f;--rail-focus:var(--focus);
+}
+.staffmor-context .comm-activity {white-space:normal;align-items:flex-start}
+.staffmor-context .comm-activity-label {overflow-wrap:anywhere}
+
+.office-console-shell:not(.has-staffmor-context) .office-reading-pane>.office-reading-body {flex:1;min-height:0}
