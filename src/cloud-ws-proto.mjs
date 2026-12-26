@@ -2,6 +2,8 @@ import crypto from 'node:crypto';
 import { EventEmitter } from 'node:events';
 
 const WS_GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11';
+const EMPTY = Buffer.alloc(0);
+const MAX_HEADER_BYTES = 14; // Base header, extended length and mask key.
 export const OP_CONT = 0x0;
 export const OP_TEXT = 0x1;
 export const OP_BIN = 0x2;
@@ -53,7 +55,8 @@ export class WsConnection extends EventEmitter {
     this.isClient = isClient;
     this.maxPayloadBytes = maxPayloadBytes;
     this.closed = false;
-    this._buf = Buffer.alloc(0);
+    this._buf = EMPTY;
+    this._used = 0;
     this._fragOp = null;
     this._fragChunks = [];
     this._fragBytes = 0;
@@ -122,15 +125,30 @@ export class WsConnection extends EventEmitter {
   _finishClose(code, reason) {
     if (this.closed) return;
     this.closed = true;
-    this._buf = Buffer.alloc(0);
+    this._buf = EMPTY;
+    this._used = 0;
     this._fragChunks = [];
     this.emit('close', code, reason);
   }
 
   _onData(chunk) {
     if (this.closed || !chunk || !chunk.length) return;
-    this._buf = this._buf.length ? Buffer.concat([this._buf, chunk]) : Buffer.from(chunk);
-    while (this._buf.length >= 2 && !this.closed) {
+    if (!this._used) {
+      this._buf = Buffer.from(chunk);
+    } else {
+      // Grow from bytes received, never from a length declared by the peer.
+      const end = this._used + chunk.length;
+      if (end > this._buf.length) {
+        const capacity = Math.max(end, Math.min(this._used * 2, this.maxPayloadBytes + MAX_HEADER_BYTES));
+        const next = Buffer.allocUnsafe(capacity);
+        this._buf.copy(next, 0, 0, this._used);
+        this._buf = next;
+      }
+      this._buf.set(chunk, this._used);
+    }
+    this._used += chunk.length;
+    // Only the received prefix is initialized.
+    while (this._used >= 2 && !this.closed) {
       const b0 = this._buf[0];
       const b1 = this._buf[1];
       const fin = (b0 & 0x80) !== 0;
@@ -140,11 +158,11 @@ export class WsConnection extends EventEmitter {
       let offset = 2;
 
       if (len === 126) {
-        if (this._buf.length < 4) return;
+        if (this._used < 4) break;
         len = this._buf.readUInt16BE(2);
         offset = 4;
       } else if (len === 127) {
-        if (this._buf.length < 10) return;
+        if (this._used < 10) break;
         const big = this._buf.readBigUInt64BE(2);
         if (big > BigInt(this.maxPayloadBytes)) {
           this.close(1009, 'frame too large');
@@ -163,7 +181,7 @@ export class WsConnection extends EventEmitter {
         return;
       }
       const need = offset + (masked ? 4 : 0) + len;
-      if (this._buf.length < need) return;
+      if (this._used < need) break;
 
       let maskKey = null;
       if (masked) {
@@ -172,13 +190,18 @@ export class WsConnection extends EventEmitter {
       }
       const payload = Buffer.allocUnsafe(len);
       this._buf.copy(payload, 0, offset, offset + len);
-      this._buf = this._buf.subarray(need);
+      this._used -= need;
+      this._buf = this._used ? this._buf.subarray(need) : EMPTY;
 
       if (maskKey) {
         for (let i = 0; i < len; i++) payload[i] ^= maskKey[i & 3];
       }
 
       this._handleFrame(fin, opcode, payload);
+    }
+    // A partial next frame should not pin a much larger completed batch.
+    if (this._buf.buffer.byteLength > Math.max(Buffer.poolSize, this._used * 2)) {
+      this._buf = Buffer.from(this._buf.subarray(0, this._used));
     }
   }
 
