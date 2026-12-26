@@ -2764,7 +2764,10 @@ async function pollOnce({ parallel = false } = {}) {
         for(const el of document.querySelectorAll('.activity-line[data-seat]'))el.replaceWith(activityLine(el.dataset.seat,el.dataset.name));
         return;
       }
-      if(document.querySelector('.of-rail'))void teamWork.event(orgId);
+      if (document.querySelector('.of-rail')) {
+        const revision = checkedPollChanges(snap);
+        if (!revision || liveCursor?.team !== revision || !teamWork.recent?.(orgId, revision)) void teamWork.event(orgId);
+      }
       if(r.view==='channel'&&r.selectedTaskId){await conversationTasks.event();if(S.route!==r||S.org?.org.id!==orgId)return;}
       if (dashboard) extra = await api('GET', orgPath() + '/overview');
       else if (r.view === 'channel') {
@@ -2944,6 +2947,26 @@ async function hotCheck() {
 }
 setInterval(hotCheck, 1500);
 let live = null, liveFor = null, liveLast = 0, liveTimer = null, liveBusy = false;
+// An owner stamp contains epoch, org update time, max message seq and activity revision.
+// Presence changes only the last field. Reuse a confirmed empty delta only for the
+// same channel, route and cursor, keeping the periodic full read and hot checks.
+let liveCursor = null;
+function observeLiveStamp(event) {
+  let match;
+  if (S.owner === true) {
+    try {
+      const stamp = JSON.parse(event.data)?.stamp;
+      if (typeof stamp === 'string') match = /^(([a-z0-9]+-[a-z0-9]+):(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z):\d+):(\d+)$/.exec(stamp);
+    } catch { /* an unknown format keeps the existing read */ }
+  }
+  if (!match) { liveCursor = null; return; }
+  const [, key, epoch, updatedAt, revision] = match;
+  if (liveCursor?.key !== key) liveCursor = { key };
+  // A poll may follow the push almost immediately. Only share a team read if
+  // its known database and activity revisions agree with the poll's snapshot.
+  liveCursor.team = S.org?.changes?.since === epoch && S.org.org.updatedAt === updatedAt
+    ? checkedPollChanges({ changes: { ...S.org.changes, live: Number(revision) } }) : null;
+}
 async function liveNow() {
   liveTimer = null;
   if (liveBusy) { liveTimer = setTimeout(liveNow, 300); return; }
@@ -2954,7 +2977,14 @@ async function liveNow() {
     if (S.route.view === 'channel' && !(S.pinned && S.pinned.channelId === S.route.channelId)) {
       const id = S.route.channelId, last = (S.messages.get(id) || []).reduce((n, m) => Math.max(n, m.seq || 0), 0);
       if (lastLiveDeltaChannel === id && Date.now() - lastLiveDeltaAt < 500 && S.messages.has(id)) return;
+      const cursor = liveCursor, route = S.route, key = S.org.org.id + ':' + id;
+      if (S.owner === true && cursor?.route === route && cursor.channel === key && cursor.after === last &&
+          Date.now() > hotUntil && S.historyReady.get(key)?.route === route && !S.readErrors.has(key)) return;
+      if (cursor) cursor.route = null;
       const d = await api('GET', orgPath() + '/channels/' + encodeURIComponent(id) + '/messages?after=' + last + '&limit=20');
+      if (cursor && Array.isArray(d.messages) && !d.messages.length) {
+        Object.assign(cursor, { route, channel: key, after: last });
+      }
       if (!(d.messages && d.messages.length && S.route.channelId === id)) return;
       if (ingestLiveMessages(id, d.messages, { coverage: d.coverage || null, contiguousFrom: last }) && d.messages.length < 20) {
         void refreshInboxCount().then((changed) => { if (changed && S.route.channelId === id) render(); }).catch(() => {});
@@ -2970,18 +3000,21 @@ function liveListen() {
   const want = !document.hidden && S.org && !S.error && typeof EventSource === 'function' ? S.org.org.id : null;
   if (want === liveFor) return;
   if (live) { live.close(); live = null; }
+  liveCursor = null;
   liveFor = want;
   if (!want) return;
   live = new EventSource('/api/orgs/' + encodeURIComponent(want) + '/live');
+  const source = live;
   let liveOpened = false;
-  live.onopen = () => { if (liveFor !== want) return; if (liveOpened) void poll({ parallel: true }); liveOpened = true; };
-  live.onerror = () => { if (liveFor === want) void poll(); };
-  live.onmessage = () => { if (liveFor === want) { if(document.querySelector('.of-rail'))void teamWork.event(want); liveChanged(); if(Date.now()-shippedLines.shownAt<15000)void loadShippedLines(true); if(S.route.view==='channel'&&feedRoom(channelById(S.route.channelId)))void loadWorkPulse(false); if(S.route.view==='channel'&&typeof dmLifeline!=='undefined')dmLifeline.onLive(S.route.channelId); if(wpSide()==='personal'&&personalHubUI&&typeof personalHubUI.onLive==='function')personalHubUI.onLive(); if(S.owner===true)invalidateDmProposals(); } };
+  live.onopen = () => { if (source !== live) return; liveCursor = null; if (liveOpened) void poll({ parallel: true }); liveOpened = true; };
+  live.onerror = () => { if (source === live) { liveCursor = null; void poll(); } };
+  live.onmessage = event => { if (source === live) { observeLiveStamp(event); if(document.querySelector('.of-rail'))void teamWork.event(want, liveCursor?.team); liveChanged(); if(Date.now()-shippedLines.shownAt<15000)void loadShippedLines(true); if(S.route.view==='channel'&&feedRoom(channelById(S.route.channelId)))void loadWorkPulse(false); if(S.route.view==='channel'&&typeof dmLifeline!=='undefined')dmLifeline.onLive(S.route.channelId); if(wpSide()==='personal'&&personalHubUI&&typeof personalHubUI.onLive==='function')personalHubUI.onLive(); if(S.owner===true)invalidateDmProposals(); } };
   live.addEventListener('message_delta', e => {
     if (liveFor !== want || document.hidden) return;
     let d = null; try { d = JSON.parse(e.data); } catch { return; }
     if (!d || !d.channelId) return;
     if (d.tooLarge) {
+      liveCursor = null;
       if (lastLiveDeltaChannel === d.channelId) lastLiveDeltaAt = 0;
       liveChanged();
       return;
@@ -10277,7 +10310,7 @@ function swarmsSheet(){
 const desktopView = { seatId: null, channelId: null, poll: null, view: null, drawn: null, keys: '', rows: [], whole: false, missed: 0, nodes: new Map() };
 function closeDesktopWindow() {
   if (desktopView.poll) clearInterval(desktopView.poll);
-  Object.assign(desktopView, { poll: null, seatId: null, channelId: null, view: null, drawn: null, keys: '', rows: [], missed: 0 }); desktopView.nodes.clear();
+  Object.assign(desktopView, { poll: null, reading: null, seatId: null, channelId: null, view: null, drawn: null, keys: '', rows: [], missed: 0 }); desktopView.nodes.clear();
 }
 function desktopElapsed(since) {
   const t = Date.parse(since || ''); if (!Number.isFinite(t)) return '';
@@ -10638,11 +10671,15 @@ function desktopImage(orgId, seatId, im) {
 }
 async function readDesktopWindow() {
   if (!desktopView.seatId || !S.org) return;
-  const seatId = desktopView.seatId;
+  const seatId = desktopView.seatId, orgId = S.org.org.id, at = Date.now();
+  const pending = desktopView.reading;
+  if (pending?.seatId === seatId && pending.orgId === orgId && at >= pending.at && at - pending.at < 10000) return;
+  const request = desktopView.reading = { seatId, orgId, at };
   try {
-    const data = await api('GET', '/api/orgs/' + encodeURIComponent(S.org.org.id) + '/desktop-view/' + encodeURIComponent(seatId));
-    if (desktopView.seatId === seatId) drawDesktopWindow(data.name, data);
-  } catch {   }
+    const data = await api('GET', '/api/orgs/' + encodeURIComponent(orgId) + '/desktop-view/' + encodeURIComponent(seatId));
+    if (desktopView.reading === request && desktopView.seatId === seatId && S.org?.org.id === orgId) drawDesktopWindow(data.name, data);
+  } catch { /* the next tick retries */ }
+  finally { if (desktopView.reading === request) desktopView.reading = null; }
 }
 const thoughtsPath=(org,viewer)=>'/api/orgs/'+encodeURIComponent(org)+'/thoughts'+(viewer?'/'+encodeURIComponent(viewer):'');
 function thoughtsTake(d){

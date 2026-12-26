@@ -1,12 +1,21 @@
 import {deliveryUncertaintyLabel} from './delivery-uncertainty.mjs';
 export function createTeamWork({request,changed=()=>{}}){
  let org=null,data=null,error=null,flight=null,again=false,seq=0;
- async function read(id){if(id!==org){org=id;data=null;error=null;seq++;}if(flight){again=true;return flight;}
-  const ticket=seq;flight=(async()=>{try{const next=await request('GET','/api/orgs/'+encodeURIComponent(id)+'/team-holds');if(ticket===seq&&org===id){data=next;error=null;}}
+ // Only completed reads started for this exact revision can satisfy a nearby
+ // fallback poll. Manual refresh, queued updates and retries always read.
+ let confirmed = null;
+ function recent(id, revision) {
+  const age = confirmed ? Date.now() - confirmed.at : Infinity;
+  return !!(revision && org === id && confirmed?.revision === revision && age >= 0 && age < 1000);
+ }
+ async function read(id, revision){if(id!==org){org=id;data=null;error=null;seq++;}if(flight){again=true;return flight;}
+  confirmed = null;
+  const at = Date.now();
+  const ticket=seq;flight=(async()=>{try{const next=await request('GET','/api/orgs/'+encodeURIComponent(id)+'/team-holds');if(ticket===seq&&org===id){data=next;error=null;if(revision)confirmed={revision,at};}}
    catch(e){if(ticket===seq){data=null;error=e.message||'Team status unavailable';}}
    finally{flight=null;if(ticket===seq)changed();if(again){again=false;void read(org);}}})();return flight;
  }
- return {open(id){if(org!==id||!data&&!error&&!flight)void read(id);},event(id){return read(id);},get(){return{org,data,error};}};
+ return {open(id){if(org!==id||!data&&!error&&!flight)void read(id);},event(id,revision){return read(id,revision);},recent,get(){return{org,data,error};}};
 }
 const clock=at=>at&&Number.isFinite(Date.parse(at))?new Date(at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):null;
 const elapsedShort=at=>{
