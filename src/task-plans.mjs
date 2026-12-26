@@ -153,10 +153,10 @@ export const PLAN_WORDS=['You plan this: write the steps, then start step 1.',
 const ownerWord=o=>o?.kind==='person'?o.name+' (the person)':o?.name||'you';
 const stepWords=(s,total)=>'step '+s.n+' of '+total+' · '+s.text+' · '+ownerWord(s.owner)+(s.done?' (done: '+s.done+')':'');
 export function currentStep(steps){return steps.find(s=>s.state!=='done'&&s.onAt)||steps.find(s=>s.state!=='done')||null;}
-export function planNoticeWords(store,n){
+export function planNoticeWords(store,n,projectedRoot=null){
  try{
   if(n.author==='staffmor'&&n.context&&/"taskPlan(?:Note|Ask)"|"taskPause"/.test(n.context))return '';
-  const rootId=n.task_id||n.message_id,root=rootId===n.message_id?store.messageRow(n.message_id):store.messageRow(rootId);
+  const rootId=n.task_id||n.message_id,root=projectedRoot||store.messageRow(rootId);
   if(!plannable(root))return '';
   const p=planRow(store.db,rootId);
   if(!p)return rootId===n.message_id||n.kind==='handoff'?PLAN_WORDS:'';

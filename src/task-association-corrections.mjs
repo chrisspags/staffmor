@@ -81,6 +81,17 @@ export function recordAssociationCorrection(store,{row,member,intent,eventId,at}
  return proof(store.db.prepare('SELECT * FROM task_association_corrections WHERE message_id=?').get(row.id));
 }
 export function taskRows(store,channelId,rootId,{limit=41,deliveriesOnly=false}={}){
+ // A held, read-only snapshot with an empty correction journal has no
+ // historical edges to walk. Preserve the same candidate, delivery and order rules.
+ if(store.heldReads?.still && !heldCorrections(store).byMsgId.size){
+  return store.db.prepare(`SELECT m.*,d.state,d.detail,d.updated_at FROM messages m
+   LEFT JOIN deliveries d ON d.message_id=m.id
+   WHERE m.seq IN (
+    SELECT seq FROM messages WHERE channel_id=?1 AND task_id=?2
+    UNION SELECT seq FROM messages WHERE id=?2
+   ) AND m.channel_id=?1 AND coalesce(m.task_id,m.id)=?2 AND (?3=0 OR d.state IS NOT NULL)
+   ORDER BY m.seq DESC LIMIT ?4`).all(channelId,rootId,deliveriesOnly?1:0,limit);
+ }
  const rows=store.db.prepare(`WITH RECURSIVE relevant AS MATERIALIZED (
  SELECT m.id,m.reply_to,m.handoff_of,m.task_id,m.channel_id FROM (
  SELECT channel_id,effective_task_id AS task FROM task_association_corrections

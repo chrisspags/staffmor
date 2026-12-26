@@ -4098,9 +4098,9 @@ export class OrgStore {
       });
   }
 
-  isStep(m) {
+  isStep(m, deliveryStates = null) {
     if (m.kind === 'assignment' || m.kind === 'handoff') return true;
-    return m.kind === 'message' && m.author === 'owner' && Boolean(this.db.prepare('SELECT 1 FROM deliveries WHERE message_id = ?').get(m.id));
+    return m.kind === 'message' && m.author === 'owner' && (deliveryStates ? deliveryStates.has(m.id) : Boolean(this.db.prepare('SELECT 1 FROM deliveries WHERE message_id = ?').get(m.id)));
   }
 
   recipientsFor(input) {
@@ -4599,7 +4599,7 @@ export class OrgStore {
   }
 
   notices(opts = {}) {
-    return this.holdReads(() => this.readNotices(opts));
+    return this.holdReads(() => this.readNotices(opts), { still: true });
   }
   readNotices({ forApp = null, since = 0, limit = 100, pending = false, viewer = null, messageId = null } = {}) {
     const platform = { 'claude-code': 'claude', codex: 'chatgpt' }[forApp] ?? null;
@@ -4612,21 +4612,40 @@ export class OrgStore {
     const rows = this.db
       .prepare(
         `SELECT n.*, m.text, m.kind, m.author, m.via, m.speaker_seat_id, m.from_seat_id, m.reply_to, m.channel_id, m.member_id, m.context,
-                m.created_at AS sent_at, m.task_id, m.seq AS m_seq, m.assignee_id AS m_assignee, m.to_staffmor AS m_to_staffmor, m.handoff_of AS m_handoff, m.client_id AS m_client, m.fingerprint AS m_fingerprint, s.platform, s.name AS seat_name FROM notices n
+                m.created_at AS sent_at, m.task_id, m.seq AS m_seq, m.assignee_id AS m_assignee, m.to_staffmor AS m_to_staffmor, m.handoff_of AS m_handoff, m.client_id AS m_client, m.fingerprint AS m_fingerprint, s.platform, s.name AS seat_name,
+                (SELECT name FROM members WHERE id=m.member_id) AS sender_name,
+                EXISTS (SELECT 1 FROM inbox_decisions d WHERE d.event_id=n.message_id OR (d.work_id=n.message_id AND d.work_id!=d.item_id)) AS has_decision
+         FROM notices n
          JOIN messages m ON m.id = n.message_id LEFT JOIN seats s ON s.id = n.seat_id JOIN channels c ON c.id=m.channel_id
          WHERE n.seq > ? AND (? IS NULL OR n.to_staffmor = 1 OR s.platform = ?) AND (? = 0 OR n.acked_at IS NULL)
            AND NOT EXISTS (SELECT 1 FROM inbox_decisions d JOIN members own ON own.id=d.member_id WHERE (d.event_id=n.message_id OR (d.work_id=n.message_id AND d.work_id!=d.item_id)) AND own.state!='active')
-           AND m.channel_id NOT IN (SELECT value FROM json_each(?)) AND (? IS NULL OR n.seat_id = ?) AND (? = 0 OR n.to_staffmor = 1) AND (? IS NULL OR n.message_id = ?)
+           AND m.channel_id NOT IN (SELECT value FROM json_each(?)) AND (? IS NULL OR n.seat_id = ?) AND (? = 0 OR n.to_staffmor = 1) ${messageId == null ? '' : 'AND n.message_id = ?'}
            AND (?=0 OR n.seat_id IS NULL OR (s.enabled=1 AND (s.shared_only=0 OR
              (c.kind='room' AND c.conversation!=1 AND NOT EXISTS(SELECT 1 FROM channel_members cm WHERE cm.channel_id=c.id)) OR
              (c.seat_id=n.seat_id AND c.id IN (SELECT value FROM json_each(?)))))) ORDER BY n.seq LIMIT ?`,
       )
-      .all(since, platform, platform, pending ? 1 : 0, hiddenJson, onlySeat, onlySeat, onlyStaffmor, messageId, messageId, recipientFence, JSON.stringify(ownerDirectIds), limit);
+      .all(since, platform, platform, pending ? 1 : 0, hiddenJson, onlySeat, onlySeat, onlyStaffmor, ...(messageId == null ? [] : [messageId]), recipientFence, JSON.stringify(ownerDirectIds), limit);
     const channels = new Map(this.db.prepare('SELECT * FROM channels').all().map((c) => [c.id, c]));
     const msgRows = new Map(rows.map((n) => [n.message_id, projectTaskAssociation(this, { seq: n.m_seq, id: n.message_id, channel_id: n.channel_id, author: n.author, member_id: n.member_id, kind: n.kind, text: n.text, assignee_id: n.m_assignee, to_staffmor: n.m_to_staffmor, via: n.via, speaker_seat_id: n.speaker_seat_id, from_seat_id: n.from_seat_id, reply_to: n.reply_to, task_id: n.task_id, handoff_of: n.m_handoff, context: n.context, client_id: n.m_client, fingerprint: n.m_fingerprint, created_at: n.sent_at })]));
     for (const n of rows) { const m = msgRows.get(n.message_id); n.task_id = m?.task_id ?? n.task_id; delete n.m_seq; delete n.m_assignee; delete n.m_to_staffmor; delete n.m_handoff; delete n.m_client; delete n.m_fingerprint; }
-    const idsJson = JSON.stringify(rows.map((n) => n.message_id));
-    const deliveryStates = new Map(this.db.prepare('SELECT message_id, state FROM deliveries WHERE message_id IN (SELECT value FROM json_each(?))').all(idsJson).map((r) => [r.message_id, r.state]));
+    // Request-local only. The claim or delivery can change before the next poll.
+    const idsJson = JSON.stringify([...msgRows.keys()]);
+    const itemIds = JSON.stringify([...new Set(rows.flatMap(n => [n.message_id, n.step_id]))]);
+    const deliveryStates = new Map(this.db.prepare('SELECT message_id, state FROM deliveries WHERE message_id IN (SELECT value FROM json_each(?))').all(itemIds).map((r) => [r.message_id, r.state]));
+    const claims = new Map(this.db.prepare('SELECT * FROM claims WHERE ended_at IS NULL AND message_id IN (SELECT value FROM json_each(?))').all(itemIds).map(c => [c.message_id, c]));
+    const people = rows.filter(n => n.author === 'owner');
+    const ownerId = people.some(n => n.member_id) ? this.ownerMember().id : null;
+    // No index on recovery_id. Walk resolved questions once, newest first.
+    // The state/updated_at index orders equal timestamps by descending rowid.
+    const answers = new Map();
+    if (people.length) {
+      const recoveries = JSON.stringify(people.map(n => n.message_id));
+      for (const answer of this.db.prepare(`SELECT recovery_id, reason FROM work_blockers
+          WHERE state='resolved' AND recovery_id IN (SELECT value FROM json_each(?))
+          ORDER BY updated_at DESC, rowid DESC`).all(recoveries)) {
+        if (!answers.has(answer.recovery_id)) answers.set(answer.recovery_id, answer);
+      }
+    }
     const attFiles = new Map(), attOriginals = new Map(), attDocuments = new Map();
     const groupAtt = (map, row) => { const a = map.get(row.message_id); if (a) a.push(row); else map.set(row.message_id, [row]); };
     for (const x of this.db.prepare('SELECT * FROM attachments WHERE message_id IN (SELECT value FROM json_each(?)) ORDER BY message_id, position').all(idsJson)) groupAtt(attFiles, x);
@@ -4652,34 +4671,35 @@ export class OrgStore {
       notices: rows.filter(n=>broadcastNoticeAllowed(this,n,n.seat_id) && personalRecipientAllowed(this,n,channels.get(n.channel_id),pctx)).map((n) => {
         const msgRow = msgRows.get(n.message_id);
         const stepRow = n.step_id && n.step_id !== n.message_id ? (msgRows.get(n.step_id) || stepRowsById.get(n.step_id) || null) : msgRow;
-        const associationIssue = taskAssociationIssue(this,msgRows.get(n.message_id))
-          || (n.step_id ? taskAssociationIssue(this,n.step_id) : null)
-          || (n.task_id ? taskAssociationIssue(this,n.task_id) : null);
-        const taskId=associationIssue?null:n.task_id||(this.isStep(msgRows.get(n.message_id))?n.message_id:null);
+        // All three rows above have already been projected through the correction journal.
+        const associationIssue = taskAssociationIssue(this,msgRow)
+          || (n.step_id !== n.message_id && stepRow ? taskAssociationIssue(this,stepRow) : null)
+          || (n.task_id && n.task_id !== n.step_id && n.task_id !== n.message_id ? taskAssociationIssue(this,taskRowsById.get(n.task_id)) : null);
+        const taskId=associationIssue?null:n.task_id||(this.isStep(msgRow,deliveryStates)?n.message_id:null);
         const task = !associationIssue && n.task_id ? taskRowsById.get(n.task_id) || null : null;
         const taskContext=taskId?noticeTaskContext(this,{conversationId:n.channel_id,taskId,viewer:n.to_staffmor?{staffmor:true}:{seatId:n.seat_id}}):null;
         const room = channels.get(n.channel_id);
         let from;
         if (n.author === 'owner') {
-          const member = n.member_id ? this.db.prepare('SELECT name FROM members WHERE id = ?').get(n.member_id) : null;
-          from = { kind: 'person', name: member ? member.name : OWNER_NAME, owner: !n.member_id || n.member_id === this.ownerMember().id };
+          from = { kind: 'person', name: n.sender_name ?? OWNER_NAME, owner: !n.member_id || n.member_id === ownerId };
         } else {
           const seat = this.seat(n.speaker_seat_id || n.from_seat_id);
           from = (n.author === 'staffmor' && intakeFrom(this, n.message_id)) || { kind: n.author === 'assistant' ? 'agent' : n.author, name: seat ? seat.name : 'Staffmor', via: n.via || null, seatId: seat ? seat.id : null, job: seat ? seat.job : null, ...(n.author === 'assistant' && seat && this.sharedOnly(seat.id) ? { customerFacing: true } : {}) };
         }
-        const ownerDecision=decisionNotice(this,n.message_id);
+        const ownerDecision=n.has_decision ? decisionNotice(this,n.message_id) : null;
+        const directScope=room?.kind === 'direct' && n.seat_id ? directScopeFor(this,n.seat_id,n.channel_id) : null;
         const about = n.context && n.kind === 'message' ? JSON.parse(n.context).about || null : null;
         const aboutWords = about && n.seat_id ? this.aboutWords(about) : '';
-        const answeredAsk = n.author === 'owner' ? this.db.prepare("SELECT reason FROM work_blockers WHERE recovery_id = ? AND state = 'resolved' ORDER BY updated_at DESC LIMIT 1").get(n.message_id) : null;
+        const answeredAsk = n.author === 'owner' ? answers.get(n.message_id) : null;
         const answerWords = answeredAsk ? '[Answers your question: “' + clip(String(answeredAsk.reason).replace(/\s+/g, ' ').trim(), 240) + '”]' : '';
         return {
           seq: n.seq,
           id: n.id,
-          ...(n.seat_id && directScopeFor(this,n.seat_id,n.channel_id) ? {directScope:directScopeFor(this,n.seat_id,n.channel_id)} : {}),
+          ...(directScope ? {directScope} : {}),
           to: n.to_staffmor ? { staffmor: true, name: 'Staffmor' } : { seatId: n.seat_id, name: n.seat_name, platform: n.platform, ...(n.seat_id && this.sharedOnly(n.seat_id) ? { customerFacing: true } : {}) },
           from,
           kind: n.kind,
-          text: [aboutWords, answerWords, n.text, planNoticeWords(this, n)].filter(Boolean).join('\n\n'),
+          text: [aboutWords, answerWords, n.text, planNoticeWords(this, n, n.task_id ? taskRowsById.get(n.task_id) : msgRow)].filter(Boolean).join('\n\n'),
           attachments:this.attachmentsFor(msgRows.get(n.message_id), attPre)||[],
           sentAt: n.sent_at,
           channel: room ? this.channelView(room) : { id: n.channel_id },
@@ -4691,9 +4711,9 @@ export class OrgStore {
           taskExecution:associationIssue||isPauseNotice(n) ? null : taskStops.get(n.task_id||n.step_id||n.message_id)||null,
           ...(isPauseNotice(n)?{taskPause:JSON.parse(n.context).taskPause}:{}),
           ...(associationIssue ? {taskAssociation:associationIssue} : {}),
-          claim: this.claimView(this.activeClaim(n.context&&JSON.parse(n.context).blockerAction?n.step_id:n.message_id)),
+          claim: this.claimView(claims.get(n.context&&JSON.parse(n.context).blockerAction?n.step_id:n.message_id)),
           deliveryState: deliveryStates.get(n.message_id) || (n.kind==='message'?'waiting-for-assistant':null),
-          work: ownerDecision ? ownerDecision.decision==='approve'&&n.message_id===ownerDecision.workItemId : Boolean(stepRow && this.isStep(stepRow)),
+          work: ownerDecision ? ownerDecision.decision==='approve'&&n.message_id===ownerDecision.workItemId : Boolean(stepRow && this.isStep(stepRow,deliveryStates)),
           ...(ownerDecision?{ownerDecision}:{}),
           ...(n.context&&JSON.parse(n.context).blockerAction?{blockerAction:JSON.parse(n.context).blockerAction}:{}),
           task: task ? task.text : null,
@@ -5361,16 +5381,19 @@ export class OrgStore {
     return viewer.role ? { member: viewer } : viewer;
   }
 
-  holdReads(fn) {
+  holdReads(fn, { still = false } = {}) {
     if (this.heldReads || this.db.isTransaction) return fn();
-    this.heldReads = { stamp: this.db.prepare('SELECT total_changes() AS n').get().n };
+    this.heldReads = { still, stamp: this.db.prepare('SELECT total_changes() AS n').get().n };
     try { return fn(); } finally { this.heldReads = null; }
   }
   heldRead(key, make) {
     const held = this.heldReads;
     if (!held) return make();
-    const stamp = this.db.prepare('SELECT total_changes() AS n').get().n;
-    if (stamp !== held.stamp) { this.heldReads = held.stamp = null; return make(); }
+    // Pure reads such as a notice page do not write between cache lookups.
+    if (!held.still && this.db.prepare('SELECT total_changes() AS n').get().n !== held.stamp) {
+      this.heldReads = held.stamp = null;
+      return make();
+    }
     if (!(key in held)) held[key] = make();
     return held[key];
   }
