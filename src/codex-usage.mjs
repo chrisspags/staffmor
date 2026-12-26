@@ -120,14 +120,34 @@ async function newestInAsync(file, size) {
 async function logsAsync(home) {
   const out = [];
   const names = async (dir) => { try { return await fsp.readdir(dir); } catch { return []; } };
-  const add = async (file) => { try { const s = await fsp.stat(file); if (s.isFile()) out.push({ file, mtimeMs: s.mtimeMs, size: s.size }); } catch {} };
+  const info = async (file) => {
+    try {
+      const s = await fsp.stat(file);
+      if (s.isFile()) return { file, mtimeMs: s.mtimeMs, size: s.size };
+    } catch {}
+  };
   const S = path.join(home, 'sessions');
+  const dirs = [];
   for (const y of (await names(S)).filter((n) => /^\d{4}$/.test(n)))
     for (const m of (await names(path.join(S, y))).filter((n) => /^\d{2}$/.test(n)))
       for (const d of (await names(path.join(S, y, m))).filter((n) => /^\d{2}$/.test(n)))
-        for (const f of (await names(path.join(S, y, m, d))).filter((n) => /^rollout-.*\.jsonl$/.test(n))) await add(path.join(S, y, m, d, f));
-  const A = path.join(home, 'archived_sessions');
-  for (const f of (await names(A)).filter((n) => /^rollout-.*\.jsonl$/.test(n))) await add(path.join(A, f));
+        dirs.push(path.join(S, y, m, d));
+  dirs.push(path.join(home, 'archived_sessions'));
+
+  // Preserve traversal order on tied mtimes. Bound both phases and keep
+  // content reads sequential so the existing file and byte limits still apply.
+  const batch = 2;
+  for (let i = 0; i < dirs.length; i += batch) {
+    const group = dirs.slice(i, i + batch);
+    const lists = await Promise.all(group.map(names));
+    const files = lists.flatMap((entries, j) => entries
+      .filter((name) => /^rollout-.*\.jsonl$/.test(name))
+      .map((name) => path.join(group[j], name)));
+    for (let j = 0; j < files.length; j += batch) {
+      const rows = await Promise.all(files.slice(j, j + batch).map(info));
+      for (const row of rows) if (row) out.push(row);
+    }
+  }
   return out.sort((a, b) => b.mtimeMs - a.mtimeMs);
 }
 
