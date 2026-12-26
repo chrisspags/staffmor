@@ -227,10 +227,11 @@ const BUNDLE_CSS = (() => {
   for (const name of CSS_BUNDLE_ORDER) inline(name);
   return Buffer.from('/* Staffmor Club Dispatch + Unslop Polish Layer */\n' + parts.join('\n'));
 })();
+const assetDigest = data => createHash('sha256').update(data).digest('hex').slice(0, 16);
 const APP_BUNDLE = (() => {
   try {
     const built = buildAppBundle(PUBLIC_DIR);
-    return { data: built.data, modules: built.modules, version: createHash('sha256').update(built.data).digest('hex').slice(0, 16) };
+    return { data: built.data, modules: built.modules, version: assetDigest(built.data) };
   } catch (e) {
     console.error('[staffmor] app bundle unavailable (' + (e && e.message ? e.message : e) + '); serving app.js module graph as before');
     return null;
@@ -243,6 +244,10 @@ const SHELL = (() => {
   return [...core, ...modules];
 })();
 const COMPRESSIBLE = /^(text\/|application\/(json|manifest\+json|wasm)|image\/svg\+xml)/;
+// Only the two immutable, process-local bundles can reuse a digest by buffer identity.
+// Files read from disk still use the digest of the bytes read for this request.
+const bundleDigests = new Map([[BUNDLE_CSS, assetDigest(BUNDLE_CSS)]]);
+if (APP_BUNDLE) bundleDigests.set(APP_BUNDLE.data, APP_BUNDLE.version);
 const compressedCache = new Map();
 const compressedInflight = new Map();
 const STATIC_BR_OPTS = { params: { [zlibConstants.BROTLI_PARAM_QUALITY]: 8 } };
@@ -262,7 +267,7 @@ async function compressedAssetAsync(data, type, acceptEncoding) {
   const wantsGz = /\bgzip\b/.test(acceptEncoding || '');
   if (!wantsBr && !wantsGz) return { data, encoding: null };
   const enc = wantsBr ? 'br' : 'gzip';
-  const key = createHash('sha256').update(data).digest('hex').slice(0, 16);
+  const key = bundleDigests.get(data) ?? assetDigest(data);
   const ck = key + ':' + enc;
   if (compressedCache.has(ck)) return { data: compressedCache.get(ck), encoding: enc };
   let pending = compressedInflight.get(ck);
