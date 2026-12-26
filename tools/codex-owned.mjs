@@ -611,11 +611,28 @@ export class StaffmorCodex {
       inputText:text,inputTextDigest:contextDigest(text),items:structuredClone(turn.items),itemsDigest:contextDigest(turn.items),observedAt:Date.now()};
   }
 
-  async turnResult(threadId, turnId, { serverRetry = 0 } = {}) {
+  async onboardingTurnResults(deliveries) {
+    const results = new Map();
+    const snapshots = new Map();
+    for (const d of Object.values(deliveries)) {
+      if (d.seat !== 'staffmor' || !d.turn || d.status !== 'delivered') continue;
+      const { threadId, turnId } = d.turn;
+      results.set(turnId, await this.turnResult(threadId, turnId, { snapshots }));
+    }
+    return results;
+  }
+
+  async turnResult(threadId, turnId, { serverRetry = 0, snapshots } = {}) {
     const seen = this.turns.get(turnId);
     if (seen && seen.threadId !== threadId) throw new Error('The recorded turn belongs to another thread.');
     if (seen && seen.status !== 'inProgress') return { threadId, status: seen.status, error: seen.error };
     if (seen) return { threadId, status: 'inProgress', error: null };
+    // A live notification wins over the current poll's readback. Rebinds
+    // invalidate previous snapshots even if we revisit the same thread.
+    const snapshot = snapshots?.get(threadId);
+    if (snapshot && snapshot.server === this.server && !this.server.isClosed?.()) {
+      return snapshot.results.get(turnId) ?? null;
+    }
     if (!this.isServerBusy()) this.checkBinaryDrift();
     return this.withInFlight(async () => {
       const server = await this.start();
@@ -626,12 +643,25 @@ export class StaffmorCodex {
         if (isClosedServerError(e) && serverRetry < this.maxServerRebinds) {
           this.resetDeadServer(server);
           await this.sleep(200);
-          return await this.turnResult(threadId, turnId, { serverRetry: serverRetry + 1 });
+          return await this.turnResult(threadId, turnId, { serverRetry: serverRetry + 1, snapshots });
         }
         throw e;
       }
       if (r.thread?.id !== threadId) throw new Error('The turn readback returned another thread.');
-      const t = (r.thread.turns || []).find((x) => x.id === turnId);
+      const turns = r.thread.turns || [];
+      // For malformed replies preserve find's short circuit: a null entry
+      // only fails a lookup if it occurs before the requested turn.
+      if (snapshots && Array.isArray(turns) && !turns.includes(null) && !turns.includes(undefined)) {
+        // Keep only result fields, never the full thread and its messages.
+        const results = new Map();
+        for (const t of turns) {
+          if (!results.has(t.id)) results.set(t.id, { threadId, status: t.status, error: t.error || null });
+        }
+        snapshots.set(threadId, { server, results });
+        if (this.turns.has(turnId)) return this.turnResult(threadId, turnId);
+        return results.get(turnId) ?? null;
+      }
+      const t = turns.find((x) => x.id === turnId);
       return t ? { threadId, status: t.status, error: t.error || null } : null;
     });
   }

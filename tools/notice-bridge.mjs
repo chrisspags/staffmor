@@ -538,10 +538,7 @@ async function pass(state) {
     await flushConversationActivity(state);
     await stopOwned(state);
     if (ownedOnly && config.onboarding) {
-      const turnResults = new Map();
-      for (const d of Object.values(state.deliveries)) {
-        if (d.seat === 'staffmor' && d.turn && d.status === 'delivered') turnResults.set(d.turn.turnId, await owned.turnResult(d.turn.threadId, d.turn.turnId));
-      }
+      const turnResults = await owned.onboardingTurnResults(state.deliveries);
       const { dir, workspaceId, orgId } = config.onboarding;
       if (orgId !== config.orgId) throw new Error('Onboarding office identity changed.');
       const db = new DatabaseSync(path.join(dir, 'data', 'orgs', orgId + '.sqlite'), { readOnly: true });
