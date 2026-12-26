@@ -11,13 +11,27 @@ export function retainTurnEvent(ledger, notification, at) {
   ledger[key]={threadId:p.threadId,turnId,event,at,reported:[],...(priorPending.length?{priorPending}:{})};
   return true;
 }
+
 export function scopedTurnReports(ledger, deliveries) {
-  const reports=[];
-  for(const event of Object.values(ledger).flatMap(e=>[...(e.priorPending||[]),e])) {
-    const ids=Object.values(deliveries).filter(d=>d.transport==='codex-staffmor' &&
-      d.status==='delivered' && d.outcome==='started' && d.turn?.threadId===event.threadId &&
-      d.turn?.turnId===event.turnId && !event.reported.includes(d.noticeId)).map(d=>d.noticeId);
-    for(const id of ids) reports.push({event,noticeIds:[id]});
+  const events = Object.values(ledger).flatMap(e => [...(e.priorPending || []), e]);
+  if (!events.length) return [];
+
+  // Group only this poll's confirmed starts. Separate keys avoid collisions and
+  // keep receipt order inside a turn, even when threads reuse turn IDs.
+  const starts = Object.values(deliveries).filter(d =>
+    d.transport === 'codex-staffmor' && d.status === 'delivered' && d.outcome === 'started');
+  const index = new Map();
+  for (const [threadId, rows] of Map.groupBy(starts, d => d.turn?.threadId)) {
+    index.set(threadId, Map.groupBy(rows, d => d.turn?.turnId));
+  }
+
+  const reports = [];
+  for (const event of events) {
+    const matches = index.get(event.threadId)?.get(event.turnId);
+    if (!matches) continue;
+    for (const { noticeId } of matches) {
+      if (!event.reported.includes(noticeId)) reports.push({ event, noticeIds: [noticeId] });
+    }
   }
   return reports;
 }
