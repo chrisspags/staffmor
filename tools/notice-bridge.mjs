@@ -91,11 +91,35 @@ function loadState() {
   }
   return state;
 }
-function saveState(state) {
+// An empty page can still advance the cursor or persist recovery and turn
+// updates. Only reuse an identical snapshot written by this process.
+let lastPoll;
+function fileStamp(file) {
+  try {
+    const s = fs.lstatSync(file, { bigint: true });
+    const privateMode = process.platform === 'win32' || (s.mode & 0o777n) === 0o600n;
+    if (s.isFile() && s.nlink === 1n && s.ino !== 0n && privateMode) return s;
+  } catch { /* Fall through to the ordinary write on missing or uncertain state. */ }
+}
+function sameFile(a, b) {
+  return a && b && a.dev === b.dev && a.ino === b.ino && a.size === b.size && a.mtimeNs === b.mtimeNs;
+}
+function saveState(state, poll = false) {
+  const json = JSON.stringify(state, null, 2);
+  if (poll && lastPoll?.json === json) {
+    const current = fileStamp(config.state);
+    if (sameFile(current, lastPoll.stamp) && current.ctimeNs === lastPoll.stamp.ctimeNs) return;
+  }
+  lastPoll = undefined;
   fs.mkdirSync(path.dirname(config.state), { recursive: true });
   const tmp = config.state + '.tmp';
-  fs.writeFileSync(tmp, JSON.stringify(state, null, 2), { mode: 0o600 });
+  fs.writeFileSync(tmp, json, { mode: 0o600 });
+  const staged = poll && fileStamp(tmp);
   fs.renameSync(tmp, config.state);
+  if (staged) {
+    const stamp = fileStamp(config.state);
+    if (sameFile(staged, stamp)) lastPoll = { json, stamp };
+  }
 }
 const stableId = (key) => {
   const h = createHash('sha256').update(key).digest('hex');
@@ -446,7 +470,7 @@ async function pass(state) {
       state.deliveries[n.id] = { noticeId: n.id, to: n.to.name, status, tries: 0, transportId: stableId(n.id), ...(n.directScope?{directScope:n.directScope}:{}), notice: status === 'pending' ? n : null };
     }
     state.cursor = nextCursor;
-    saveState(state);
+    saveState(state, true);
   } while (page.hasMore ?? page.notices.length === 100);
   for (const d of Object.values(state.deliveries)) {
     if (d.status === 'delivered-unconfirmed') {
