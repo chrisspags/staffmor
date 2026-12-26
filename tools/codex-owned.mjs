@@ -648,18 +648,20 @@ export class StaffmorCodex {
         throw e;
       }
       if (r.thread?.id !== threadId) throw new Error('The turn readback returned another thread.');
-      if (snapshots) {
+      const turns = r.thread.turns || [];
+      // For malformed replies preserve find's short circuit: a null entry
+      // only fails a lookup if it occurs before the requested turn.
+      if (snapshots && Array.isArray(turns) && !turns.includes(null) && !turns.includes(undefined)) {
         // Keep only result fields, never the full thread and its messages.
         const results = new Map();
-        if (r.thread.turns && !Array.isArray(r.thread.turns)) throw new Error('Invalid turn list in thread readback.');
-        for (const t of r.thread.turns || []) {
+        for (const t of turns) {
           if (!results.has(t.id)) results.set(t.id, { threadId, status: t.status, error: t.error || null });
         }
         snapshots.set(threadId, { server, results });
         if (this.turns.has(turnId)) return this.turnResult(threadId, turnId);
         return results.get(turnId) ?? null;
       }
-      const t = (r.thread.turns || []).find((x) => x.id === turnId);
+      const t = turns.find((x) => x.id === turnId);
       return t ? { threadId, status: t.status, error: t.error || null } : null;
     });
   }

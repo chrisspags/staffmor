@@ -89,3 +89,17 @@ test('ordinary turn checks still read fresh server state on every call', async (
   assert.equal(await client.turnResult('a', '1'), null);
   assert.deepEqual(reads, ['a', 'a']);
 });
+
+test('a malformed tail does not invalidate an earlier match or enter the snapshot', async () => {
+  const { client, reads } = fakeClient((id, n) =>
+    reply(id, n === 1 ? [completed('first'), null] : [completed('next')]));
+  const results = await client.onboardingTurnResults([delivery('a', 'first'), delivery('a', 'next')]);
+  assert.equal(results.get('first').status, 'completed');
+  assert.equal(results.get('next').status, 'completed');
+  assert.deepEqual(reads, ['a', 'a']);
+});
+
+test('a malformed entry before the requested turn still fails the read', async () => {
+  const { client } = fakeClient(id => reply(id, [null, completed('later')]));
+  await assert.rejects(client.onboardingTurnResults([delivery('a', 'later')]), TypeError);
+});
