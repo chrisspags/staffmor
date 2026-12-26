@@ -1380,7 +1380,7 @@ function findJobCommitResolution(row) {
   return null;
 }
 
-async function findJobCommitResolutionAsync(row, gitLogs) {
+async function findJobCommitResolutionAsync(row, gitLogs, sharedMisses) {
   const dirs = candidateGitDirsForJob(row);
   if (!dirs.length) return null;
   let reusedLog = false;
@@ -1397,11 +1397,11 @@ async function findJobCommitResolutionAsync(row, gitLogs) {
         if (gitLogs && gitLogs.size < 8) gitLogs.set(dir, stdout);
       }
       const hit = parseMatchingGitCommit(stdout, row, dir);
-      // Only misses may wait for the next tick. Recheck all directories in
-      // priority order before recording an answer after any reused read.
+      // Recheck all directories in priority order before accepting a shared hit.
       if (hit) return reusedLog ? findJobCommitResolutionAsync(row) : hit;
     } catch {}
   }
+  if (reusedLog) sharedMisses?.push(row);
   return null;
 }
 
@@ -1700,14 +1700,21 @@ export async function sweepQuietOfficeJobsAsync(store, {
     ORDER BY handback_at ASC LIMIT 100
   `).all();
 
-  const gitLogs = new Map();
-  for (const hb of pendingHandbacks) {
+  const checkHandback = async (hb, gitLogs, sharedMisses) => {
     const targetSeatId = hb.launcher_seat_id || hb.owner_seat_id || null;
     const hbMs = Date.parse(hb.handback_at || '');
     const beforeReminder = now - hbMs < handbackReminderMs;
     // A due reminder must see commits that arrived during this pass.
     const answer = findLauncherHandbackAnswerFromDb(store, hb, targetSeatId)
-      || await findJobCommitResolutionAsync(hb, beforeReminder ? gitLogs : null);
+      || await findJobCommitResolutionAsync(hb, beforeReminder ? gitLogs : null, sharedMisses);
+    if (!answer && (!Number.isFinite(hbMs) || beforeReminder)) return;
+
+    // An acknowledgement, reminder or replacement can land while Git runs.
+    const pending = store.db.prepare(`
+      SELECT 1 FROM office_jobs WHERE id = ? AND handback_message_id = ? AND handback_at = ?
+        AND handback_answered_at IS NULL AND handback_reminded_at IS NULL
+    `).get(hb.id, hb.handback_message_id, hb.handback_at);
+    if (!pending) return;
     if (answer) {
       store.tx(() => {
         store.db.prepare('UPDATE office_jobs SET handback_answered_at = ?, handback_answer_message_id = ?, updated_at = ? WHERE id = ?')
@@ -1715,10 +1722,8 @@ export async function sweepQuietOfficeJobsAsync(store, {
         store.touch();
       });
       handbackAnswered.push({ id: hb.id, label: hb.label, answerMessageId: answer.id, ...(answer.reason ? { reason: answer.reason } : {}) });
-      continue;
+      return;
     }
-
-    if (!Number.isFinite(hbMs) || beforeReminder) continue;
 
     const rem = postHandbackNotice(store, hb, {
       handbackPath: hb.handback_path || '',
@@ -1736,6 +1741,18 @@ export async function sweepQuietOfficeJobsAsync(store, {
         noticeId: rem.noticeId,
       });
     }
+  };
+
+  // A matching commit could arrive mid-sweep and leave the 25-commit
+  // window by the next tick. Refresh shared misses once before returning.
+  const gitLogs = new Map();
+  const sharedMisses = [];
+  for (const hb of pendingHandbacks) await checkHandback(hb, gitLogs, sharedMisses);
+  if (sharedMisses.length) {
+    gitLogs.clear();
+    for (const hb of sharedMisses) await checkHandback(hb, gitLogs);
+    const order = new Map(pendingHandbacks.map((hb, i) => [hb.id, i]));
+    handbackAnswered.sort((a, b) => order.get(a.id) - order.get(b.id));
   }
 
   for (const p of pushed) onMessage?.(p.channelId, p.message);
