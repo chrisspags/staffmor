@@ -1380,16 +1380,26 @@ function findJobCommitResolution(row) {
   return null;
 }
 
-async function findJobCommitResolutionAsync(row) {
+async function findJobCommitResolutionAsync(row, gitLogs) {
   const dirs = candidateGitDirsForJob(row);
   if (!dirs.length) return null;
+  let reusedLog = false;
   for (const dir of dirs) {
     try {
-      await fsp.access(path.join(dir, '.git'));
-      const args = ['-C', dir, 'log', '-n', '25', '--format=%H%x1f%cI%x1f%s'];
-      const { stdout } = await execFileAsync('git', args, { encoding: 'utf8', timeout: 1500, maxBuffer: 256 * 1024 });
+      let stdout = gitLogs?.get(dir);
+      if (stdout !== undefined) {
+        reusedLog = true;
+      } else {
+        await fsp.access(path.join(dir, '.git'));
+        const args = ['-C', dir, 'log', '-n', '25', '--format=%H%x1f%cI%x1f%s'];
+        ({ stdout } = await execFileAsync('git', args, { encoding: 'utf8', timeout: 1500, maxBuffer: 256 * 1024 }));
+        // Bound retained logs to eight successful reads per sweep.
+        if (gitLogs && gitLogs.size < 8) gitLogs.set(dir, stdout);
+      }
       const hit = parseMatchingGitCommit(stdout, row, dir);
-      if (hit) return hit;
+      // Only misses may wait for the next tick. Recheck all directories in
+      // priority order before recording an answer after any reused read.
+      if (hit) return reusedLog ? findJobCommitResolutionAsync(row) : hit;
     } catch {}
   }
   return null;
@@ -1690,9 +1700,14 @@ export async function sweepQuietOfficeJobsAsync(store, {
     ORDER BY handback_at ASC LIMIT 100
   `).all();
 
+  const gitLogs = new Map();
   for (const hb of pendingHandbacks) {
     const targetSeatId = hb.launcher_seat_id || hb.owner_seat_id || null;
-    const answer = await findLauncherHandbackAnswerAsync(store, hb, targetSeatId);
+    const hbMs = Date.parse(hb.handback_at || '');
+    const beforeReminder = now - hbMs < handbackReminderMs;
+    // A due reminder must see commits that arrived during this pass.
+    const answer = findLauncherHandbackAnswerFromDb(store, hb, targetSeatId)
+      || await findJobCommitResolutionAsync(hb, beforeReminder ? gitLogs : null);
     if (answer) {
       store.tx(() => {
         store.db.prepare('UPDATE office_jobs SET handback_answered_at = ?, handback_answer_message_id = ?, updated_at = ? WHERE id = ?')
@@ -1703,8 +1718,7 @@ export async function sweepQuietOfficeJobsAsync(store, {
       continue;
     }
 
-    const hbMs = Date.parse(hb.handback_at || '');
-    if (!Number.isFinite(hbMs) || now - hbMs < handbackReminderMs) continue;
+    if (!Number.isFinite(hbMs) || beforeReminder) continue;
 
     const rem = postHandbackNotice(store, hb, {
       handbackPath: hb.handback_path || '',
