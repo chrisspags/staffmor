@@ -638,6 +638,8 @@ export function createStaffmor({ dataDir, entitlement = null, plan, entitlementS
   };
   const profileDepsAsync = async (store, seatId) => {
     const base = profileDeps(store, seatId);
+    // Only Claude seats use the runner map or the desktop's saved model list.
+    if (store.seat(seatId)?.platform !== 'claude') return { ...base, runnerSeatsMap: new Map() };
     const [runnerSeatsMap, cachedClaude] = await Promise.all([runnerSeatsAsync(base.runner), claudeModelsAsync()]);
     return { ...base, runnerSeatsMap, claudeModels: () => cachedClaude };
   };
