@@ -81,3 +81,23 @@ test('reuse only unmodified local owner rows, with current controls, receipts an
   cache.turns.clear(); assert.equal(render(), old);
   assert.notEqual(dmMessageRow(m, ctx, null), old);
 });
+
+test('retry the same failed DM history page only once per fresh upward gesture', () => {
+  const page = {more:true,minimumSeq:54,error:{cursor:54,gap:false}};
+  const feed = {dataset:{dmScope:'dm'},scrollTop:50,querySelector:()=>null,querySelectorAll:()=>[]};
+  const route = {view:'channel',channelId:'dm',readingRevision:1,olderAtRevision:1};
+  const noop = () => {};
+  let requests = 0;
+  const scroll = runInNewContext(source.slice(source.indexOf('function onFeedScroll('), source.indexOf('async function jumpToLatest(')) + '\nonFeedScroll', {
+    S:{route}, document:{querySelector:()=>feed}, ofAfterDraw:noop, latestPage:()=>page,
+    captureFeed:()=>({atBottom:false}), chronologicalConversation:()=>true, channelById:()=>({kind:'direct'}),
+    syncReadingJump:noop, keepReadingPlace:noop, markRead:noop, roomFilterFor:()=>({}), roomFilterable:()=>false,
+    loadOlderMessages:()=>requests++,
+  });
+  const fire = () => scroll({currentTarget:feed});
+  fire(); assert.equal(requests,0);
+  route.readingRevision++; fire(); fire(); fire(); assert.equal(requests,1);
+  route.readingRevision++; page.error.gap = true; fire(); assert.equal(requests,1);
+  page.error.gap = false; page.error.cursor = 53; fire(); assert.equal(requests,1);
+  page.error.cursor = 54; delete feed.dataset.dmScope; fire(); assert.equal(requests,1);
+});

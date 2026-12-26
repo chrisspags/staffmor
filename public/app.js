@@ -12063,7 +12063,10 @@ function onFeedScroll(e) {
    const earlier=feed.querySelector(':scope > [data-dm-earlier]');
    if(earlier){earlier.click();return;}
  }
- if(paged&&channelById(S.route.channelId)&&(!direct||(S.route.readingRevision||0)>0)&&(direct?feed.scrollTop<160:feed.scrollHeight-feed.scrollTop-feed.clientHeight<160)&&page?.more&&!page.loading&&!page.error&&S.route.olderAtRevision!==(S.route.readingRevision||0)){S.route.olderAtRevision=S.route.readingRevision||0;loadOlderMessages(S.route.channelId);}
+ // The visible DM error asks for another upward scroll. Retry only its
+ // original cursor. The revision guard still consumes one attempt per gesture.
+ const retryDm=direct&&feed.dataset.dmScope&&page?.error?.gap===false&&page.error.cursor===page.minimumSeq;
+ if(paged&&channelById(S.route.channelId)&&(!direct||(S.route.readingRevision||0)>0)&&(direct?feed.scrollTop<160:feed.scrollHeight-feed.scrollTop-feed.clientHeight<160)&&page?.more&&!page.loading&&(!page.error||retryDm)&&S.route.olderAtRevision!==(S.route.readingRevision||0)){S.route.olderAtRevision=S.route.readingRevision||0;loadOlderMessages(S.route.channelId);}
 }
 async function jumpToLatest() {
  if(S.route.view!=='channel'||S.route.threadId)return;
