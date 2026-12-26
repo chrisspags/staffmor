@@ -2903,7 +2903,7 @@ export class OrgStore {
         updatedAt:milestones.progress.get(r.id)?.updatedAt&&milestones.progress.get(r.id).updatedAt>v.delivery.updatedAt?milestones.progress.get(r.id).updatedAt:v.delivery.updatedAt,
         lastActivityAt:milestones.progress.get(r.id)?.updatedAt&&milestones.progress.get(r.id).updatedAt>v.delivery.updatedAt?milestones.progress.get(r.id).updatedAt:v.delivery.updatedAt,
         idle:(()=>{const st=b?'needs-owner':checking&&v.delivery.state==='needs-owner'?'working':v.delivery.state;const at=milestones.progress.get(r.id)?.updatedAt&&milestones.progress.get(r.id).updatedAt>v.delivery.updatedAt?milestones.progress.get(r.id).updatedAt:v.delivery.updatedAt;return ['working','waiting-for-assistant','needs-owner','simulated'].includes(st)&&Number.isFinite(Date.parse(at))&&this.clock().getTime()-Date.parse(at)>72*3600e3;})(),
-        standing:isStandingTask(this,r.task_id||r.id),
+        standing:metadata.standing?.has(r.task_id||r.id) ?? isStandingTask(this,r.task_id||r.id),
         lastReport: withPictures(report ? { id: report.id, text: report.text, via: report.via, createdAt: report.created_at } : null),
         replies: metadata.replies.get(v.id) || [],
         followUp: v.kind === 'message',
