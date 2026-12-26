@@ -194,6 +194,7 @@ export class ThoughtsViewers {
     if (!v) return false;
     try { v.watcher?.close(); } catch {   }
     if (v.timer) clearInterval(v.timer);
+    v._closed = true;
     v.watcher = null; v.timer = null; v.lines = []; v.rest = Buffer.alloc(0);
     this.viewers.delete(id);
     if (!this.viewers.size && this.sweep) { clearInterval(this.sweep); this.sweep = null; }
@@ -226,6 +227,7 @@ export class ThoughtsViewers {
     while (v.offset < size) {
       const buf = Buffer.alloc(Math.min(READ_STEP, size - v.offset));
       const r = await handle.read(buf, 0, buf.length, v.offset);
+      if (v._closed) return 0;
       const got = r.bytesRead ?? r;
       if (!got) break;
       parts.push(buf.subarray(0, got)); v.offset += got;
@@ -233,8 +235,14 @@ export class ThoughtsViewers {
     let bytes = Buffer.concat([v.rest, ...parts]);
     if (dropFirst) { const nl = bytes.indexOf(10); bytes = nl < 0 ? Buffer.alloc(0) : bytes.subarray(nl + 1); }
     const cut = bytes.lastIndexOf(10);
-    v.rest = cut < 0 ? bytes : bytes.subarray(cut + 1);
-    if (v.rest.length > THOUGHTS_TAIL_BYTES) v.rest = Buffer.alloc(0);
+    // A subarray would pin the whole batch, even when the last line is complete.
+    const remaining = bytes.length - (cut + 1);
+    if (!remaining || remaining > THOUGHTS_TAIL_BYTES) v.rest = Buffer.alloc(0);
+    else if (remaining === bytes.buffer.byteLength) v.rest = bytes;
+    else {
+      v.rest = Buffer.alloc(remaining);
+      bytes.copy(v.rest, 0, cut + 1);
+    }
     const before = v.n;
     for (const line of (cut < 0 ? '' : bytes.subarray(0, cut).toString('utf8')).split('\n')) {
       if (!line.trim()) continue;
@@ -265,7 +273,7 @@ export class ThoughtsViewers {
         if (size < v.offset) { v.offset = Math.max(0, size - THOUGHTS_TAIL_BYTES); v.rest = Buffer.alloc(0); cut = v.offset > 0; }
         if (size === v.offset) return;
         const added = await this.readFrom(v, handle, size, cut);
-        if (added && this.onLines) this.onLines(v.orgId, v.id, v.n);
+        if (added && !v._closed && this.onLines) this.onLines(v.orgId, v.id, v.n);
       } catch {   }
       finally { v._reading = false; if (handle) try { await handle.close(); } catch {   } }
     })();
