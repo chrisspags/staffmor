@@ -3335,7 +3335,7 @@ function renderWithDateFormatters() {
   swarmsView._syncedThisRender=false;
   const kept = keepWriting(view, pairRetainedInput);
   pairRetainedInput = null;
-  if (!kept) {const feedEl=view.querySelector('.conversation .feed');const chat=feedEl?.__chatCommit,dm=feedEl?.__dmCommit,ph=feedEl?.__phCommit,fy=feedEl?.__fyCommit;if(chat)chat.fresh.append(...chat.nodes);if(dm)dm.fresh.append(...dm.nodes);if(ph){ph.fresh.append(...ph.nodes);ph.fresh.__phKey=ph.key;}if(fy){fy.fresh.append(...fy.nodes);fy.fresh.__fyKey=fy.key;}$app.replaceChildren(view);}
+  if (!kept) {const feedEl=view.querySelector('.conversation .feed');const chat=feedEl?.__chatCommit,dm=feedEl?.__dmCommit,ph=feedEl?.__phCommit,fy=feedEl?.__fyCommit;if(chat)chat.fresh.append(...chat.nodes);if(dm){dm.fresh.append(...dm.nodes);delete dm.fresh.__dmCommit;}if(ph){ph.fresh.append(...ph.nodes);ph.fresh.__phKey=ph.key;}if(fy){fy.fresh.append(...fy.nodes);fy.fresh.__fyKey=fy.key;}$app.replaceChildren(view);}
   miniReact.mounted();
   bindCatalogComposer();
   restorePane(panePlace);
@@ -3591,8 +3591,12 @@ function reconcileDmFeed(liveFeed, freshNodes) {
     const k = dmRowKey(child);
     if (k && !keyed.has(k)) keyed.set(k, child);
   }
-  let cursor = liveFeed.firstChild;
+  // Drop obsolete leading rows before inserting. Moving every surviving
+  // article past a removed row would blur its controls and retrigger layout.
+  const incoming = new Set(freshNodes.map(dmRowKey));
   let changed = false;
+  for (const [key, child] of keyed) if (!incoming.has(key)) {child.remove();changed=true;}
+  let cursor = liveFeed.firstChild;
   for (const freshNode of freshNodes) {
     let node = freshNode;
     const k = dmRowKey(freshNode);
@@ -3608,6 +3612,7 @@ function reconcileDmFeed(liveFeed, freshNodes) {
         changed = true;
       }
       prior.__on = freshNode.__on;
+      prior.__dmSignature = freshNode.__dmSignature;
       node = prior;
     }
     if (node !== cursor) {
@@ -3824,7 +3829,7 @@ function keepWriting(view, retained = null) {
     return true;
   }
   if(chat)chat.fresh.append(...chat.nodes);
-  if(dm)dm.fresh.append(...dm.nodes);
+  if(dm){dm.fresh.append(...dm.nodes);delete dm.fresh.__dmCommit;}
   if(ph){ph.fresh.append(...ph.nodes);ph.fresh.__phKey=ph.key;}
   if(fy){fy.fresh.append(...fy.nodes);fy.fresh.__fyKey=fy.key;}
   if(sheetAnchors.length&&retainNativeSharedView($app.firstElementChild,view,[[live,fresh],...sheetAnchors])){
@@ -10768,6 +10773,11 @@ function thoughtsInline(channel,ordered,avatar,pendingRows=[]){
   const replies=ordered.filter(m=>m.author==='assistant'&&m.kind==='message'&&m.channelId===channel.id&&Number.isFinite(Date.parse(m.createdAt)));
   let i=0,last=-Infinity,prevReply=null;
   for(const m of replies){
+    // An empty turn has no UI. Don't scan the entire DM for its owner when the
+    // next step belongs to a later reply. Preserve the preceding reply boundary.
+    if(i===lines.length)break;
+    const nextAt=Date.parse(lines[i].at);
+    if((Number.isFinite(nextAt)?nextAt:last)>Date.parse(m.createdAt)){prevReply=m;continue;}
     const own=ordered.filter(x=>x.author==='owner'&&x.channelId===channel.id&&Number.isFinite(Date.parse(x.createdAt))&&(prevReply?x.seq!=null&&prevReply.seq!=null?x.seq>prevReply.seq:Date.parse(x.createdAt)>Date.parse(prevReply.createdAt):true)&&(x.seq!=null&&m.seq!=null?x.seq<m.seq:Date.parse(x.createdAt)<=Date.parse(m.createdAt)));
     let q=(m.replyTo&&ordered.find(x=>x.id===m.replyTo&&x.author==='owner'))||null;
     if(!q)for(let k=own.length-1;k>=0;k--){if(q&&Date.parse(q.createdAt)-Date.parse(own[k].createdAt)>OWNER_RUN_GAP_MS)break;q=own[k];}
@@ -11346,6 +11356,55 @@ function taskKeep(rows){
 }
 const dmLifeline=createDmLifelineLoader({api,orgId:()=>S.org?.org.id||null,isOwner:()=>S.owner===true,render:()=>render()});
 function routeReceipt(m){return S.owner===true&&m.author==='assistant'&&/^\s*(?:\S+ (?:turn (?:started|ended)|work queued)\b|completed:\s*no new verified milestone)/i.test(String(m.text||''));}
+// Keep the source rows intact for offline access, read coverage, edits and
+// reply targets. Only the latest owner DM uses a moving DOM window. While the
+// reader is in history, keep its first row stable, including on new arrivals.
+const DM_PAGE_ROWS=100;
+function dmWindowStart(rows,page,previous){
+  let start=Math.max(0,rows.length-DM_PAGE_ROWS);
+  const entry=S.feedEntry,anchor=entry?.messageId||entry?.saved?.anchor?.id?.replace(/^msg-/,'')||S.pinned?.messageId;
+  const focused=previous&&previous!==document.activeElement&&previous.contains(document.activeElement);
+  if(start&&previous&&(!entry||entry.saved)&&previous.querySelector(':scope > .msg[data-seq]')&&(!page.followingLatest||focused||previous.querySelector('details[open]'))){
+    // A fully revealed window must accept prepended network pages too.
+    start=page.dmFirst?Math.max(0,Math.min(start,rows.findIndex(m=>m.id===page.dmFirst))):0;
+  }
+  if(start&&anchor){
+    const at=rows.findIndex(m=>m.id===anchor);
+    if(at>=0)start=Math.min(start,Math.max(0,at-10));
+  }
+  if(entry?.saved&&!anchor&&!entry.saved.atBottom)start=0;
+  // Keep the join visible if a cached stretch and the latest page meet at
+  // the window boundary. A page fetched into that gap stays between its rows.
+  if(start&&start===rows.length-DM_PAGE_ROWS&&page.coverage?.length&&rows[start-1].channelId===rows[start].channelId&&historyGapCursor(page.coverage,rows[start-1],rows[start]))start--;
+  while(start&&rows[start].dmThreadRoot)start--;
+  page.dmFirst=start?rows[start].id:null;
+  return start;
+}
+function dmEarlierButton(rows,start,page){
+  const next=start>DM_PAGE_ROWS?rows[start-DM_PAGE_ROWS].id:null;
+  return h('button',{class:'btn quiet',type:'button','data-dm-earlier':'true','data-dm-key':'dm-earlier',onclick:e=>{
+    const feed=e.currentTarget.closest('.feed'),route=S.route;
+    if(feed!==document.querySelector('.conversation .feed')||page!==latestPage(route.channelId))return;
+    const place=olderPlace(),focused=e.currentTarget===document.activeElement;
+    takeReadingOwnership();page.dmFirst=next;
+    route.olderAtRevision=route.readingRevision;
+    render();keepOlderPlace(place,route,route.readingRevision);
+    if(focused)document.querySelector('.conversation .feed')?.focus({preventScroll:true});
+  }},'Show earlier messages');
+}
+// Keep the fingerprint on the retained article itself. Detached rows, unrelated
+// rooms and other members can never populate this draw's cache.
+function dmMessageRow(m,ctx,cache){
+  if(!cache||m.channelId!==cache.channelId||m.kind!=='message'||m.context?.about||m.intake||m.dmThreadRoot||m.delivery||m.attachments?.length||cache.turns?.has(m.id))return renderMessage(m,ctx);
+  const seat=m.via&&seatById(m.speakerSeatId);
+  const signature=JSON.stringify([m,cache.date,speakerOf(m),seat&&platformLabel(seat.platform,seat),ctx.replyRef?.outerHTML,ctx.receipt?.outerHTML,
+    feedTextOpen.has(m.id),S.openDetails.has(m.id),isMessageTracked(m),trackingMessageIds.has(m.id)]);
+  const old=cache.previous.get('msg-'+m.id);
+  if(old?.__dmSignature===signature&&!old.classList.contains('is-target'))return old;
+  const node=renderMessage(m,ctx);
+  node.__dmSignature=signature;
+  return node;
+}
 function renderFeed(channel, feed, notes) {
   const byId = new Map(feed.map((m) => [m.id, m]));
   const lastOwn = conversationRows(feed,true).reverse().find((m) => m.author === 'owner' && (!m.memberId || m.memberId === ownerMemberId()) && m.kind === 'message');
@@ -11374,7 +11433,7 @@ function renderFeed(channel, feed, notes) {
   const chatScope=office&&officeKind==='all'&&S.owner===true&&!corner?.state.open?readingScope(channel.id)+':chat':null;
   const oldChat=chatScope?document.querySelector('.conversation .feed[data-chat-scope]'):null;
   const chat=chatScope?{scope:chatScope,previous:oldChat?.dataset.chatScope===chatScope?oldChat:null,next:new Map()}:null;
-  const dmScope=!office&&direct&&!taskId&&channel.kind==='direct'&&S.owner===true&&!corner?.state.open?readingScope(channel.id)+':dm':null;
+  const dmScope=page&&!office&&direct&&!taskId&&channel.kind==='direct'&&S.owner===true&&!corner?.state.open?readingScope(channel.id)+':dm':null;
   const oldDm=dmScope?document.querySelector('.conversation.is-direct .feed[data-dm-scope]'):null;
   const dmPrev=dmScope&&oldDm?.dataset.dmScope===dmScope?oldDm:null;
   const phHubMode=office&&officeKind==='foryou'&&personalOffice(channel)&&S.owner===true&&!corner?.state.open;
@@ -11386,12 +11445,30 @@ function renderFeed(channel, feed, notes) {
   const oldFy=fyScope?document.querySelector('.conversation .feed[data-fy-scope]'):null;
   const fyPrev=fyScope&&oldFy?.dataset.fyScope===fyScope?oldFy:null;
   if(S.org&&S.owner===true&&!phHubMode&&(workPulseState.orgId!==S.org.org.id||Date.now()-workPulseState.at>15000))void loadWorkPulse(false);
-  const savedRows=office&&officeKind==='shipped'?shippedRows(channel):office?officeRows(channel,ordered,byId,page,notes,officeKind,lastOwn&&!pending.length?lastOwn.id:null,chat):ordered.map((m,i)=>{const away=m.channelId!==channel.id,prev=ordered[i-1];return [!taskId&&!away&&!(prev&&prev.channelId!==channel.id)&&renderHistoryGap(channel.id,page,prev,m),renderMessage(m,{conversation:true,direct,dmThread:Boolean(m.dmThreadRoot),dmThreadRootMsg:m.dmThreadRoot?dmThreadTitleMsg(m,byId,id=>(S.messages.get(m.channelId)||[]).find(x=>x&&x.id===id)||null):null,elsewhere:away?channelById(m.channelId):null,focusedTaskId:taskId,focusedTaskTitle:conversationTasks.view.data?.selectedTask?.title,replyRef:replyRef(m,prev,byId,channel),receipt:away?null:direct&&m.author==='owner'?chatReceipt(m,true):m===lastOwn&&!pending.length?chatReceipt(m,false):null}),notes.has(m.id)&&renderNote(notes.get(m.id)),!direct&&page?.caughtUp?.floorSeq===m.seq?staffmorCaughtUp({confirmed:true,boundaryKey:readingScope(channel.id)+':'+page.caughtUp.through,key:'caught-up:'+channel.id}):null];});
   const queuedRows=pendingRows.map(x=>renderPending(channel,x,byId));
   const dmAvatar=()=>channel.staffmor?h('img',{class:'message-avatar',src:AVATAR,alt:''}):h('span',{class:'message-avatar','data-seat-hue':typeof seatHueOf==='function'?seatHueOf(channel.name):null,'aria-hidden':'true'},initialsOf(channel.name));
   const inline=direct&&!taskId&&channel.kind==='direct'&&channel.seatId?thoughtsInline(channel,ordered,dmAvatar(),pendingRows):null;
   const sess=direct&&!taskId&&channel.kind==='direct'&&channel.seatId?sessionInline(channel,ordered,dmAvatar()):null;
   const late=sess?new Set(ordered.filter(m=>Date.parse(m.createdAt)>=sess.since).map(m=>m.id)):null;
+  const start=dmScope?dmWindowStart(ordered,page,dmPrev):0;
+  const visible=start?ordered.slice(start):ordered;
+  const earlier=start?dmEarlierButton(ordered,start,page):null;
+  let cache=null;
+  if(dmScope){
+    const {locale,timeZone}=new Intl.DateTimeFormat().resolvedOptions();
+    cache={channelId:channel.id,date:[new Date().toDateString(),locale,timeZone],turns:inline?.turns,previous:new Map()};
+    if(dmPrev)for(const node of dmPrev.children)if(node.__dmSignature)cache.previous.set(node.id,node);
+  }
+  const savedRows=office&&officeKind==='shipped'?shippedRows(channel):office?officeRows(channel,ordered,byId,page,notes,officeKind,lastOwn&&!pending.length?lastOwn.id:null,chat):visible.map((m,i)=>{
+    const away=m.channelId!==channel.id,prev=visible[i-1];
+    const ctx={conversation:true,direct,dmThread:Boolean(m.dmThreadRoot),
+      dmThreadRootMsg:m.dmThreadRoot?dmThreadTitleMsg(m,byId,id=>(S.messages.get(m.channelId)||[]).find(x=>x&&x.id===id)||null):null,
+      elsewhere:away?channelById(m.channelId):null,focusedTaskId:taskId,focusedTaskTitle:conversationTasks.view.data?.selectedTask?.title,
+      replyRef:replyRef(m,prev,byId,channel),receipt:away?null:direct&&m.author==='owner'?chatReceipt(m,true):m===lastOwn&&!pending.length?chatReceipt(m,false):null};
+    return [!taskId&&!away&&!(prev&&prev.channelId!==channel.id)&&renderHistoryGap(channel.id,page,prev,m),
+      dmMessageRow(m,ctx,cache),notes.has(m.id)&&renderNote(notes.get(m.id)),
+      !direct&&page?.caughtUp?.floorSeq===m.seq?staffmorCaughtUp({confirmed:true,boundaryKey:readingScope(channel.id)+':'+page.caughtUp.through,key:'caught-up:'+channel.id}):null];
+  });
   if(inline)for(const n of [savedRows].flat(Infinity))if(n instanceof Element&&inline.turns.has(n.id.slice(4))&&!(late&&late.has(n.id.slice(4))))n.querySelector(':scope>.message-main>.body')?.before(inline.turns.get(n.id.slice(4)));
   const feedRows=sess?[savedRows].flat(Infinity).flatMap(n=>n instanceof Element&&n.id&&sess.after.has(n.id.slice(4))?[n,...sess.after.get(n.id.slice(4))]:[n]):savedRows;
   const showLifeline=direct&&!taskId&&channel.kind==='direct'&&S.owner===true&&(Boolean(channel.seatId)||Boolean(channel.staffmor))&&typeof dmLifeline!=='undefined';
@@ -11401,13 +11478,13 @@ function renderFeed(channel, feed, notes) {
   let renderedFeedRows=feedRows,lifeMore=null;
   if(showLifeline&&lifeRows.length){
     const dmGroups=[];const renderedIds=new Set(ordered.map(m=>m.id));
-    for(let i=0;i<ordered.length;i++){
-      const m=ordered[i],slotNodes=[savedRows[i]].flat(Infinity).flatMap(n=>n instanceof Element&&n.id&&sess?.after.has(n.id.slice(4))?[n,...sess.after.get(n.id.slice(4))]:[n]).filter(x=>x instanceof Node);
+    for(let i=0;i<visible.length;i++){
+      const m=visible[i],slotNodes=[savedRows[i]].flat(Infinity).flatMap(n=>n instanceof Element&&n.id&&sess?.after.has(n.id.slice(4))?[n,...sess.after.get(n.id.slice(4))]:[n]).filter(x=>x instanceof Node);
       if(!slotNodes.length)continue;
       if(m.dmThreadRoot&&dmGroups.length)dmGroups[dmGroups.length-1].nodes.push(...slotNodes);
       else dmGroups.push({atMs:Date.parse(m.createdAt)||0,nodes:slotNodes});
     }
-    const lifelineNodes=lifeRows.filter(r=>!renderedIds.has(r.id)).map(r=>({row:r,node:renderLifelineRow(h,r,{when,messageDateText,desktopTextNodes,plainTextNodes:linkifyPlainText,onApproveOpen:row=>{const room=officeFeedRoom();if(room){S.route.selectedTaskId=null;go(chatHref(room.id));setRoomFilter(room.id,{kind:row.approveTab||'foryou'});}}})}));
+    const lifelineNodes=lifeRows.filter(r=>!renderedIds.has(r.id)&&(!start||!(Date.parse(r.at)<Date.parse(visible[0].createdAt)))).map(r=>({row:r,node:renderLifelineRow(h,r,{when,messageDateText,desktopTextNodes,plainTextNodes:linkifyPlainText,onApproveOpen:row=>{const room=officeFeedRoom();if(room){S.route.selectedTaskId=null;go(chatHref(room.id));setRoomFilter(room.id,{kind:row.approveTab||'foryou'});}}})}));
     renderedFeedRows=mergeLifelineIntoFeed({dmGroups,lifelineNodes,excludeIds:renderedIds});
     if(lifeState&&(lifeState.hasMore||lifeState.olderError))lifeMore=renderLifelineMore(h,{loading:lifeState.loadingOlder,error:lifeState.olderError,onLoadOlder:()=>{const place=olderPlace();void dmLifeline.loadOlder(channel).then(()=>keepOlderPlace(place,S.route,S.route.readingRevision||0));}});
   }
@@ -11418,7 +11495,7 @@ function renderFeed(channel, feed, notes) {
     dmOnboardingBanner(channel,taskId),
     feed.length || pending.length || fromOffice.length || lifeRows.length || (direct && (top.length || sess?.live || inline?.step)) || (office && officeKind === 'foryou' && personalOffice(channel)) || (office && officeKind === 'shipped') || (office && officeKind === 'all' && chatApprovalItems(channel, ordered, page).length > 0)
       ? [
-          ...(direct?[lifeMore,top,renderedFeedRows,queuedRows,workingRow]:[queuedRows.toReversed(),(forYouDrawn=office&&officeKind==='foryou'?forYouMore(channel,ordered):null)?.top,savedRows,officeEmpty(channel,office,officeKind,ordered,page)]),
+          ...(direct?[earlier||lifeMore,!start&&top,renderedFeedRows,queuedRows,workingRow]:[queuedRows.toReversed(),(forYouDrawn=office&&officeKind==='foryou'?forYouMore(channel,ordered):null)?.top,savedRows,officeEmpty(channel,office,officeKind,ordered,page)]),
         ]
       : preview ? h('article',{class:'conversation-message-preview','data-message-preview':preview.messageId},h('small',{},'Latest saved message'+(preview.who?' · '+preview.who:'')),h('p',{},preview.text),h('small',{role:'status'},readError?'Message history is unavailable. Retry above.':'Updating message history…')) : readError ? null : agentEmpty(channel) || directEmpty || h('div', { class: 'empty' }, empty),
     page?.loading&&!page.loading.gap ? h('p',{class:'history-page-status',role:'status'},'Loading older messages…') : page?.error&&!page.error.gap ? h('div',{class:'history-page-status',role:'alert'},'Older messages could not be loaded. ',h('span',{role:'alert'},'Scroll up to try again.')) : null
@@ -12021,7 +12098,14 @@ function onFeedScroll(e) {
  const feed=e.currentTarget,page=latestPage(S.route.channelId);
  const kindNow=roomFilterFor(S.route.channelId).kind;
  const paged=!S.route.selectedTaskId&&(!roomFilterable(channelById(S.route.channelId))||!['foryou','shipped'].includes(kindNow));
- if(paged&&channelById(S.route.channelId)&&(!direct||(S.route.readingRevision||0)>0)&&(direct?feed.scrollTop<160:feed.scrollHeight-feed.scrollTop-feed.clientHeight<160)&&page?.more&&!page.loading&&!page.error&&S.route.olderAtRevision!==(S.route.readingRevision||0)){S.route.olderAtRevision=S.route.readingRevision||0;loadOlderMessages(S.route.channelId);}
+ if(paged&&direct&&feed.scrollTop<160&&(S.route.readingRevision||0)>0&&S.route.olderAtRevision!==S.route.readingRevision){
+   const earlier=feed.querySelector(':scope > [data-dm-earlier]');
+   if(earlier){earlier.click();return;}
+ }
+ // The visible DM error asks for another upward scroll. Retry only its
+ // original cursor. The revision guard still consumes one attempt per gesture.
+ const retryDm=direct&&feed.dataset.dmScope&&page?.error?.gap===false&&page.error.cursor===page.minimumSeq;
+ if(paged&&channelById(S.route.channelId)&&(!direct||(S.route.readingRevision||0)>0)&&(direct?feed.scrollTop<160:feed.scrollHeight-feed.scrollTop-feed.clientHeight<160)&&page?.more&&!page.loading&&(!page.error||retryDm)&&S.route.olderAtRevision!==(S.route.readingRevision||0)){S.route.olderAtRevision=S.route.readingRevision||0;loadOlderMessages(S.route.channelId);}
 }
 async function jumpToLatest() {
  if(S.route.view!=='channel'||S.route.threadId)return;
