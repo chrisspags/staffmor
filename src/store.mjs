@@ -3208,6 +3208,13 @@ export class OrgStore {
       };
     };
 
+    // For known roots, keep the channel check but exclude it from index selection.
+    // Otherwise SQLite can walk the whole channel once per thread to satisfy ORDER BY.
+    // IDs come from the request or from TEXT columns, so both sides are strings.
+    const threadRows = tid => this.db.prepare(
+      'SELECT * FROM messages WHERE +channel_id = ? AND (id = ? OR reply_to = ?) AND retracted_at IS NULL AND id NOT IN (SELECT message_id FROM intake_notice_only) ORDER BY seq',
+    ).all(channelId, tid, tid);
+
     let seatRoots = [];
     if (wantSeatRoots && sinceSeq === 0 && (seatId == null || isId('seat', seatId))) {
       if (seatId && isId('seat', seatId)) {
@@ -3254,7 +3261,7 @@ export class OrgStore {
         }
       }
       for (const [tid, cands] of candidateByThread) {
-        const rows = this.db.prepare('SELECT * FROM messages WHERE channel_id = ? AND (id = ? OR reply_to = ?) AND retracted_at IS NULL AND id NOT IN (SELECT message_id FROM intake_notice_only) ORDER BY seq').all(channelId, tid, tid);
+        const rows = threadRows(tid);
         const rawById = new Map(rows.map((x) => [x.id, x]));
         const normThread = rows.map(normRow);
         const normById = new Map(normThread.map((x) => [x.id, x]));
@@ -3294,17 +3301,20 @@ export class OrgStore {
       }
     }
     const replyRowsByRoot = {};
+    // A refresh can seek straight to the channel's tail using (channel_id, seq).
+    // Only steer the full-history lookup toward (reply_to, seq).
+    const replyChannel = sinceSeq > 0 ? 'channel_id' : '+channel_id';
     for (let i = 0; i < topRootIds.length; i += 128) {
       const part = topRootIds.slice(i, i + 128);
-      const rows = this.db.prepare('SELECT * FROM messages WHERE channel_id = ? AND reply_to IN (SELECT value FROM json_each(?)) AND retracted_at IS NULL AND seq > ? ORDER BY seq').all(channelId, JSON.stringify(part), sinceSeq);
+      const rows = this.db.prepare(`SELECT * FROM messages WHERE ${replyChannel} = ? AND reply_to IN (SELECT value FROM json_each(?)) AND retracted_at IS NULL AND seq > ? ORDER BY seq`).all(channelId, JSON.stringify(part), sinceSeq);
       for (const r of rows) (replyRowsByRoot[r.reply_to] ||= []).push(r);
     }
     for (const [tid, anchors] of midOwnerByThread) {
       if (sinceSeq > 0) {
-        const hasNew = this.db.prepare('SELECT 1 FROM messages WHERE channel_id = ? AND reply_to = ? AND retracted_at IS NULL AND seq > ? LIMIT 1').get(channelId, tid, sinceSeq);
+        const hasNew = this.db.prepare('SELECT 1 FROM messages WHERE +channel_id = ? AND reply_to = ? AND retracted_at IS NULL AND seq > ? LIMIT 1').get(channelId, tid, sinceSeq);
         if (!hasNew) continue;
       }
-      const rows = this.db.prepare('SELECT * FROM messages WHERE channel_id = ? AND (id = ? OR reply_to = ?) AND retracted_at IS NULL AND id NOT IN (SELECT message_id FROM intake_notice_only) ORDER BY seq').all(channelId, tid, tid);
+      const rows = threadRows(tid);
       const rawById = new Map(rows.map((x) => [x.id, x]));
       const normThread = rows.map(normRow);
       const normById = new Map(normThread.map((x) => [x.id, x]));
