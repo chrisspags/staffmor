@@ -9455,10 +9455,12 @@ function officeRail(sheet=false){
   teamWork.open(S.org.org.id);
   const teamProjection=teamWork.get().data;
   const chats=S.chatsOrg===S.org.org.id?S.chats:null,directOf=seatId=>S.org.channels.find(c=>c.kind==='direct'&&c.seatId===seatId)||null;
-  const team=projectTeam(chats&&chats.team?chats.team:enabledSeats().map(x=>({seatId:x.id,name:x.name,job:x.job,channelId:directOf(x.id)?.id||null,unread:0,kind:'direct'})),wpIndex(),wpSide());
-  const pinned=projectTeam((chats&&chats.pinned||[]).filter(r=>r&&r.kind==='direct'&&r.seatId&&!r.staffmor),wpIndex(),wpSide());
+  // All rows and groups in this draw share a snapshot. Rebuild on the next draw.
+  const index=wpIndex(),side=wpSide();
+  const team=projectTeam(chats&&chats.team?chats.team:enabledSeats().map(x=>({seatId:x.id,name:x.name,job:x.job,channelId:directOf(x.id)?.id||null,unread:0,kind:'direct'})),index,side);
+  const pinned=projectTeam((chats&&chats.pinned||[]).filter(r=>r&&r.kind==='direct'&&r.seatId&&!r.staffmor),index,side);
   const first=(list,ok)=>{const by=new Map();for(const i of list||[])if(i&&!i.archived&&i.assignee&&i.assignee.seatId&&ok(i)&&!by.has(i.assignee.seatId))by.set(i.assignee.seatId,i);return by;};
-  const asks=first(projectOverview(S.overview,wpIndex(),wpSide())?.needsOwner,waitsOnHim);
+  const asks=first(projectOverview(S.overview,index,side)?.needsOwner,waitsOnHim);
   const row=(r,isPinned)=>{const a=activityFor(r.seatId),ask=asks.get(r.seatId),seatObj=seatById(r.seatId),usage=seatObj?seatWeeklyUsage(seatObj,usageView.data):null;
     return teamRow({id:r.seatId,name:r.name,initials:initialsOf(r.name),usage,askId:ask?(ask.request?.id||ask.id):null,pinned:isPinned,unread:r.unread>0,raw:r,selected:Boolean(sheet&&r.channelId&&S.route&&S.route.channelId===r.channelId),
       href:r.channelId?chatHref(r.channelId):homeHref()+'/direct/'+encodeURIComponent(r.seatId)},teamProjection,{needsYou:Boolean(ask||a.state==='waiting')});};
@@ -9527,7 +9529,7 @@ function officeRail(sheet=false){
     render();
   };
   const railRooms=[];
-  const options={title:'Team',summary:null,holds:miniHolds,rooms:railRooms,rows:all,lead:lead.flatMap(g=>g.rows),archived:archivedSeats,groups:(chats?.teamGroups||[]).map(g=>({...g,seats:g.seats.filter(id=>projectTeam([{id}],wpIndex(),wpSide()).length>0)})).filter(g=>g.seats.length),state,scope,defaultDomain:wpSide(),fetchDesktopSessions:S.owner===true?()=>api('GET',orgPath()+'/desktop-sessions'):null,onOpen:(r,e)=>{if(alive()){agentPress(r,e);if(sheet)S.teamOpen=false;}},onOpenRoom:()=>{if(sheet)S.teamOpen=false;},onPin:r=>{if(alive())void groupRailMove(r,{list:r.pinned?'team':'pinned',index:r.pinned?0:pinned.length});},onMove:(r,to)=>{if(alive())void groupRailMove(r,to);},onAction:action=>{if(alive())void groupRailAction(action);},onState:()=>{if(alive())render();},onDelivery:S.owner===true&&powerModulesEnabled()&&wpSide()!=='personal'?()=>{if(alive())openDelivery();}:null,onClis:S.owner===true&&powerModulesEnabled()?()=>{if(alive())openClis();}:null,onAddSeat:S.owner===true?quickAddSeat:null,onArchiveSeat:S.owner===true?quickArchiveSeat:null,onRestoreSeat:S.owner===true?quickRestoreSeat:null,addSeatFullHref:homeHref()+'/seat/new'};
+  const options={title:'Team',summary:null,holds:miniHolds,rooms:railRooms,rows:all,lead:lead.flatMap(g=>g.rows),archived:archivedSeats,groups:(chats?.teamGroups||[]).map(g=>({...g,seats:g.seats.filter(id=>projectTeam([{id}],index,side).length>0)})).filter(g=>g.seats.length),state,scope,defaultDomain:wpSide(),fetchDesktopSessions:S.owner===true?()=>api('GET',orgPath()+'/desktop-sessions'):null,onOpen:(r,e)=>{if(alive()){agentPress(r,e);if(sheet)S.teamOpen=false;}},onOpenRoom:()=>{if(sheet)S.teamOpen=false;},onPin:r=>{if(alive())void groupRailMove(r,{list:r.pinned?'team':'pinned',index:r.pinned?0:pinned.length});},onMove:(r,to)=>{if(alive())void groupRailMove(r,to);},onAction:action=>{if(alive())void groupRailAction(action);},onState:()=>{if(alive())render();},onDelivery:S.owner===true&&powerModulesEnabled()&&wpSide()!=='personal'?()=>{if(alive())openDelivery();}:null,onClis:S.owner===true&&powerModulesEnabled()?()=>{if(alive())openClis();}:null,onAddSeat:S.owner===true?quickAddSeat:null,onArchiveSeat:S.owner===true?quickArchiveSeat:null,onRestoreSeat:S.owner===true?quickRestoreSeat:null,addSeatFullHref:homeHref()+'/seat/new'};
   const rail=opts=>{
     const node=ofTeamRail(h,opts);
     if(wpSide()==='personal'&&!all.length){
