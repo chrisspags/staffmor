@@ -47,6 +47,26 @@ export function assignmentRead(store,member,id){
  const archived=!!store.db.prepare('SELECT 1 FROM task_visibility WHERE member_id=? AND message_id IN (?,?) AND archived_at IS NOT NULL').get(member.id,root,r.id);
  return assignmentFromStep(store,member,root,r,d,claim,stop,blocked,archived);
 }
+// When the root itself has a live delivery and no other live step,
+// it is the unique answer. Keep the bounded walk below for handoffs,
+// ambiguous tasks, older files with incomplete indexes and single reads.
+function singleStepRoots(store,roots){
+ const found=new Map();
+ if(roots.size<2||!store.stepsIndexWhole())return found;
+ const ids=[...roots.values()].filter(r=>r.ids.includes(r.root)).map(r=>r.root);
+ if(!ids.length)return found;
+ const query=store.db.prepare(`SELECT r.* FROM messages r JOIN deliveries rd ON rd.message_id=r.id
+  WHERE r.id IN (SELECT value FROM json_each(?)) AND rd.state<>'handed-off'
+    AND NOT EXISTS (
+      SELECT 1 FROM messages m INDEXED BY messages_steps_by_task JOIN deliveries d ON d.message_id=m.id
+      WHERE m.channel_id=r.channel_id AND m.task_id=r.id AND m.id<>r.id AND d.state<>'handed-off'
+        AND (m.kind IN ('assignment','handoff') OR m.assignee_id IS NOT NULL OR m.to_staffmor=1)
+    )`);
+ for(let i=0;i<ids.length;i+=400){
+  for(const row of query.all(JSON.stringify(ids.slice(i,i+400))))found.set(row.id,row);
+ }
+ return found;
+}
 export function assignmentReads(store,member,rows){
  const out=new Map(),roots=new Map();
  const visible=new Map();
@@ -61,16 +81,18 @@ export function assignmentReads(store,member,rows){
    roots.get(key).ids.push(original.id);
   }catch(e){out.set(rowIn?.id,e);}
  }
- const pending=new Map();
+ const singles=singleStepRoots(store,roots),pending=new Map();
  for(const {channelId,root,ids} of roots.values()){
-  const live=latestLiveSteps(store,channelId,root);
+  const single=singles.get(root);
+  const live=single?.channel_id===channelId?[single]:latestLiveSteps(store,channelId,root);
   if(live.length!==1){const v={taskId:root,stepId:null,revision:hash([root,'ambiguous']),assignee:null,canReassign:false,reason:'Check the current task before changing its assignee.'};for(const id of ids)out.set(id,v);}
   else pending.set(root+'\n'+ids.join(','),{root,stepId:live[0].id,ids});
  }
  const stepIds=[...new Set([...pending.values()].map(p=>p.stepId))];
  const rootsOfSteps=new Map(),stepRows=new Map(),deliveries=new Map(),claims=new Map(),stops=new Map(),blocked=new Set(),archived=new Set();
  const chunk=(list,fn)=>{for(let i=0;i<list.length;i+=400)fn(list.slice(i,i+400));};
- chunk(stepIds,(part)=>{for(const r of store.db.prepare('SELECT * FROM messages WHERE id IN ('+part.map(()=>'?').join(',')+')').all(...part))stepRows.set(r.id,projectTaskAssociation(store,r));});
+ for(const row of singles.values())stepRows.set(row.id,projectTaskAssociation(store,row));
+ chunk(stepIds.filter(id=>!stepRows.has(id)),(part)=>{for(const r of store.db.prepare('SELECT * FROM messages WHERE id IN ('+part.map(()=>'?').join(',')+')').all(...part))stepRows.set(r.id,projectTaskAssociation(store,r));});
  for(const p of pending.values()){const r=stepRows.get(p.stepId);if(r)rootsOfSteps.set(p.stepId,r.task_id||r.id);}
  const deliveryIds=[...new Set([...stepIds,...rootsOfSteps.values()])];
  chunk(deliveryIds,(part)=>{for(const d of store.db.prepare('SELECT * FROM deliveries WHERE message_id IN ('+part.map(()=>'?').join(',')+')').all(...part))deliveries.set(d.message_id,d);});

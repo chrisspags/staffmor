@@ -11,6 +11,11 @@ function select(db, values, sql, visit) {
 export function readWorkItemMetadata(db, rows, memberId) {
   const ids = rows.map((r) => r.id);
   const out = Object.fromEntries(['deliveries', 'reports', 'answers', 'tasks', 'seats', 'claims', 'replies', 'edits', 'visibility', 'executionStops'].map((key) => [key, new Map()]));
+  out.standing = new Set();
+  try {
+    select(db, rows.map(r => r.task_id || r.id), marks => `SELECT task_id, standing FROM task_standing WHERE task_id IN (${marks})`,
+      r => { if (r.standing) out.standing.add(r.task_id); });
+  } catch { out.standing = null; } // Older files retain the per-task fallback.
   select(db, rows.map(r=>r.task_id||r.id), marks=>`SELECT * FROM task_execution_stops WHERE task_id IN (${marks})`,r=>out.executionStops.set(r.task_id,r));
   select(db, ids, marks=>`SELECT * FROM task_edits WHERE message_id IN (${marks})`,r=>out.edits.set(r.message_id,r));
   select(db, ids, marks=>`SELECT * FROM task_visibility WHERE member_id='${(memberId||'').replaceAll("'","''")}' AND message_id IN (${marks})`,r=>out.visibility.set(r.message_id,r));
