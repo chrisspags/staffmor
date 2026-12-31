@@ -1,3 +1,4 @@
+import { agentLiveStamp, readRoomHeads } from './live-stamp.mjs';
 import {exportDomainChart,scopePersonalWorkload,scopeTeamHolds,scopeInspect} from './work-personal-store.mjs';
 import { scopedAgentSnapshot, visibleDomainSeats, decorateOwnerSnapshot, ensureOwnerPersonalRoom, domainTaskControls, createPersonalAgent, setSeatDomain, personalContext } from './work-personal-store.mjs';
 import { discoverUnclaimedDesktopSessions, bindDesktopSessionToSeat, validateDesktopSessionBinding, readBoundDesktopSession, enrichOnboardingWithBinding, buildOnboardingPrompt, deliverOnboardingToAntigravity } from './desktop-session-bind.mjs';
@@ -827,10 +828,6 @@ export function createStaffmor({ dataDir, entitlement = null, plan, entitlementS
   const liveListeners = new Map();
   let liveTimer = null, liveTicks = 0;
   const liveStamp = (store) => store.changeEpoch + ':' + store.db.prepare('SELECT updated_at AS at FROM org').get().at + ':' + (store.db.prepare('SELECT max(seq) AS n FROM messages').get().n || 0) + ':' + store.liveRevision;
-  const agentLiveStamp = (store, viewer, perRoom) => {
-    const access = store.access(), seen = new Set(store.db.prepare('SELECT * FROM channels').all().filter((c) => store.visible(viewer, c, access)).map((c) => c.id));
-    return 'a:' + perRoom.reduce((n, r) => seen.has(r.id) ? Math.max(n, r.n || 0) : n, 0);
-  };
   const livePerRoomCache = new Map();
   const liveTell = (orgId, beat = false) => {
     const set = liveListeners.get(orgId);
@@ -842,7 +839,7 @@ export function createStaffmor({ dataDir, entitlement = null, plan, entitlementS
     for (const l of set) {
       try {
         if (l.viewer && !perRoom) {
-          perRoom = store.db.prepare('SELECT channel_id AS id, max(seq) AS n FROM messages GROUP BY channel_id').all();
+          perRoom = readRoomHeads(store);
           livePerRoomCache.set(orgId, { stamp, perRoom });
         }
         const own = l.viewer ? agentLiveStamp(store, l.viewer, perRoom) : stamp;
@@ -859,7 +856,7 @@ export function createStaffmor({ dataDir, entitlement = null, plan, entitlementS
     res.writeHead(200, { ...SECURITY_HEADERS, 'Content-Type': 'text/event-stream; charset=utf-8', 'Cache-Control': 'no-store' });
     res.write('retry: 2000\n\n');
     const scoped = req.fromOwner !== true && viewer.seatId ? viewer : null;
-    const l = { res, last: scoped ? agentLiveStamp(store, scoped, store.db.prepare('SELECT channel_id AS id, max(seq) AS n FROM messages GROUP BY channel_id').all()) : liveStamp(store), owner: req.fromOwner === true, viewer: scoped };
+    const l = { res, last: scoped ? agentLiveStamp(store, scoped, readRoomHeads(store)) : liveStamp(store), owner: req.fromOwner === true, viewer: scoped };
     if (!set) liveListeners.set(orgId, (set = new Set()));
     set.add(l);
     req.on('close', () => {
