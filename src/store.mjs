@@ -936,6 +936,9 @@ export class Workspace {
     const db = new DatabaseSync(tmp);
     try {
       db.exec('PRAGMA foreign_keys = ON; PRAGMA synchronous = FULL;');
+      // Commit the schema and initial team together. Otherwise every CREATE
+      // incurs its own durable commit on the workspace volume.
+      db.exec('BEGIN');
       db.exec('PRAGMA application_id = ' + APPLICATION_ID + '; PRAGMA user_version = ' + SCHEMA_VERSION + ';');
       db.exec(SCHEMA);
       db.exec(UNREAD_INDEX_SQL);
@@ -948,7 +951,6 @@ export class Workspace {
       try { db.exec(LIFELINE_INDEX_SQL); } catch (e) { console.error('[staffmor] lifeline indexes: ' + e.message); }
       try { db.exec(TURNS_SQL); } catch (e) { console.error('[staffmor] turns schema: ' + e.message); }
       db.exec(COUNT_INDEXES_SQL);
-      db.exec('BEGIN');
       const t = this.clock().toISOString();
       db.prepare(
         'INSERT INTO org (id, name, mission, template_id, plan, enabled_seat_limit, entitlement_source, activation, setup, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
