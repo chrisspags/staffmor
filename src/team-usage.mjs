@@ -108,18 +108,30 @@ async function accountOfAsync(runner, a, nowMs) {
       if (!stopped) queue.running++;
       const job = { title: await orderTitleAsync(log.order), startedAt: when(log.startedMs), stopped };
       if (!running || (running.stopped && !stopped) || (running.stopped === stopped && Date.parse(job.startedAt) > Date.parse(running.startedAt))) running = job;
-    } else finished.push({ state: log.exit === 0 ? 'done' : 'failed', title: await orderTitleAsync(log.order), ms: log.endedMs });
+    } else finished.push({ state: log.exit === 0 ? 'done' : 'failed', order: log.order, ms: log.endedMs });
   }
+  // Only log mtimes determine the last three results. Bound metadata work per
+  // account and preserve directory order on ties, even if stats finish out of order.
+  const batchSize = 8;
   for (const [state, entries] of [['done', doneEntries], ['failed', failedEntries]]) {
     const dir = path.join(q, state);
-    for (const n of entries.filter((x) => x.endsWith('.log'))) {
-      const order = path.join(dir, n.slice(0, -4));
-      const logFile = path.join(dir, n);
-      const [hasOrder, ms] = await Promise.all([existsAsync(order), mtimeAsync(logFile)]);
-      finished.push({ state, title: await orderTitleAsync(hasOrder ? order : logFile), ms });
+    const logs = entries.filter((n) => n.endsWith('.log'));
+    for (let i = 0; i < logs.length; i += batchSize) {
+      const batch = logs.slice(i, i + batchSize);
+      finished.push(...await Promise.all(batch.map(async name => {
+        const logFile = path.join(dir, name);
+        return { state, logFile, ms: await mtimeAsync(logFile) };
+      })));
     }
   }
-  const last = finished.sort((x, y) => y.ms - x.ms).slice(0, 3).map((f) => ({ state: f.state, title: f.title, at: when(f.ms) }));
+  const recent = finished.sort((x, y) => y.ms - x.ms).slice(0, 3);
+  const last = await Promise.all(recent.map(async ({ state, order, logFile, ms }) => {
+    if (logFile) {
+      const sibling = logFile.slice(0, -4);
+      order = await existsAsync(sibling) ? sibling : logFile;
+    }
+    return { state, title: await orderTitleAsync(order), at: when(ms) };
+  }));
   return { id: a.id, provider: 'claude', seats: a.seats, own: Boolean(a.own), probe: !a.own, ...usage, running, queue, last };
 }
 
